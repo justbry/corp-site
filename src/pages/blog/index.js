@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import Image from 'next/image'
-import styles from '@/styles/Home.module.css'
+import styles from '@/styles/Blog.module.css'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {Button, Typography} from "@mui/material";
@@ -23,29 +23,13 @@ export default function Home() {
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
-          {/*<Box sx={{*/}
-          {/*    paddingTop: ".5rem",*/}
-          {/*    paddingBottom: ".5rem",*/}
-          {/*    marginLeft: 'auto',*/}
-          {/*    marginRight: 'auto',*/}
-          {/*    maxWidth: '1300px',*/}
-          {/*    width: '80rem',*/}
-          {/*    display: "flex",*/}
-          {/*    alignItems: "center",*/}
-          {/*}}>*/}
-          {/*    <Typography variant="h1">Blog</Typography>*/}
-          {/*</Box>*/}
           {/* Blog 1 */}
           <Box sx={{
-              display: 'flex',
               padding: '5rem',
               // backgroundColor: '#f5f5f5',
           }}>
+              <a href="/blog/why-would-a-hacker-target-my-business" className={styles.post}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                  {/*<a href="/blog" sx={{*/}
-                  {/*    outline: 'none',*/}
-                  {/*    textDecoration: 'none'*/}
-                  {/*}}>*/}
                       <Box>
                           <Image src="/blog/why-would-a-hacker-target-my-business.png" alt="Why would a hacker target my business?" height="609" width="1200" style={{ paddingRight: '20px'}}/>
                       </Box>
@@ -54,11 +38,12 @@ export default function Home() {
                           width: '65%',
                           backgroundColor: '#ffffff'
                       }}>
-                          <Typography variant="h1" >Why would a hacker target my business?</Typography>
+                          <Typography variant="h1"> Why would a hacker target my business?</Typography>
+                          {/*<Typography sx={{ textDecoration: 'none' }}>Why would a hacker target my business?</Typography>*/}
                           <Typography sx={{ paddingTop: '1rem' }}>Learn why a hacker would target a small business rather than a large enterprise.</Typography>
                       </Box>
-                  {/*</a>*/}
               </Box>
+              </a>
           </Box>
           {/* Blog 2 */}
           {/*<Box sx={{*/}
