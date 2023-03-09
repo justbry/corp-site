@@ -47,8 +47,8 @@ export default function Home() {
           }}>
               <Box sx={{ maxWidth: '1200px', minWidth: '50rem', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
                   <Link href={"/legal/terms-of-service"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Terms of Service</Link>
-                  <Link href={"#"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Privacy Policy</Link>
-                  <Link href={"#"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Sub-Processors</Link>
+                  <Link href={"/legal/privacy-policy"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Privacy Policy</Link>
+                  <Link href={"/legal/sub-processors"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Sub-Processors</Link>
               </Box>
           </Box>
 
