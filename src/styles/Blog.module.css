@@ -6,6 +6,10 @@ a.post, a:visited.post {
     color: black;
 }
 
+.blogContent {
+    font-family: Roboto,Arial,sans-serif;
+}
+
 /*.main {*/
 /*  display: flex;*/
 /*  flex-direction: column;*/
