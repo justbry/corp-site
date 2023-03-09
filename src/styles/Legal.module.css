@@ -1,0 +1,11 @@
+a:link.post{
+    text-decoration: none!important;
+}
+
+a.post, a:visited.post {
+    color: black;
+}
+
+.legalContent {
+    font-family: Roboto,Arial,sans-serif;
+}

@@ -24,6 +24,17 @@ const theme = createTheme({
     navLink : {
       fontFamily: 'Roboto,Arial,sans-serif',
       paddingRight:'1rem',
+    },
+    textLink : {
+      fontFamily: 'Roboto,Arial,sans-serif',
+    },
+    footerLink : {
+      fontFamily: 'Roboto,Arial,sans-serif',
+      lineHeight: '40px',
+      color: '#ffffff'
+    },
+    text : {
+      fontFamily: 'Roboto,Arial,sans-serif',
     }
   }
 });
