@@ -28,10 +28,10 @@ export default function NavBar(){
                 </Box>
 
                 <Box sx={{ marginLeft: "auto", alignItems: "center" }}>
-                    <Link href={"/"} underline="hover" sx={{ paddingRight:'1rem' }}>Home</Link>
-                    <Link href={"/blog"} underline="hover" sx={{ paddingRight:'1rem' }}>Blog</Link>
-                    <Link href={"/"} underline="hover" sx={{ paddingRight:'1rem' }}>Pricing</Link>
-                    <Link href={"https://app.relayhawk.com/login"} underline="hover" sx={{ paddingRight:'1rem' }}>Sign In</Link>
+                    <Link href={"/"} underline="hover" variant="navLink">Home</Link>
+                    <Link href={"/blog"} underline="hover" variant="navLink">Blog</Link>
+                    <Link href={"/pricing"} underline="hover" variant="navLink">Pricing</Link>
+                    <Link href={"https://app.relayhawk.com/login"} underline="hover" variant="navLink">Sign In</Link>
                 </Box>
                 <Box sx={{ paddingLeft:"2rem" }}><Button variant="contained" >Sign Up</Button></Box>
             </Box>
