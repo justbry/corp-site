@@ -17,7 +17,7 @@ export default function NavBar(){
                 paddingBottom: ".5rem",
                 marginLeft: 'auto',
                 marginRight: 'auto',
-                // maxWidth: '1100px',
+                maxWidth: '1300px',
                 // width: '80rem',
                 display: "flex",
                 alignItems: "center",
