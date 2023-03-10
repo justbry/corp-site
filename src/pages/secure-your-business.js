@@ -109,7 +109,7 @@ export default function Home() {
 
           </Box>
           <Box sx={{ backgroundColor: '#ffffff', display: "flex", flexDirection: "column", alignItems: "center", paddingTop: '3rem', paddingBottom: '3rem' }}>
-              <Typography variant="h1">What's included</Typography>
+              <Typography variant="h1" sx={{ textAlign: 'center' }}>What's included</Typography>
               <Box sx={{ display: "flex", flexWrap: 'wrap', justifyContent: 'center'  }}>
                   <Box sx={{ padding: '2rem', width: '20rem', alignItems: 'center', justifyContent: 'center', display: 'flex', flexDirection: "column" }}>
                       <VerifiedUserIcon sx={{ color: '#0c5394', width: 100, height: 100 }}></VerifiedUserIcon>
