@@ -33,7 +33,7 @@ export default function Home() {
                 <Box>
                     <Typography variant="h1">Security for your IT infrastructure</Typography>
                     <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk continuously inspects your cloud and IT infrastructure and provides recommendations to help thwart attackers.</Typography>
-                    <Button variant="contained" size="large">Secure your systems now</Button>
+                    <Button href="/secure-your-business" variant="contained" size="large">Secure your systems now</Button>
                 </Box>
             </Box>
         </Box>
@@ -50,7 +50,7 @@ export default function Home() {
                   <Box>
                       <Typography variant="h1" >No security expertise is required.</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk employees translate security terminology into language business leaders can relate to and make business decisions on. Don’t worry though, your IT team can read the in-depth technical details.</Typography>
-                      <Button variant="contained" >Sign up</Button>
+                      <Button href="/secure-your-business" variant="contained" >Sign up</Button>
                   </Box>
               </Box>
           </Box>
@@ -66,7 +66,7 @@ export default function Home() {
                   <Box>
                       <Typography variant="h1" >Your systems are continuously monitored.</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk monitors your infrastructure on an ongoing basis. You are notified when a change is detected so your team can react quickly and keep attackers at bay. Relay Hawk also sends a weekly summary email with key performance indicators to ensure your security is trending up..</Typography>
-                      <Button variant="contained" >Sign up</Button>
+                      <Button href="/secure-your-business" variant="contained" >Sign up</Button>
                   </Box>
                   {/*<Box>*/}
                   {/*    <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored.e" height="313" width="400"/>*/}
@@ -86,7 +86,7 @@ export default function Home() {
                   <Box>
                       <Typography variant="h1" >Collaborate with your entire team.</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >You can invite your entire team to use Relay Hawk at no additional cost. Your business leaders can review the findings, assign the IT team to fix issues, and review the status of the fixes. The IT team can log in and review the findings, see what they have been assigned, and check to see if their fixes are working.</Typography>
-                      <Button variant="contained" >Secure your systems now</Button>
+                      <Button href="/secure-your-business" variant="contained" >Secure your systems now</Button>
                   </Box>
               </Box>
           </Box>
