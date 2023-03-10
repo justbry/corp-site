@@ -2,11 +2,14 @@ import Box from '@mui/material/Box';
 import {Button} from "@mui/material";
 import {Link} from "@mui/material";
 import LogoBlue from "../components/logo-horizontal-blue.svg"
+import useMediaQuery from '@mui/material/useMediaQuery';
+import MenuIcon from '@mui/icons-material/Menu';
 
 
-export default function NavBar(){
+function FullNavBar(){
     return (
         <Box sx={{
+
             width: '100%',
             position: 'sticky',
             top: '0',
@@ -31,7 +34,6 @@ export default function NavBar(){
                     alignItems: "center",
                     justifyContent: "flex-end",
                     width: "100%"
-
                 }}>
                     <Box sx={{ alignItems: "center" }}>
                         <Link href={"/"} underline="hover" variant="navLink">Home</Link>
@@ -48,4 +50,28 @@ export default function NavBar(){
             </Box>
         </Box>
     )
+}
+
+
+export default function NavBar(){
+    const matches = useMediaQuery('(min-width:600px)');
+    if (matches) {
+        return <FullNavBar></FullNavBar>
+    }
+    else {
+        return <Box sx={{display: "flex", alignItems: "row", width: '100%'}}>
+            <Box sx={{width: "15rem", display: "flex", alignItems: "center"}}>
+                <LogoBlue></LogoBlue>
+            </Box>
+            <Box sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                width: "100%"
+            }}>
+                <MenuIcon></MenuIcon>
+            </Box>
+
+        </Box>
+    }
 }

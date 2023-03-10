@@ -19,14 +19,14 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem 45rem 30rem 30rem 30rem 10rem',
+          gridTemplateRows: '5rem auto auto auto auto 10rem',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
         <Box sx={{
             padding: '5rem',
         }}>
-            <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto' }}>
+            <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
                 <Box>
                     <Typography variant="h1">Security for your IT infrastructure</Typography>
                     <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk continuously inspects your cloud and IT infrastructure and provides recommendations to help thwart attackers.</Typography>
@@ -43,7 +43,7 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5',
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
                   <Box>
                       <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required." height="313" width="400" style={{ paddingRight: '20px'}}/>
                   </Box>
@@ -59,7 +59,7 @@ export default function Home() {
               display: 'flex',
               padding: '5rem'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
                   <Box>
                       <Typography variant="h1" >Your systems are continuously monitored.</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk monitors your infrastructure on an ongoing basis. You are notified when a change is detected so your team can react quickly and keep attackers at bay. Relay Hawk also sends a weekly summary email with key performance indicators to ensure your security is trending up..</Typography>
@@ -76,7 +76,7 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
                   <Box>
                       <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team." height="313" width="400"/>
                   </Box>

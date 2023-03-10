@@ -13,10 +13,10 @@ const theme = createTheme({
   },
   typography : {
     h1 : {
-      fontSize: '60px'
+      fontSize: '60px',
     },
     h2 : {
-      fontSize: '20px'
+      fontSize: '20px',
     },
     h3 : {
       fontSize: '1.4rem'
