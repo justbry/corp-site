@@ -33,7 +33,11 @@ export default function NavBar(){
                     <Link href={"/pricing"} underline="hover" variant="navLink">Pricing</Link>
                     <Link href={"https://app.relayhawk.com/login"} underline="hover" variant="navLink">Sign In</Link>
                 </Box>
-                <Box sx={{ paddingLeft:"2rem" }}><Button variant="contained" >Sign Up</Button></Box>
+                <Box sx={{ paddingLeft:"2rem" }}>
+                    <Button variant="contained" href={"https://app.relayhawk.com/signup"}>
+                        Sign Up
+                    </Button>
+                </Box>
             </Box>
         </Box>
     )
