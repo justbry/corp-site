@@ -17,8 +17,8 @@ export default function NavBar(){
                 paddingBottom: ".5rem",
                 marginLeft: 'auto',
                 marginRight: 'auto',
-                maxWidth: '1300px',
-                width: '80rem',
+                // maxWidth: '1100px',
+                // width: '80rem',
                 display: "flex",
                 alignItems: "center",
             }}>
@@ -26,17 +26,24 @@ export default function NavBar(){
                 <Box sx={{ width: "15rem" }}>
                     <LogoBlue></LogoBlue>
                 </Box>
+                <Box sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    width: "100%"
 
-                <Box sx={{ marginLeft: "auto", alignItems: "center" }}>
-                    <Link href={"/"} underline="hover" variant="navLink">Home</Link>
-                    <Link href={"/blog"} underline="hover" variant="navLink">Blog</Link>
-                    <Link href={"/pricing"} underline="hover" variant="navLink">Pricing</Link>
-                    <Link href={"https://app.relayhawk.com/login"} underline="hover" variant="navLink">Sign In</Link>
-                </Box>
-                <Box sx={{ paddingLeft:"2rem" }}>
-                    <Button variant="contained" href={"https://app.relayhawk.com/signup"}>
-                        Sign Up
-                    </Button>
+                }}>
+                    <Box sx={{ alignItems: "center" }}>
+                        <Link href={"/"} underline="hover" variant="navLink">Home</Link>
+                        <Link href={"/blog"} underline="hover" variant="navLink">Blog</Link>
+                        <Link href={"/pricing"} underline="hover" variant="navLink">Pricing</Link>
+                        <Link href={"https://app.relayhawk.com/login"} underline="hover" variant="navLink">Sign In</Link>
+                    </Box>
+                    <Box sx={{ paddingLeft:"2rem" }}>
+                        <Button variant="contained" href={"https://app.relayhawk.com/signup"}>
+                            Sign Up
+                        </Button>
+                    </Box>
                 </Box>
             </Box>
         </Box>
