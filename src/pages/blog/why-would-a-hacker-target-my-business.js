@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {Typography} from "@mui/material";
 import Footer from "@/components/footer";
+import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
 
 
 export default function Home() {
@@ -28,7 +29,7 @@ export default function Home() {
               marginLeft: 'auto',
               marginRight: 'auto',
               maxWidth: '1300px',
-              width: '80rem',
+              // width: '80rem',
               display: "flex",
               flexDirection: 'column',
               // alignItems: "center"
@@ -44,14 +45,9 @@ export default function Home() {
               // backgroundColor: '#f5f5f5',
           }}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                  {/*<a href="/blog" sx={{*/}
-                  {/*    outline: 'none',*/}
-                  {/*    textDecoration: 'none'*/}
-                  {/*}}>*/}
-                      <Box>
-                          <Image src="/blog/why-would-a-hacker-target-my-business.png" alt="Why would a hacker target my business?" height="609" width="1200" style={{ paddingRight: '20px'}}/>
-                      </Box>
-                  {/*</a>*/}
+                  <Box sx={{ maxWidth: 1200}} >
+                      <Image src={BlogImage} alt="text" layout="responsive" />
+                  </Box>
                   <Box className={styles.blogContent}>
                   <h2>A small business analogy</h2>
                   <p>Imagine you’re running a small plumbing business. You’ve spent most of your savings to start, and a lot of time building a loyal customer base. Your storefront is small, containing only a few low-cost plumbing items and the equipment you need to do your job. You receive low foot traffic and know that the neighborhood has a minimal amount of crime, so you decide not to install any security cameras in the store. You never really think about the security of your business, until one day you return to find your business ransacked and burglarized.</p>

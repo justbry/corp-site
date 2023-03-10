@@ -6,6 +6,7 @@ import NavBar from "@/components/navbar";
 import {Button, Typography} from "@mui/material";
 import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
+import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
 
 
 export default function Home() {
@@ -30,16 +31,15 @@ export default function Home() {
           }}>
               <a href="/blog/why-would-a-hacker-target-my-business" className={styles.post}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box>
-                          <Image src="/blog/why-would-a-hacker-target-my-business.png" alt="Why would a hacker target my business?" height="609" width="1200" style={{ paddingRight: '20px'}}/>
-                      </Box>
+                  <Box sx={{ maxWidth: 1000}}>
+                      <Image src={BlogImage} alt="text" layout="responsive" />
+                  </Box>
                       <Box sx={{
                           marginTop: '-70px',
                           width: '65%',
                           backgroundColor: '#ffffff'
                       }}>
                           <Typography variant="h1"> Why would a hacker target my business?</Typography>
-                          {/*<Typography sx={{ textDecoration: 'none' }}>Why would a hacker target my business?</Typography>*/}
                           <Typography sx={{ paddingTop: '1rem' }}>Learn why a hacker would target a small business rather than a large enterprise.</Typography>
                       </Box>
               </Box>

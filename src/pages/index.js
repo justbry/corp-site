@@ -26,15 +26,14 @@ export default function Home() {
         <Box sx={{
             padding: '5rem',
         }}>
-            <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
+            <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                 <Box>
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
+                </Box>
+                <Box>
                     <Typography variant="h1">Security for your IT infrastructure</Typography>
                     <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk continuously inspects your cloud and IT infrastructure and provides recommendations to help thwart attackers.</Typography>
                     <Button variant="contained" size="large">Secure your systems now</Button>
-                </Box>
-                <Box sx={{ maxWidth: '400px' }}>
-                    {/*<Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>*/}
                 </Box>
             </Box>
         </Box>
@@ -44,7 +43,7 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5',
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
                       <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required." height="313" width="400" style={{ paddingRight: '20px'}}/>
                   </Box>
@@ -60,7 +59,7 @@ export default function Home() {
               display: 'flex',
               padding: '5rem'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
                       <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored.e" height="313" width="400"/>
                   </Box>
@@ -80,7 +79,7 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', marginLeft: 'auto', marginRight: 'auto', flexWrap: 'wrap', textAlign: 'center' }}>
+              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
                       <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team." height="313" width="400"/>
                   </Box>
