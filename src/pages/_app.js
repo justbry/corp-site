@@ -36,7 +36,17 @@ const theme = createTheme({
     text : {
       fontFamily: 'Roboto,Arial,sans-serif',
     }
-  }
+  },
+  // overrides: {
+  //   MultiInputLabel: {
+  //     root: {
+  //       color: "white",
+  //       "&$focused": {
+  //         color: "red"
+  //       }
+  //     }
+  //   }
+  // }
 });
 
 export default function App({ Component, pageProps }) {
