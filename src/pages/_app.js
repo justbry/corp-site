@@ -16,7 +16,7 @@ const theme = createTheme({
       fontSize: '60px',
     },
     h2 : {
-      fontSize: '20px',
+      fontSize: '30px',
     },
     h3 : {
       fontSize: '1.4rem'

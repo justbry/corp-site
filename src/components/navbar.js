@@ -27,7 +27,7 @@ function FullNavBar(){
             }}>
                 {/* width wasn't working on LogoBlue, so I added a box */}
                 <Box sx={{ width: "15rem" }}>
-                    <LogoBlue></LogoBlue>
+                    <Link href="/"><LogoBlue></LogoBlue></Link>
                 </Box>
                 <Box sx={{
                     display: "flex",
@@ -59,19 +59,23 @@ export default function NavBar(){
         return <FullNavBar></FullNavBar>
     }
     else {
-        return <Box sx={{display: "flex", alignItems: "row", width: '100%'}}>
-            <Box sx={{width: "15rem", display: "flex", alignItems: "center"}}>
-                <LogoBlue></LogoBlue>
-            </Box>
-            <Box sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "flex-end",
-                width: "100%"
-            }}>
-                <MenuIcon></MenuIcon>
-            </Box>
+        return (
+            <FullNavBar></FullNavBar>
+            // I tried the below code, but for some reason the logo was not appearing when loading on iOS Chrome or Safari
 
-        </Box>
-    }
+            // <Box sx={{display: "flex", alignItems: "row"}}>
+            //     <Box sx={{width: "15rem", display: "flex", alignItems: "center"}}>
+            //         hello
+            //         <LogoBlue></LogoBlue>
+            //     </Box>
+            // {/*<Box sx={{*/}
+            // {/*    display: "flex",*/}
+            // {/*    alignItems: "center",*/}
+            // {/*    justifyContent: "flex-end",*/}
+            // {/*    width: "100%"*/}
+            // {/*}}>*/}
+            // {/*    <MenuIcon sx={{ width: 45, height: 45, color: '#0c5394',  }}></MenuIcon>*/}
+            // {/*</Box>*/}
+            // </Box>
+        )}
 }
