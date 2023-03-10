@@ -28,7 +28,6 @@ export default function Home() {
               marginLeft: 'auto',
               marginRight: 'auto',
               maxWidth: '1300px',
-              width: '80rem',
               display: "flex",
               flexDirection: 'column',
               textAlign: 'center',
@@ -43,7 +42,7 @@ export default function Home() {
               padding: '1rem',
               alignItems: 'center'
           }}>
-              <Box sx={{ maxWidth: '1200px', minWidth: '50rem', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
+              <Box sx={{ maxWidth: '1200px',  minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
                   <Box className={styles.legalContent}>
                       <p>Last Updated: November 3, 2022</p>
                       <p>These Terms of Service (“<b>Agreement</b>”) are entered into by and between Relay Hawk, Inc. (“<b>Relay Hawk</b>”) and the customer identified on the invoice for purchase of Relay Hawk Service (as defined below) (“<b>Invoice</b>”) that references and incorporates this Agreement by reference (“<b>Customer</b>”). This Agreement governs the Customer’s access and use of the Relay Hawk’s software-as-a-service platform and related applications (the “<b>Relay

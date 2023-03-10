@@ -29,7 +29,6 @@ export default function Home() {
               marginLeft: 'auto',
               marginRight: 'auto',
               maxWidth: '1300px',
-              width: '80rem',
               display: "flex",
               flexDirection: 'column',
               textAlign: 'center',
@@ -45,7 +44,7 @@ export default function Home() {
               alignItems: 'center'
               // backgroundColor: '#f5f5f5',
           }}>
-              <Box sx={{ maxWidth: '1200px', minWidth: '50rem', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
+              <Box sx={{ maxWidth: '1200px', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
                   <Link href={"/legal/terms-of-service"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Terms of Service</Link>
                   <Link href={"/legal/privacy-policy"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Privacy Policy</Link>
                   <Link href={"/legal/sub-processors"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Sub-Processors</Link>

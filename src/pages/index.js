@@ -65,7 +65,7 @@ export default function Home() {
                   </Box>
                   <Box>
                       <Typography variant="h1" >Your systems are continuously monitored.</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk monitors your infrastructure on an ongoing basis. You are notified when a change is detected so your team can react quickly and keep attackers at bay. Relay Hawk also sends a weekly summary email with key performance indicators to ensure your security is trending up..</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk monitors your infrastructure on an ongoing basis. You are notified when a change is detected so your team can react quickly and keep attackers at bay. Relay Hawk also sends a weekly summary email with key performance indicators to ensure your security is trending up.</Typography>
                       <Button href="/secure-your-business" variant="contained" >Sign up</Button>
                   </Box>
                   {/*<Box>*/}

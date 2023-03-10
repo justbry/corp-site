@@ -28,7 +28,6 @@ export default function Home() {
               marginLeft: 'auto',
               marginRight: 'auto',
               maxWidth: '1300px',
-              width: '80rem',
               display: "flex",
               flexDirection: 'column',
               textAlign: 'center',
@@ -43,7 +42,7 @@ export default function Home() {
               padding: '1rem',
               alignItems: 'center'
           }}>
-              <Box sx={{ maxWidth: '1200px', minWidth: '50rem', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
+              <Box sx={{ maxWidth: '1200px', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
                   <Box className={styles.legalContent}>
                       <p>Last Updated: November 1, 2022</p>
 
