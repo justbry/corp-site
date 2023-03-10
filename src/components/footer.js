@@ -13,6 +13,7 @@ export default function Footer(){
             color: "#ffffff"
         }}>
             <Typography variant="text">Copyright 2023 Relay Hawk, Inc. | <Link href={"/legal"} variant="footerLink" underline="hover" color="white">Legal</Link></Typography>
+            <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/22556410.js"></script>
         </Box>
     )
 }
