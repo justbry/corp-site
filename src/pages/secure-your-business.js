@@ -93,7 +93,7 @@ export default function Home() {
                           }}
 
                       />
-                      <Button color="white" variant="contained" size="large" >
+                      <Button color="white" variant="contained" size="large" type="submit">
                           Sign Up
                       </Button>
                   {/*<Button color="white" variant="contained">Sign Up</Button>*/}
