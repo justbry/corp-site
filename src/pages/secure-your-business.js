@@ -3,7 +3,7 @@ import Image from 'next/image'
 import styles from '@/styles/Blog.module.css'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Button, FormGroup, IconButton, InputAdornment, Link, Typography} from "@mui/material";
+import {Alert, Button, FormGroup, IconButton, InputAdornment, Link, Typography} from "@mui/material";
 import Footer from "@/components/footer";
 import LogoWhite from "../components/logo-vertical-white.svg"
 import {TextField} from "@mui/material";
@@ -11,9 +11,42 @@ import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import BuildIcon from '@mui/icons-material/Build';
 import AllInclusiveIcon from '@mui/icons-material/AllInclusive';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
+import * as React from 'react';
+import Snackbar from '@mui/material/Snackbar';
+import CloseIcon from '@mui/icons-material/Close';
 
 
 export default function Home() {
+    const [open, setOpen] = React.useState(false);
+
+    const handleClick = () => {
+        event.preventDefault();
+        setOpen(true);
+    };
+
+    const handleClose = (event, reason) => {
+        if (reason === 'clickaway') {
+            return;
+        }
+
+        setOpen(false);
+    };
+
+    const action = (
+        <React.Fragment>
+            <IconButton
+                size="small"
+                aria-label="close"
+                color="inherit"
+                onClick={handleClose}
+            >
+                <CloseIcon fontSize="small" />
+            </IconButton>
+        </React.Fragment>
+    );
+
+
+
   return (
     <>
       <Head>
@@ -64,6 +97,7 @@ export default function Home() {
                   noValidate
                   autoComplete="off"
                   color="white"
+                  onSubmit={handleClick}
               >
                   {/*<Typography variant="h2" sx={{ color: '#ffffff', textAlign:"center" }}>*/}
                   {/*    <strong>Sign Up</strong>*/}
@@ -129,6 +163,14 @@ export default function Home() {
               {/*</script>*/}
 
           </Box>
+          <Snackbar
+              open={open}
+              autoHideDuration={6000}
+              onClose={handleClose}
+              action={action}
+          >
+              <Alert severity="success">Thank you for your interest in Relay Hawk. We will be in touch soon.</Alert>
+          </Snackbar>
 
           <Footer />
       </Box>
