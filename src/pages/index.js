@@ -24,13 +24,13 @@ export default function Home() {
       }} >
         <NavBar></NavBar>
         <Box sx={{
-            padding: '5rem',
+            padding: '3rem',
         }}>
             <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                 <Box>
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
                 </Box>
-                <Box>
+                <Box sx={{ paddingTop: '30px' }}>
                     <Typography variant="h1">Cybersecurity for your small business</Typography>
                     <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk reduces the likelihood of a successful cybersecurity attack on your business.</Typography>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
