@@ -80,7 +80,7 @@ export default function Home() {
                 <LogoWhite />
               </Box>
                 <Box sx={{ maxWidth: "80rem" }}>
-                  <Typography sx={{ color: '#ffffff', textAlign:"center" }}>Relay Hawk helps secure your business without the business employing a full-time security engineer or spending thousands of dollars consulting with a cyber security expert. Sign up today to stop security breaches before they happen.</Typography>
+                  <Typography sx={{ color: '#ffffff', textAlign:"center" }}>Relay Hawk helps secure your business without the business employing a full-time security engineer or spending thousands of dollars consulting with a cyber security expert. Request more information to stop security breaches before they happen.</Typography>
                 </Box>
                   {/*<Box sx={{ maxWidth: "80rem"}}>*/}
               <Box
@@ -128,7 +128,7 @@ export default function Home() {
 
                       />
                       <Button color="white" variant="contained" size="large" type="submit">
-                          Sign Up
+                          Request more information
                       </Button>
                   {/*<Button color="white" variant="contained">Sign Up</Button>*/}
               </Box>
