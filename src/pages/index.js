@@ -31,9 +31,16 @@ export default function Home() {
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
                 </Box>
                 <Box>
-                    <Typography variant="h1">Security for your IT infrastructure</Typography>
-                    <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk continuously inspects your cloud and IT infrastructure and provides recommendations to help thwart attackers.</Typography>
-                    <Button href="/secure-your-business" variant="contained" size="large">Secure your systems now</Button>
+                    <Typography variant="h1">Cybersecurity for your small business</Typography>
+                    <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk reduces the likelihood of a successful cybersecurity attack on your business.</Typography>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
+                        <Box sx={{ padding: '5px' }}>
+                            <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="outlined" size="large">Schedule a call</Button>
+                        </Box>
+                        <Box sx={{ padding: '5px' }}>
+                            <Button href="/secure-your-business" variant="contained" size="large">Request more information</Button>
+                        </Box>
+                    </Box>
                 </Box>
             </Box>
         </Box>
@@ -45,12 +52,12 @@ export default function Home() {
           }}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
-                      <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required." height="313" width="400" style={{ paddingRight: '20px'}}/>
+                      <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required" height="313" width="400" style={{ paddingRight: '20px'}}/>
                   </Box>
                   <Box>
-                      <Typography variant="h1" >No security expertise is required.</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk employees translate security terminology into language business leaders can relate to and make business decisions on. Don’t worry though, your IT team can read the in-depth technical details.</Typography>
-                      <Button href="/secure-your-business" variant="contained" >Sign up</Button>
+                      <Typography variant="h1" >Identify areas for improvement</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk identifies areas to reduce your cybersecurity risk and prioritizes low-hanging fruit. </Typography>
+                      <Button href="https://meetings.hubspot.com/justin-massey/cybersecurity-risk-assessment" variant="contained" >Schedule a free risk assessment</Button>
                   </Box>
               </Box>
           </Box>
@@ -61,12 +68,12 @@ export default function Home() {
           }}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
-                      <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored.e" height="313" width="400"/>
+                      <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored" height="313" width="400"/>
                   </Box>
                   <Box>
-                      <Typography variant="h1" >Your systems are continuously monitored.</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk monitors your infrastructure on an ongoing basis. You are notified when a change is detected so your team can react quickly and keep attackers at bay. Relay Hawk also sends a weekly summary email with key performance indicators to ensure your security is trending up.</Typography>
-                      <Button href="/secure-your-business" variant="contained" >Sign up</Button>
+                      <Typography variant="h1" >Continuous monitoring</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk notifies you when an issue is identified so your team can react quickly and keep the attackers at bay.</Typography>
+                      <Button href="https://app.relayhawk.com/signup" variant="contained" >Sign up</Button>
                   </Box>
                   {/*<Box>*/}
                   {/*    <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored.e" height="313" width="400"/>*/}
@@ -81,12 +88,12 @@ export default function Home() {
           }}>
               <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
                   <Box>
-                      <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team." height="313" width="400"/>
+                      <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team" height="313" width="400"/>
                   </Box>
                   <Box>
                       <Typography variant="h1" >Collaborate with your entire team.</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >You can invite your entire team to use Relay Hawk at no additional cost. Your business leaders can review the findings, assign the IT team to fix issues, and review the status of the fixes. The IT team can log in and review the findings, see what they have been assigned, and check to see if their fixes are working.</Typography>
-                      <Button href="/secure-your-business" variant="contained" >Secure your systems now</Button>
+                      <Button href="/secure-your-business" variant="contained" >Request more information</Button>
                   </Box>
               </Box>
           </Box>
