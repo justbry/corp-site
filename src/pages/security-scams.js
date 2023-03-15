@@ -54,7 +54,7 @@ export default function Home() {
         <meta name="description" content="Security scams are on the rise. Prepare you and your employees by watching this short video on how security scams work." />
 
           <meta name="url" property="og:url" content="https://www.relayhawk.com/security-scams" />
-          {/*<meta name="image" property="og:image" content="https://corp-site-git-main-relay-hawk.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwhy-would-a-hacker-target-my-business.d02207e2.png&w=1920&q=75" />*/}
+          <meta name="image" property="og:image" content="https://www.relayhawk.com/_next/image?url=%2Fsecurity_center_code0x268d3.png&w=640&q=75" />
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
@@ -62,7 +62,7 @@ export default function Home() {
           <meta name="twitter:site" content="@relay_hawk" />
           <meta name="twitter:title" content="How do security scams work?" />
           <meta name="twitter:description" content="Learn how to prepare you and your employees for security scams by watching this short video." />
-          {/*<meta name="twitter:image" content="https://corp-site-git-main-relay-hawk.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwhy-would-a-hacker-target-my-business.d02207e2.png&w=1920&q=75" />*/}
+          <meta name="twitter:image" content="https://www.relayhawk.com/_next/image?url=%2Fsecurity_center_code0x268d3.png&w=640&q=75" />
 
       </Head>
       <Box sx={{
