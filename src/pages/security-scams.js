@@ -11,6 +11,7 @@ export default function Home() {
     <>
       <Head>
         <title>How do security scams work? | Relay Hawk</title>
+          <link rel="canonical" href="https://www.relayhawk.com/security-scams" />
         <meta name="description" content="Security scams are on the rise. Prepare you and your employees by watching this short video on how security scams work." />
 
           <meta name="url" property="og:url" content="https://www.relayhawk.com/security-scams" />
