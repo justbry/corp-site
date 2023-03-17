@@ -13,6 +13,7 @@ export default function Home() {
     <>
       <Head>
         <title>Why would a hacker target my business? | Relay Hawk</title>
+          <link rel="canonical" href="https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business" />
           <meta name="title" property="og:title" content="Why would a hacker target my business?" />
           <meta name="description" property="og:description" content="Learn why a hacker would target a small business rather than a large enterprise." />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business" />
