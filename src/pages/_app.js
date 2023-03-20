@@ -11,33 +11,41 @@ const theme = createTheme({
     white: {
       main: "#ffffff",
       contrastText: "#0c5394"
+    },
+    text: {
+        primary: '#2B333B'
     }
   },
   typography : {
+    fontFamily : "-apple-system, objektiv-mk1, Roboto, sans-serif",
     h1 : {
       fontSize: '60px',
+        color: '#161A1D'
     },
     h2 : {
       fontSize: '30px',
     },
     h3 : {
-      fontSize: '1.4rem'
+      fontSize: '1.4rem',
     },
     navLink : {
-      fontFamily: 'Roboto,Arial,sans-serif',
       paddingRight:'1rem',
+      fontFamily : "-apple-system, objektiv-mk1, Roboto, sans-serif",
     },
+      blogNav : {
+        color: '#ffffff'
+          // paddingRight:'1rem',
+          // fontFamily : "-apple-system, objektiv-mk1, Roboto, sans-serif",
+      },
     textLink : {
       fontFamily: 'Roboto,Arial,sans-serif',
     },
     footerLink : {
-      fontFamily: 'Roboto,Arial,sans-serif',
       lineHeight: '40px',
-      color: '#ffffff'
+      color: '#ffffff',
+      fontFamily : "-apple-system, objektiv-mk1, Roboto, sans-serif",
     },
-    text : {
-      fontFamily: 'Roboto,Arial,sans-serif',
-    }
+
   },
   // overrides: {
   //   MultiInputLabel: {
