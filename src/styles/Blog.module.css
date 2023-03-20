@@ -19,6 +19,13 @@ a.post, a:visited.blogNav {
     font-size: 14px;
 }
 
+a.anchor {
+    display: block;
+    position: relative;
+    top: -70px;
+    visibility: hidden;
+}
+
 .blogNav:hover {
     /*color: #0C5394;*/
     background-color: #AAD3F8;
