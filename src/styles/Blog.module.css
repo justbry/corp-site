@@ -3,12 +3,64 @@ a:link.post{
 }
 
 a.post, a:visited.post {
-    color: black;
+    color: #161A1D;
+}
+
+a:link.blogNav{
+    text-decoration: none!important;
+    color: #161A1D;
+}
+
+a.post, a:visited.blogNav {
+    color: #161A1D;
+}
+
+.blogNav {
+    font-size: 14px;
+}
+
+a.anchor {
+    display: block;
+    position: relative;
+    top: -70px;
+    visibility: hidden;
+}
+
+.blogNav:hover {
+    /*color: #0C5394;*/
+    background-color: #AAD3F8;
 }
 
 .blogContent {
-    font-family: Roboto,Arial,sans-serif;
+    font-family: objektiv-mk1,Roboto,Arial,sans-serif;
+    /*font-size: 10px;*/
 }
+a:link.blogContent, a:visited.blogContent{
+    text-decoration: none!important;
+    color: #0C5394;
+}
+
+.post {
+    color: #161A1D;
+    font-size: 16px;
+    line-height: 32px;
+}
+
+p.post {
+    margin-bottom: 100px;
+}
+
+.blogParagraph {
+    margin-bottom: 32px;
+}
+
+/*.blogContent.p {*/
+/*    font-size: 20px;*/
+/*}*/
+
+/*p {*/
+/*    font-size: 20px;*/
+/*}*/
 
 /*.main {*/
 /*  display: flex;*/

@@ -13,14 +13,14 @@ function FullNavBar(){
             width: '100%',
             position: 'sticky',
             top: '0',
-            backgroundColor: '#ffffff'
+            backgroundColor: '#ffffff',
+            height: '70px',
         }}>
             <Box sx={{
-                paddingTop: ".5rem",
-                paddingBottom: ".5rem",
+                paddingTop: "10px",
                 marginLeft: 'auto',
                 marginRight: 'auto',
-                maxWidth: '1300px',
+                maxWidth: '800px',
                 // width: '80rem',
                 display: "flex",
                 alignItems: "center",
@@ -35,7 +35,7 @@ function FullNavBar(){
                     justifyContent: "flex-end",
                     width: "100%"
                 }}>
-                    <Box sx={{ alignItems: "center" }}>
+                    <Box sx={{ alignItems: "center", fontSize: '16px' }}>
                         <Link href={"/"} underline="hover" variant="navLink">Home</Link>
                         <Link href={"/blog"} underline="hover" variant="navLink">Blog</Link>
                         <Link href={"/pricing"} underline="hover" variant="navLink">Pricing</Link>
