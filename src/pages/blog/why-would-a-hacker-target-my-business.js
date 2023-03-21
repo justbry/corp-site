@@ -21,7 +21,7 @@ const style = {
     left: '50%',
     transform: 'translate(-50%, -50%)',
     maxWidth: 900,
-    backgroundColor: '#04122E',
+    backgroundImage: `linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 112.23%)`,
     boxShadow: 24,
     borderRadius: "10px",
 };
@@ -60,7 +60,7 @@ function SubscribeSection(props) {
 
     if (subscribed) {
         return (
-            <Box><Typography sx={{ color: "#F5FAFF" }}>Thank you for subscribing!</Typography></Box>
+            <Box><Typography sx={{ color: "#062247" }}>Thank you for subscribing!</Typography></Box>
         )
     } else {
         return (
@@ -69,12 +69,26 @@ function SubscribeSection(props) {
                 flexDirection: 'row',
                 gap: '16px'
             }}>
-                <TextField sx={{background: "#ffffff", borderRadius: "10px", width: "280px"}}
-                           label="Your email address"/>
-                <Button variant="contained" onClick={handleSubscribe} sx={{
-                    borderRadius: "10px",
-                    background: '#0C5394'
-                }}>
+                <TextField
+                    sx={{
+                        background: "#ffffff",
+                        borderRadius: "10px",
+                        width: "280px"
+                    }}
+                    InputLabelProps={{
+                        style: { color: '#04122E' },
+                    }}
+                    label="Your email address"
+                />
+                <Button variant="contained"
+                        onClick={handleSubscribe}
+                        sx={{
+                            borderRadius: "10px",
+                            background: '#0C5394'
+                        }}
+
+
+                >
                     Subscribe
                 </Button>
             </Box>
@@ -93,7 +107,6 @@ function Post() {
     // exit intent modal
     const [open, setOpen] = React.useState(false);
     const handleOpen = () => setOpen(true);
-    // const handleClose = () => setOpen(false);
     function handleClose() {
         setOpen(false);
         unsubscribe();
@@ -163,29 +176,18 @@ function Post() {
                                 fontSize: 48,
                                 fontWeight: 700,
                                 backgroundColor: "primary",
-                                backgroundImage: `linear-gradient(270deg, #AAD3F8 -13.24%, #429DF0 67.28%)`,
+                                color: '#062247',
                                 backgroundSize: "100%",
-                                backgroundRepeat: "repeat",
-                                backgroundClip: "text",
-                                WebkitBackgroundClip: "text",
-                                WebkitTextFillColor: "transparent",
-                                lineHeight: "48px"
+                                lineHeight: "48px",
+                                maxWidth: "500px"
                             }} >
-                                Receive cybersecurity tips to your inbox
+                                Get cybersecurity tips in your inbox
                             </Typography>
                         </Box>
                         {/* email subscription div */}
                         <SubscribeSection unsubscribe={unsubscribe} />
-                        <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us, we don't spam.</Typography>
-
-
+                        <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
                     </Box>
-                    {/*<Typography id="modal-modal-title" variant="h6" component="h2">*/}
-                    {/*    Text in a modal*/}
-                    {/*</Typography>*/}
-                    {/*<Typography id="modal-modal-description" sx={{ mt: 2 }}>*/}
-                    {/*    Duis mollis, est non commodo luctus, nisi erat porttitor ligula.*/}
-                    {/*</Typography>*/}
                 </Box>
             </Modal>
         </Box>
