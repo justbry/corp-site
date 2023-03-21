@@ -63,7 +63,7 @@ export default function Home() {
                   {/*<Typography sx={{ lineHeight: '2.5em' }}>Additional IPs can be added for $20/month billed annually</Typography>*/}
                   {/*<Typography sx={{ lineHeight: '2.5em' }}>$500/month is billed annually at $6,000</Typography>*/}
                   <Box sx={{ paddingTop: '1rem' }}>
-                    <Button variant="outlined" color="white">Sign Up</Button>
+                    <Button variant="outlined" color="white" href={"https://app.relayhawk.com/signup"}>Sign Up</Button>
                   </Box>
               </Box>
           </Box>
