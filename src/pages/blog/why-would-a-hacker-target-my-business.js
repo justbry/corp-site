@@ -3,13 +3,28 @@ import Image from 'next/image'
 import styles from '@/styles/Blog.module.css'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Typography} from "@mui/material";
+import {TextField, Typography} from "@mui/material";
 import Footer from "@/components/footer";
 import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
-import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
+import {CancelOutlined, Facebook, LinkedIn, Twitter} from "@mui/icons-material";
 import Link from "@mui/material/Link";
 import useMediaQuery from '@mui/material/useMediaQuery';
+import Modal from '@mui/material/Modal';
+import Button from '@mui/material/Button';
+import * as React from 'react';
+import { useExitIntent } from 'use-exit-intent'
 
+
+const style = {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    maxWidth: 900,
+    backgroundImage: `linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 112.23%)`,
+    boxShadow: 24,
+    borderRadius: "10px",
+};
 
 function TOC() {
     return (
@@ -35,7 +50,68 @@ function TOC() {
     )
 }
 
+function SubscribeSection(props) {
+    const [subscribed, setSubscribed] = React.useState(false);
+
+    function handleSubscribe() {
+        setSubscribed(true)
+        props.unsubscribe()
+    }
+
+    if (subscribed) {
+        return (
+            <Box><Typography sx={{ color: "#062247" }}>Thank you for subscribing!</Typography></Box>
+        )
+    } else {
+        return (
+            <Box sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                gap: '16px'
+            }}>
+                <TextField
+                    sx={{
+                        background: "#ffffff",
+                        borderRadius: "10px",
+                        width: "280px"
+                    }}
+                    InputLabelProps={{
+                        style: { color: '#04122E' },
+                    }}
+                    label="Your email address"
+                />
+                <Button variant="contained"
+                        onClick={handleSubscribe}
+                        sx={{
+                            borderRadius: "10px",
+                            background: '#0C5394'
+                        }}
+
+
+                >
+                    Subscribe
+                </Button>
+            </Box>
+        )
+    }
+}
+
 function Post() {
+    // exit intent detection handler
+    const { registerHandler, unsubscribe } = useExitIntent()
+    registerHandler({
+        id: 'openModal',
+        handler: () => handleOpen()
+    })
+
+    // exit intent modal
+    const [open, setOpen] = React.useState(false);
+    const handleOpen = () => setOpen(true);
+    function handleClose() {
+        setOpen(false);
+        unsubscribe();
+    }
+
     return (
         <Box className={styles.post}>
             <Box sx={{ display: 'flex', columnGap: '12px' }}>
@@ -44,8 +120,7 @@ function Post() {
                 <Link href="https://www.facebook.com/sharer/sharer.php?u=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Facebook></Facebook></Link>
             </Box>
             <a className={styles.anchor} id="a-small-business-analogy"/>
-            {/*<Link className={}*/}
-            <h2 >A small business analogy</h2>
+            <h2>A small business analogy</h2>
             <p className={styles.blogParagraph}>Imagine you’re running a small plumbing business. You’ve spent most of your savings to start, and a lot of time building a loyal customer base. Your storefront is small, containing only a few low-cost plumbing items and the equipment you need to do your job. You receive low foot traffic and know that the neighborhood has a minimal amount of crime, so you decide not to install any security cameras in the store. You never really think about the security of your business, until one day you return to find your business ransacked and burglarized.</p>
             <p className={styles.blogParagraph}>With every window broken and all of your merchandise and equipment stolen, you remember that you purchased the weakest property insurance policy, and also skipped on business income insurance. You are now out of operation until you can assess the risk, and are financially reliable for most, if not all, of the damage. As a small business owner, you’re already struggling to make ends meet, and this could mean the end of your business.</p>
             <p className={styles.blogParagraph}>Next door to your business is a small jewelry store. The sparkling gems in the window garner a lot of attention from people on the street. The store is a magnet for the wealthy and famous. The price of one ring in the window is worth the price of all of the merchandise in your store. There are security guards at every door, multiple security cameras inside and outside of the store, and appointment-only viewing for certain items. The place looks like a fortress next to your very small, and now damaged, storefront.</p>
@@ -72,6 +147,49 @@ function Post() {
             <h2>How do I secure my business?</h2>
             <p className={styles.blogParagraph}>While there are many ways to secure your environment on your own, as a small business, you may not have the time, money, and resources to do this. If you need an extra hand, use Relay Hawk to assess your security controls and threats before they even occur.</p>
             <p className={styles.blogParagraph}>Relay Hawk is a tool that helps secure your business without the need to employ a full-time security expert. Identify misconfigurations early, such as remote desktop servers, backend servers, and databases that should not be exposed to the internet. With always-changing laws, rules, and regulations, Relay Hawk helps you stay on top of compliance requirements like PCI and HIPAA. Secure your internal infrastructure and applications, implement security controls, and more.</p>
+            <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+            >
+                <Box sx={style}>
+                    <CancelOutlined sx={{
+                        width: 32,
+                        height: 32,
+                        position:"absolute",
+                        top:16,
+                        right:16,
+                        color: "#2B333B",
+                        '&:hover': {
+                            cursor: 'pointer',
+                            color: "#576775"
+                        }
+                    }}
+                                    onClick={handleClose}
+
+                    />
+                    <Box sx={{  display: "flex", flexDirection: 'column', justifyContent: 'center', alignItems: 'center', paddingLeft: '64px', paddingRight: '64px', paddingTop: '96px', paddingBottom: '96px', gap: '16px' }}>
+                        <Box sx={{ paddingBottom: "16px" }}>
+                            <Typography sx={{
+                                textAlign: "center",
+                                fontSize: 48,
+                                fontWeight: 700,
+                                backgroundColor: "primary",
+                                color: '#062247',
+                                backgroundSize: "100%",
+                                lineHeight: "48px",
+                                maxWidth: "500px"
+                            }} >
+                                Get cybersecurity tips in your inbox
+                            </Typography>
+                        </Box>
+                        {/* email subscription div */}
+                        <SubscribeSection unsubscribe={unsubscribe} />
+                        <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
+                    </Box>
+                </Box>
+            </Modal>
         </Box>
     )
 }
