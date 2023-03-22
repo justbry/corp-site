@@ -15,6 +15,7 @@ function FullNavBar(){
             top: '0',
             backgroundColor: '#ffffff',
             height: '70px',
+            zIndex: 100,
         }}>
             <Box sx={{
                 paddingTop: "10px",
