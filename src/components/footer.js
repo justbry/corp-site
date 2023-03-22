@@ -21,6 +21,7 @@ const useScript = url => {
 };
 
 export default function Footer(){
+    // Hubspot tracking cookie
     useScript('https://js.hs-scripts.com/22556410.js')
     return (
         <Box sx={{
