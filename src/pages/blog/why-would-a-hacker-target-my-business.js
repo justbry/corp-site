@@ -86,7 +86,7 @@ function SubscribeSection(props) {
                     label="Your email address"
                 />
                 <Button variant="contained"
-                        onClick={handleSubscribe}
+                        type="submit"
                         sx={{
                             borderRadius: "10px",
                             background: '#0C5394'
