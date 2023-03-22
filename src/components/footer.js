@@ -25,13 +25,20 @@ export default function Footer(){
     useScript('https://js.hs-scripts.com/22556410.js')
     return (
         <Box sx={{
+            height: '100%',
             display: 'flex',
-            flexDirection: 'column',
-            padding: '5rem',
+            flexDirection: 'row',
             backgroundColor: '#000000',
-            color: "#ffffff"
+            color: "#ffffff",
+            alignItems: "center"
         }}>
+            <Box sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                paddingLeft: "48px"
+            }}>
             <Typography variant="text">Copyright 2023 Relay Hawk, Inc. | <Link href={"/legal"} variant="footerLink" underline="hover" color="white">Legal</Link></Typography>
+            </Box>
         </Box>
     )
 }
