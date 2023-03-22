@@ -51,6 +51,7 @@ function TOC() {
 }
 
 function SubscribeSection(props) {
+    // required props = unsubscribe
     const [subscribed, setSubscribed] = React.useState(false);
 
     function handleSubscribe() {
@@ -99,21 +100,7 @@ function SubscribeSection(props) {
     }
 }
 
-function Post() {
-    // exit intent detection handler
-    const { registerHandler, unsubscribe } = useExitIntent()
-    registerHandler({
-        id: 'openModal',
-        handler: () => handleOpen()
-    })
-
-    // exit intent modal
-    const [open, setOpen] = React.useState(false);
-    const handleOpen = () => setOpen(true);
-    function handleClose() {
-        setOpen(false);
-        unsubscribe();
-    }
+function Post(props) {
 
     return (
         <Box className={styles.post}>
@@ -151,8 +138,8 @@ function Post() {
             <p className={styles.blogParagraph}>While there are many ways to secure your environment on your own, as a small business, you may not have the time, money, and resources to do this. If you need an extra hand, use Relay Hawk to assess your security controls and threats before they even occur.</p>
             <p className={styles.blogParagraph}>Relay Hawk is a tool that helps secure your business without the need to employ a full-time security expert. Identify misconfigurations early, such as remote desktop servers, backend servers, and databases that should not be exposed to the internet. With always-changing laws, rules, and regulations, Relay Hawk helps you stay on top of compliance requirements like PCI and HIPAA. Secure your internal infrastructure and applications, implement security controls, and more.</p>
             <Modal
-                open={open}
-                onClose={handleClose}
+                open={props.open}
+                onClose={props.handleClose}
                 aria-labelledby="modal-modal-title"
                 aria-describedby="modal-modal-description"
             >
@@ -169,7 +156,7 @@ function Post() {
                             color: "#576775"
                         }
                     }}
-                                    onClick={handleClose}
+                                    onClick={props.handleClose}
 
                     />
                     <Box sx={{  display: "flex", flexDirection: 'column', justifyContent: 'center', alignItems: 'center', paddingLeft: '64px', paddingRight: '64px', paddingTop: '96px', paddingBottom: '96px', gap: '16px' }}>
@@ -188,7 +175,7 @@ function Post() {
                             </Typography>
                         </Box>
                         {/* email subscription div */}
-                        <SubscribeSection unsubscribe={unsubscribe} />
+                        <SubscribeSection {...props} />
                         <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
                     </Box>
                 </Box>
@@ -197,7 +184,7 @@ function Post() {
     )
 }
 
-function Content() {
+function Content(props) {
     const twoColumns = useMediaQuery('(min-width:600px)');
     if (twoColumns) {
         return (
@@ -212,7 +199,7 @@ function Content() {
                 }}
             >
                 <TOC />
-                <Post />
+                <Post {...props} />
             </Box>
         )
     } else {
@@ -232,6 +219,21 @@ function Content() {
 }
 
 export default function Home() {
+    // exit intent detection handler
+    const { registerHandler, unsubscribe } = useExitIntent()
+    registerHandler({
+        id: 'openModal',
+        handler: () => handleOpen()
+    })
+
+    // exit intent modal
+    const [open, setOpen] = React.useState(false);
+    const handleOpen = () => setOpen(true);
+    function handleClose() {
+        setOpen(false);
+        unsubscribe();
+    }
+
   return (
     <>
       <Head>
@@ -253,7 +255,7 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem auto auto 10rem',
+          gridTemplateRows: '5rem auto auto auto 200px',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
@@ -279,9 +281,73 @@ export default function Home() {
                   <Box sx={{ maxWidth: 1200}} >
                       <Image src={BlogImage} alt="text" layout="responsive" />
                   </Box>
-                  <Content />
+                  <Content
+                      open={open}
+                      unsubscribe={unsubscribe}
+                      handleClose={handleClose}
+                  />
 
               </Box>
+          </Box>
+          <Box>
+              <Box sx={{ height: "300px", width: "100%" }}>
+                  <Box sx={{
+                      // paddingLeft:"16px",
+                      // paddingRight: "16px",
+                      display: "flex",
+                      flexDirection: "column",
+                      marginLeft: 'auto',
+                      marginRight: 'auto',
+                      alignItems: 'center'
+                  }}>
+                      <Box sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          padding: "0px",
+                          position: "absolute",
+                          maxWidth: '900px',
+                          width: "100%",
+                          height: "300px",
+                          background: "linear-gradient(90deg, #AAD3F8 -88.31%, #FCFCFD 52.17%, #F5FAFF 102.78%)",
+                          boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.25)"
+                      }} >
+                          <Box sx={{
+                              width: "100%",
+                              height: "8px",
+                              background: "linear-gradient(90deg, #04122F 0%, #429DF0 100%)",
+                          }}>
+                              <Box sx={{
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  justifyContent: "center",
+                                  alignItems: "center",
+                                  padding: "0px",
+                                  gap: "24px",
+                                  height: "300px",
+                                  paddingLeft:"16px",
+                                  paddingRight: "16px",
+
+                              }}>
+                                  <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Stay tuned for updates</Typography>
+                                  <Typography sx={{ fontSize: "20px", color: "#062247", textAlign: "center", lineHeight: "26px" }}>Get the latest cybersecurity news and tips from our experts</Typography>
+                                  <SubscribeSection unsubscribe={unsubscribe} />
+                              </Box>
+
+                          </Box>
+                      </Box>
+                  </Box>
+                  <Box sx={{
+                      position: "relative",
+                      top: "50%",
+                      bottom: "0%",
+                      height: "150px",
+                      backgroundColor: '#F2F5F7',
+                      zIndex: -1
+                  }}></Box>
+
+              </Box>
+              <Box sx={{ backgroundColor: '#F2F5F7',  height: "150px", width:"100%"}}></Box>
           </Box>
           <Footer />
       </Box>
