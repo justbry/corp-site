@@ -64,7 +64,10 @@ function SubscribeSection(props) {
         )
     } else {
         return (
-            <Box sx={{
+            <Box
+                component="form"
+                onSubmit={handleSubscribe}
+                sx={{
                 display: 'flex',
                 flexDirection: 'row',
                 gap: '16px'
