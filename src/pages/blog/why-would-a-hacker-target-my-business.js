@@ -29,7 +29,7 @@ const style = {
 function TOC() {
     return (
         <Box>
-            <Box sx={{ position: 'sticky', top: 70, display: 'flex', flexDirection: 'column', rowGap: '16px', }} >
+            <Box sx={{ position: 'sticky', top: 70, display: 'flex', flexDirection: 'column', rowGap: '16px', zIndex: -1, }} >
                 <Typography><a className={styles.blogNav} href="#a-small-business-analogy">A small business analogy</a></Typography>
                 <Typography><a className={styles.blogNav} href="#why-would-a-hacker-target-your-small-business">So, why would a cybercriminal or hacker potentially target your small business?</a></Typography>
                 <Box sx={{
