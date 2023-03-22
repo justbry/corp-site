@@ -71,7 +71,8 @@ function SubscribeSection(props) {
                 sx={{
                 display: 'flex',
                 flexDirection: 'row',
-                gap: '16px'
+                gap: '16px',
+                    padding: '10px'
             }}>
                 <TextField
                     sx={{
@@ -290,10 +291,10 @@ export default function Home() {
               </Box>
           </Box>
           <Box>
-              <Box sx={{ height: "300px", width: "100%" }}>
+              <Box sx={{
+                  height: "300px",
+              }}>
                   <Box sx={{
-                      // paddingLeft:"16px",
-                      // paddingRight: "16px",
                       display: "flex",
                       flexDirection: "column",
                       marginLeft: 'auto',
@@ -307,7 +308,10 @@ export default function Home() {
                           padding: "0px",
                           position: "absolute",
                           maxWidth: '900px',
-                          width: "100%",
+                          // this media selector fixes some overhang on the subscribe section on mobile.
+                          '@media (min-width: 1000px)': {
+                              width: "100%"
+                          },
                           height: "300px",
                           background: "linear-gradient(90deg, #AAD3F8 -88.31%, #FCFCFD 52.17%, #F5FAFF 102.78%)",
                           boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.25)"
