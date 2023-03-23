@@ -3,14 +3,15 @@ import matter from 'gray-matter'
 import path from 'path'
 import ReactMarkdown from 'react-markdown'
 import Box from "@mui/material/Box";
+import BlogLayout from "@/components/blog-layout";
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
 export default function PostPage({ content, frontMatter }) {
     return (
-        <Box>
+        <BlogLayout>
                 <ReactMarkdown children={content} />
-        </Box>
+        </BlogLayout>
     )
 }
 
