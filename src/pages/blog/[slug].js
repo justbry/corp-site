@@ -41,9 +41,6 @@ function renderImage(props) {
     console.log('here')
     const { src, alt } = props;
     return (
-        //                         <Box sx={{ maxWidth: 1200}} >
-        //                             <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
-        //                         </Box>
         <Box sx={{ maxWidth: 500 }}>
             <Image src={src} alt={alt} width={0} height={0} layout="responsive"/>
         </Box>
