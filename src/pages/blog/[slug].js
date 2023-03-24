@@ -3,14 +3,56 @@ import matter from 'gray-matter'
 import path from 'path'
 import ReactMarkdown from 'react-markdown'
 import BlogLayout from "@/components/blog-layout";
+import {createElement} from "react";
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
+// my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
+
+
+
 export default function PostPage({ content, matterData }) {
+    const toc = [];
+
+    function addToTOC (props) {
+        const {level, node, children} = props
+        const heading = props.children[0]
+        if (level && children && typeof heading === "string") {
+            // we want to add the "id" attribute to the <h> tag so that we can reference it in the TOC
+            const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            toc.push({
+                "level": level,
+                "id": id,
+                title: heading
+            })
+            console.log(toc)
+            // if we don't return anything, the headings will just disappear from the blog
+            return createElement(props.node.tagName, {id}, props.children);
+        } else {
+            return createElement(props.node.tagName, props, props.children);
+        }
+
+    }
     return (
+        <>
         <BlogLayout matterData={matterData}>
-                <ReactMarkdown children={content}/>
+                <ReactMarkdown
+                    children={content}
+                    components={{
+                        h1: addToTOC,
+                        h2: addToTOC
+                    }}
+                />
         </BlogLayout>
+            { console.log(toc) }
+            <ul className="table-of-contents">
+                {toc.map(({level, id, title}) => (
+                    <li key={id} className={`toc-entry-level-${level}`}>
+                        <a href={`#${id}`}>{title}</a>
+                    </li>
+                ))}
+            </ul>
+        </>
     )
 }
 
