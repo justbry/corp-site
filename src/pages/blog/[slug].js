@@ -15,6 +15,7 @@ import { useRouter } from 'next/router'
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
 // my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
+// Stewart said I may need to look into this to fix the rehydration error: https://nextjs.org/docs/advanced-features/dynamic-import
 const toc = [];
 
 function addToTOC (props) {

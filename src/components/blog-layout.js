@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {TextField, Typography} from "@mui/material";
 import Footer from "@/components/footer";
-import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
+// import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
 import {CancelOutlined, Facebook, LinkedIn, Twitter} from "@mui/icons-material";
 import Modal from '@mui/material/Modal';
 import Button from '@mui/material/Button';
@@ -13,6 +13,7 @@ import * as React from 'react';
 import { useExitIntent } from 'use-exit-intent'
 import Link from "@mui/material/Link";
 import {useRouter} from "next/router";
+// import process from "next/dist/build/webpack/loaders/resolve-url-loader/lib/postcss";
 
 
 const style = {
@@ -26,29 +27,29 @@ const style = {
     borderRadius: "10px",
 };
 
-function TOC() {
-    return (
-        <Box>
-            <Box sx={{ position: 'sticky', top: 70, display: 'flex', flexDirection: 'column', rowGap: '16px', }} >
-                <Typography><a className={styles.blogNav} href="@/components/blog#a-small-business-analogy">A small business analogy</a></Typography>
-                <Typography><a className={styles.blogNav} href="@/components/blog#why-would-a-hacker-target-your-small-business">So, why would a cybercriminal or hacker potentially target your small business?</a></Typography>
-                <Box sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    rowGap: '16px',
-                    paddingLeft: '24px'
-                }}>
-                    <Typography><a className={styles.blogNav} href="@/components/blog#havent-thought-about-cyber-security">You haven’t thought about cybersecurity, or take it seriously</a></Typography>
-                    <Typography><a className={styles.blogNav} href="@/components/blog#victim-by-proxy">You’re a victim, by proxy</a></Typography>
-                    <Typography><a className={styles.blogNav} href="@/components/blog#tunnel">Your small business is a tunnel into larger organizations</a></Typography>
-                    <Typography><a className={styles.blogNav} href="@/components/blog#ransomware">Ransomware against your small business is more likely to succeed</a></Typography>
-                    <Typography><a className={styles.blogNav} href="@/components/blog#customer-data">Your customer data is valuable in larger attacks</a></Typography>
-                </Box>
-                <Typography><a className={styles.blogNav} href="@/components/blog#how-do-i-secure-my-business">How do I secure my business?</a></Typography>
-            </Box>
-        </Box>
-    )
-}
+// function TOC() {
+//     return (
+//         <Box>
+//             <Box sx={{ position: 'sticky', top: 70, display: 'flex', flexDirection: 'column', rowGap: '16px', }} >
+//                 <Typography><a className={styles.blogNav} href="@/components/blog#a-small-business-analogy">A small business analogy</a></Typography>
+//                 <Typography><a className={styles.blogNav} href="@/components/blog#why-would-a-hacker-target-your-small-business">So, why would a cybercriminal or hacker potentially target your small business?</a></Typography>
+//                 <Box sx={{
+//                     display: 'flex',
+//                     flexDirection: 'column',
+//                     rowGap: '16px',
+//                     paddingLeft: '24px'
+//                 }}>
+//                     <Typography><a className={styles.blogNav} href="@/components/blog#havent-thought-about-cyber-security">You haven’t thought about cybersecurity, or take it seriously</a></Typography>
+//                     <Typography><a className={styles.blogNav} href="@/components/blog#victim-by-proxy">You’re a victim, by proxy</a></Typography>
+//                     <Typography><a className={styles.blogNav} href="@/components/blog#tunnel">Your small business is a tunnel into larger organizations</a></Typography>
+//                     <Typography><a className={styles.blogNav} href="@/components/blog#ransomware">Ransomware against your small business is more likely to succeed</a></Typography>
+//                     <Typography><a className={styles.blogNav} href="@/components/blog#customer-data">Your customer data is valuable in larger attacks</a></Typography>
+//                 </Box>
+//                 <Typography><a className={styles.blogNav} href="@/components/blog#how-do-i-secure-my-business">How do I secure my business?</a></Typography>
+//             </Box>
+//         </Box>
+//     )
+// }
 
 function SubscribeSection(props) {
     // required props = unsubscribe
@@ -120,17 +121,19 @@ export default function BlogLayout({matterData, children}) {
     }
 
     const { asPath, pathname }  = useRouter()
-    const url = "https://www.relayhawk.com" + asPath
+    // const url = "https://www.relayhawk.com" + asPath
+    // // const image_path = "public/blog/" + matterData.image
+    // // import BlogImage from image_path
 
     return (
         <>
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
-                <link rel="canonical" href={url} />
+                <link rel="canonical" href={matterData.url} />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
-                <meta name="url" property="og:url" content={url} />
+                <meta name="url" property="og:url" content={matterData.url} />
                 <meta name="image" property="og:image" content={matterData.imageURL} />
                 <meta name="type" property="og:website" content="website" />
 
@@ -167,7 +170,7 @@ export default function BlogLayout({matterData, children}) {
                 }}>
                     <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '128px', }}>
                         <Box sx={{ maxWidth: 1200}} >
-                            <Image src={BlogImage} alt="text" layout="responsive" />
+                            <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
                         </Box>
                         <Box className={styles.post}>
                             { children }
