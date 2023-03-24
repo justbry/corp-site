@@ -5,6 +5,10 @@ import ReactMarkdown from 'react-markdown'
 import BlogLayout from "@/components/blog-layout";
 import {createElement} from "react";
 import styles from "@/styles/Blog.module.css";
+import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
+import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
+import * as React from "react";
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -43,33 +47,52 @@ function RenderMarkdown(props) {
 
 function TOC(){
     return (
-        <ul className={styles.toc}>
+        <Box className={styles.toc}>
             {toc.map(item => {
                 const link = "#" + item.id
                 if (item.level === 1) {
-                    return <li className={styles.tocEntryLevelOne}>
+                    return <div className={styles.tocEntryLevelOne}>
                         <a href={link}>{item.title}</a>
-                    </li>;
+                    </div>;
                 } else if (item.level === 2) {
-                    return <li className={styles.tocEntryLevelTwo}>
+                    return <div className={styles.tocEntryLevelTwo}>
                         <a href={link}>{item.title}</a>
-                    </li>;
+                    </div>;
                 }
                 return null;
             })}
-        </ul>
+        </Box>
     )
 }
 
 export default function PostPage({ content, matterData }) {
     return (
-        <>
+        <Box>
             <BlogLayout matterData={matterData}>
-                <RenderMarkdown content={content} />
-                {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
-                <TOC />
+                <Box
+                    sx={{
+                        display: 'grid',
+                        gridTemplateAreas: "toc body",
+                        gridTemplateColumns: "1fr 2fr",
+                        paddingTop: '24px',
+                        columnGap: '32px',
+                    }}
+                >   <Box sx={{}}>
+                    <Box sx={{ display: 'flex', columnGap: '12px' }}>
+                        {/* todo: parameterize URLs */}
+                        <Link href="https://twitter.com/share?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Twitter></Twitter></Link>
+                        <Link href="https://www.linkedin.com/shareArticle?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><LinkedIn></LinkedIn></Link>
+                        <Link href="https://www.facebook.com/sharer/sharer.php?u=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Facebook></Facebook></Link>
+                    </Box>
+                        <RenderMarkdown content={content} />
+                    </Box>
+                    {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
+                    <Box sx={{ order: -1}}>
+                    <TOC />
+                    </Box>
+                </Box>
             </BlogLayout>
-        </>
+        </Box>
     )
 }
 

@@ -48,7 +48,15 @@ a.anchor {
     line-height: 32px;
 }
 
-.post a:link, a:visited.post{
+.post h1 {
+    font-size: 30px;
+}
+
+.post h2 {
+    font-size: 20px;
+}
+
+.post a:link, .post a:visited{
     text-decoration: none!important;
     color: #0C5394;
 }
@@ -59,6 +67,13 @@ a.anchor {
     padding: 0;
     font-size: 14px;
     color: #161A1D;
+    position: sticky;
+    top: 70px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+    line-height: 24px;
+
 }
 
 .toc a:link, .toc a:visited{

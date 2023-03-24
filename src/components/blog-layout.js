@@ -121,7 +121,7 @@ export default function BlogLayout({matterData, children}) {
     return (
         <>
             <Head>
-                <title>Why would a hacker target my small business? | Relay Hawk</title>
+                <title>{matterData.title} | Relay Hawk</title>
                 {/* todo */}
                 <link rel="canonical" href="https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business" />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
@@ -168,12 +168,6 @@ export default function BlogLayout({matterData, children}) {
                             <Image src={BlogImage} alt="text" layout="responsive" />
                         </Box>
                         <Box className={styles.post}>
-                            <Box sx={{ display: 'flex', columnGap: '12px' }}>
-                                {/* todo: parameterize URLs */}
-                                <Link href="https://twitter.com/share?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Twitter></Twitter></Link>
-                                <Link href="https://www.linkedin.com/shareArticle?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><LinkedIn></LinkedIn></Link>
-                                <Link href="https://www.facebook.com/sharer/sharer.php?u=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Facebook></Facebook></Link>
-                            </Box>
                             { children }
                         </Box>
                         <Modal
