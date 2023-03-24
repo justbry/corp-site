@@ -11,7 +11,7 @@ import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
 import * as React from "react";
 import { useRouter } from 'next/router'
 import Image from "next/image";
-
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -84,31 +84,33 @@ function TOC(){
 }
 
 export default function PostPage({ content, matterData }) {
-    const { asPath, pathname }  = useRouter()
+    const { asPath } = useRouter()
     const url = "https://www.relayhawk.com" + asPath
-    console.log(url)
+    const isDesktop = useMediaQuery('(min-width:600px)')
+
     return (
         <Box>
             <BlogLayout matterData={matterData}>
                 <Box
                     sx={{
                         display: 'grid',
-                        gridTemplateAreas: "toc body",
-                        gridTemplateColumns: "1fr 2fr",
+                        gridTemplateAreas: isDesktop ? "toc body" : "body toc",
+                        gridTemplateColumns: isDesktop ? "1fr 2fr" : "1fr",
                         paddingTop: '24px',
                         columnGap: '32px',
                     }}
-                >   <Box sx={{}}>
-                    <Box sx={{ display: 'flex', columnGap: '12px' }}>
-                        <Link href={`https://twitter.com/share?url=${url}`}><Twitter></Twitter></Link>
-                        <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn></LinkedIn></Link>
-                        <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook></Facebook></Link>
-                    </Box>
+                >
+                    <Box sx={{}}>
+                        <Box sx={{ display: 'flex', columnGap: '12px' }}>
+                            <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
+                            <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>
+                            <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook /></Link>
+                        </Box>
                         <RenderMarkdown content={content} />
                     </Box>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
-                    <Box sx={{ order: -1}}>
-                    <TOC />
+                    <Box sx={{ order: isDesktop ? -1 : 0 }}>
+                        <TOC />
                     </Box>
                 </Box>
             </BlogLayout>
