@@ -2,15 +2,15 @@ import fs from 'fs'
 import matter from 'gray-matter'
 import path from 'path'
 import ReactMarkdown from 'react-markdown'
-import Box from "@mui/material/Box";
 import BlogLayout from "@/components/blog-layout";
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
-export default function PostPage({ content, frontMatter }) {
+export default function PostPage({ content, matterData }) {
     return (
-        <BlogLayout>
-                <ReactMarkdown children={content} />
+        <BlogLayout matterData={matterData}>
+                {/*<Typography>{frontMatter.title}</Typography>*/}
+                <ReactMarkdown children={content}/>
         </BlogLayout>
     )
 }
@@ -18,10 +18,10 @@ export default function PostPage({ content, frontMatter }) {
 export const getStaticProps = async ({ params }) => {
     const postFilePath = path.join(POSTS_PATH, `${params.slug}.mdx`)
     const fileName = fs.readFileSync(postFilePath);
-    const { data: frontMatter, content } = matter(fileName);
+    const { data: matterData, content } = matter(fileName);
     return {
         props: {
-            frontMatter,
+            matterData,
             content,
         },
     };
