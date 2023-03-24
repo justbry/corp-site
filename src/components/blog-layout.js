@@ -11,6 +11,7 @@ import Modal from '@mui/material/Modal';
 import Button from '@mui/material/Button';
 import * as React from 'react';
 import { useExitIntent } from 'use-exit-intent'
+import Link from "@mui/material/Link";
 
 
 const style = {
@@ -166,7 +167,15 @@ export default function BlogLayout({matterData, children}) {
                         <Box sx={{ maxWidth: 1200}} >
                             <Image src={BlogImage} alt="text" layout="responsive" />
                         </Box>
-                        { children }
+                        <Box className={styles.post}>
+                            <Box sx={{ display: 'flex', columnGap: '12px' }}>
+                                {/* todo: parameterize URLs */}
+                                <Link href="https://twitter.com/share?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Twitter></Twitter></Link>
+                                <Link href="https://www.linkedin.com/shareArticle?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><LinkedIn></LinkedIn></Link>
+                                <Link href="https://www.facebook.com/sharer/sharer.php?u=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Facebook></Facebook></Link>
+                            </Box>
+                            { children }
+                        </Box>
                         <Modal
                             open={open}
                             onClose={handleClose}

@@ -9,7 +9,6 @@ const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 export default function PostPage({ content, matterData }) {
     return (
         <BlogLayout matterData={matterData}>
-                {/*<Typography>{frontMatter.title}</Typography>*/}
                 <ReactMarkdown children={content}/>
         </BlogLayout>
     )

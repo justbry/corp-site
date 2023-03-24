@@ -31,28 +31,36 @@ a.anchor {
     background-color: #AAD3F8;
 }
 
-.blogContent {
-    font-family: objektiv-mk1,Roboto,Arial,sans-serif;
-    /*font-size: 10px;*/
-}
-a:link.blogContent, a:visited.blogContent{
-    text-decoration: none!important;
-    color: #0C5394;
-}
+/*.blogContent {*/
+/*    font-family: objektiv-mk1,Roboto,Arial,sans-serif;*/
+/*    !*font-size: 10px;*!*/
+/*}*/
+/*a:link.blogContent, a:visited.blogContent{*/
+/*    text-decoration: none!important;*/
+/*    color: #0C5394;*/
+/*}*/
+
 
 .post {
+    font-family: -apple-system,objektiv-mk1,Roboto,sans-serif;
     color: #161A1D;
     font-size: 16px;
     line-height: 32px;
 }
 
-p.post {
-    margin-bottom: 100px;
+.post a:link, a:visited.post{
+    text-decoration: none!important;
+    color: #0C5394;
 }
 
-.blogParagraph {
-    margin-bottom: 32px;
+.post li:not(:last-child) {
+    margin-bottom: 48px;
 }
+
+
+/*.blogParagraph {*/
+/*    margin-bottom: 32px;*/
+/*}*/
 
 /*.blogContent.p {*/
 /*    font-size: 20px;*/
