@@ -4,6 +4,7 @@ import path from 'path'
 import ReactMarkdown from 'react-markdown'
 import BlogLayout from "@/components/blog-layout";
 import {createElement} from "react";
+import styles from "@/styles/Blog.module.css";
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -42,12 +43,15 @@ function RenderMarkdown(props) {
 
 function TOC(){
     return (
-        <ul className="table-of-contents">
-            {toc.map(({level, id, title}) => (
-                <li key={id} className={`toc-entry-level-${level}`}>
-                    <a href={`#${id}`}>{title}</a>
-                </li>
-            ))}
+        <ul className={styles.toc}>
+            {toc.map(item => {
+                if (item.level === 1) {
+                    return <li className={styles.tocEntryLevelOne}>{item.title}</li>;
+                } else if (item.level === 2) {
+                    return <li className={styles.tocEntryLevelTwo}>{item.title}</li>;
+                }
+                return null;
+            })}
         </ul>
     )
 }

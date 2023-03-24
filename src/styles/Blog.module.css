@@ -53,9 +53,27 @@ a.anchor {
     color: #0C5394;
 }
 
-.post li:not(:last-child) {
-    margin-bottom: 48px;
+.toc {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
 }
+
+.tocEntryLevelOne {
+    margin-left: 0px;
+}
+
+.tocEntryLevelTwo {
+    margin-left: 20px;
+}
+
+/*li.toc-entry-level-2 {*/
+/*    padding-left: 20px;*/
+/*}*/
+
+/*.post li:not(:last-child) {*/
+/*    margin-bottom: 48px;*/
+/*}*/
 
 
 /*.blogParagraph {*/
