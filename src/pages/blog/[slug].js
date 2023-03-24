@@ -10,6 +10,7 @@ import Link from "@mui/material/Link";
 import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
 import * as React from "react";
 import { useRouter } from 'next/router'
+import Image from "next/image";
 
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
@@ -36,13 +37,27 @@ function addToTOC (props) {
     }
 }
 
+function renderImage(props) {
+    console.log('here')
+    const { src, alt } = props;
+    return (
+        //                         <Box sx={{ maxWidth: 1200}} >
+        //                             <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
+        //                         </Box>
+        <Box sx={{ maxWidth: 500 }}>
+            <Image src={src} alt={alt} width={0} height={0} layout="responsive"/>
+        </Box>
+    );
+}
+
 function RenderMarkdown(props) {
     return(
         <ReactMarkdown
             children={props.content}
             components={{
                 h1: addToTOC,
-                h2: addToTOC
+                h2: addToTOC,
+                img: renderImage
             }}
         />
     )
