@@ -45,10 +45,15 @@ function TOC(){
     return (
         <ul className={styles.toc}>
             {toc.map(item => {
+                const link = "#" + item.id
                 if (item.level === 1) {
-                    return <li className={styles.tocEntryLevelOne}>{item.title}</li>;
+                    return <li className={styles.tocEntryLevelOne}>
+                        <a href={link}>{item.title}</a>
+                    </li>;
                 } else if (item.level === 2) {
-                    return <li className={styles.tocEntryLevelTwo}>{item.title}</li>;
+                    return <li className={styles.tocEntryLevelTwo}>
+                        <a href={link}>{item.title}</a>
+                    </li>;
                 }
                 return null;
             })}
