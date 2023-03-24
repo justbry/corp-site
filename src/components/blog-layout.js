@@ -12,6 +12,7 @@ import Button from '@mui/material/Button';
 import * as React from 'react';
 import { useExitIntent } from 'use-exit-intent'
 import Link from "@mui/material/Link";
+import {useRouter} from "next/router";
 
 
 const style = {
@@ -118,17 +119,18 @@ export default function BlogLayout({matterData, children}) {
         unsubscribe();
     }
 
+    const { asPath, pathname }  = useRouter()
+    const url = "https://www.relayhawk.com" + asPath
+
     return (
         <>
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
-                {/* todo */}
-                <link rel="canonical" href="https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business" />
+                <link rel="canonical" href={url} />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
-                {/* todo */}
-                <meta name="url" property="og:url" content="https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business" />
+                <meta name="url" property="og:url" content={url} />
                 <meta name="image" property="og:image" content={matterData.imageURL} />
                 <meta name="type" property="og:website" content="website" />
 

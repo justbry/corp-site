@@ -9,6 +9,8 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
 import * as React from "react";
+import { useRouter } from 'next/router'
+
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -66,6 +68,9 @@ function TOC(){
 }
 
 export default function PostPage({ content, matterData }) {
+    const { asPath, pathname }  = useRouter()
+    const url = "https://www.relayhawk.com" + asPath
+    console.log(url)
     return (
         <Box>
             <BlogLayout matterData={matterData}>
@@ -79,10 +84,9 @@ export default function PostPage({ content, matterData }) {
                     }}
                 >   <Box sx={{}}>
                     <Box sx={{ display: 'flex', columnGap: '12px' }}>
-                        {/* todo: parameterize URLs */}
-                        <Link href="https://twitter.com/share?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Twitter></Twitter></Link>
-                        <Link href="https://www.linkedin.com/shareArticle?url=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><LinkedIn></LinkedIn></Link>
-                        <Link href="https://www.facebook.com/sharer/sharer.php?u=https://www.relayhawk.com/blog/why-would-a-hacker-target-my-business"><Facebook></Facebook></Link>
+                        <Link href={`https://twitter.com/share?url=${url}`}><Twitter></Twitter></Link>
+                        <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn></LinkedIn></Link>
+                        <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook></Facebook></Link>
                     </Box>
                         <RenderMarkdown content={content} />
                     </Box>
