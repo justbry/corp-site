@@ -3,7 +3,7 @@ import matter from 'gray-matter'
 import path from 'path'
 import ReactMarkdown from 'react-markdown'
 import BlogLayout from "@/components/blog-layout";
-import {createElement} from "react";
+import {createElement, Fragment} from "react";
 import styles from "@/styles/Blog.module.css";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
@@ -37,15 +37,7 @@ const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 //     }
 // }
 
-function renderImage(props) {
-    console.log('here')
-    const { src, alt } = props;
-    return (
-        <Box sx={{ maxWidth: 500 }}>
-            <Image src={src} alt={alt} width={0} height={0} layout="responsive"/>
-        </Box>
-    );
-}
+
 
 
 
@@ -56,6 +48,16 @@ export default function PostPage({ content, matterData }) {
     const isDesktop = useMediaQuery('(min-width:600px)')
 
     const toc = [];
+
+    function renderImage(props) {
+        console.log('here')
+        const { src, alt } = props;
+        return (
+            <Fragment>
+                <Image src={src} alt={alt} width={0} height={0} layout="responsive"/>
+            </Fragment>
+        );
+    }
 
     function addToTOC (props) {
         const {level, node, children} = props
