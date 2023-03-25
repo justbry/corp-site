@@ -48,6 +48,13 @@ a.anchor {
     line-height: 32px;
 }
 
+.post :target::before {
+    content: "";
+    display: block;
+    height: 70px;
+    margin: -70px 0 0;
+}
+
 .post h1 {
     font-size: 30px;
 }
