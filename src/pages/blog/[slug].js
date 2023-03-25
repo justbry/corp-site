@@ -15,38 +15,12 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
-// my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
-// Stewart said I may need to look into this to fix the rehydration error: https://nextjs.org/docs/advanced-features/dynamic-import
-// const toc = [];
-//
-// function addToTOC (props) {
-//     const {level, node, children} = props
-//     const heading = props.children[0]
-//     if (level && children && typeof heading === "string") {
-//         // we want to add the "id" attribute to the <h> tag so that we can reference it in the TOC
-//         const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-//         toc.push({
-//             "level": level,
-//             "id": id,
-//             title: heading
-//         })
-//         // if we don't return anything, the headings will just disappear from the blog
-//         return createElement(props.node.tagName, {id}, props.children);
-//     } else {
-//         return createElement(props.node.tagName, props, props.children);
-//     }
-// }
-
-
-
-
-
-
 export default function PostPage({ content, matterData }) {
     const { asPath } = useRouter()
     const url = "https://www.relayhawk.com" + asPath
     const isDesktop = useMediaQuery('(min-width:600px)')
 
+    // my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
     const toc = [];
 
     function renderImage(props) {
