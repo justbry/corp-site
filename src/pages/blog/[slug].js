@@ -106,9 +106,10 @@ export default function PostPage({ content, matterData }) {
                         <RenderMarkdown content={content} />
                     </Box>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
-                    <Box sx={{ order: isDesktop ? -1 : 0 }}>
+                    { isDesktop ?
+                    <Box sx={{ order: -1 }}>
                         <TOC />
-                    </Box>
+                    </Box> : <Box></Box> }
                 </Box>
             </BlogLayout>
         </Box>
