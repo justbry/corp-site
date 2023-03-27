@@ -100,12 +100,12 @@ export default function BlogLayout({matterData, children}) {
         <>
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
-                <link rel="canonical" href={matterData.url} />
+                <link rel="canonical" href={`https://www.relayhawk.com${matterData.url}`} />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
-                <meta name="url" property="og:url" content={matterData.url} />
-                <meta name="image" property="og:image" content={`/blog/${matterData.image}`} />
+                <meta name="url" property="og:url" content={`https://www.relayhawk.com${matterData.url}`} />
+                <meta name="image" property="og:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
                 <meta name="type" property="og:website" content="website" />
 
                 {/* twitter information */}
@@ -113,7 +113,7 @@ export default function BlogLayout({matterData, children}) {
                 <meta name="twitter:site" content="@relay_hawk" />
                 <meta name="twitter:title" content={matterData.title} />
                 <meta name="twitter:description" content={matterData.description} />
-                <meta name="twitter:image" content={`/blog/${matterData.image}`} />
+                <meta name="twitter:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
             </Head>
             <Box sx={{
                 display: 'grid',
