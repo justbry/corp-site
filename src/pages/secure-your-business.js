@@ -86,6 +86,7 @@ export default function Home() {
                   {/*<Box sx={{ maxWidth: "80rem"}}>*/}
               <Box
                   component="form"
+                  id="newsletter-form"
                   sx={{
                       '& .MuiTextField-root': { m: 1, width: '25ch' },
                       "& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline": {
