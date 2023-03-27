@@ -100,7 +100,7 @@ export default function BlogLayout({matterData, children}) {
         <>
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
-                <link rel="canonical" href={matterData.url} />
+                <link rel="canonical" href={`https://www.relayhawk.com/${matterData.url}`} />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
