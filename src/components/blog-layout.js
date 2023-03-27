@@ -52,7 +52,10 @@ function SubscribeSection(props) {
                     sx={{
                         background: "#ffffff",
                         borderRadius: "10px",
-                        width: "280px"
+                        width: "280px",
+                        [`& fieldset`]: {
+                            borderRadius: "10px",
+                        },
                     }}
                     InputLabelProps={{
                         style: { color: '#04122E' },
@@ -233,7 +236,7 @@ export default function BlogLayout({matterData, children}) {
                                         paddingRight: "16px",
 
                                     }}>
-                                        <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Stay tuned for updates</Typography>
+                                        <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Keep up to date</Typography>
                                         <Typography sx={{ fontSize: "20px", color: "#062247", textAlign: "center", lineHeight: "26px" }}>Get the latest cybersecurity news and tips from our experts</Typography>
                                         <SubscribeSection unsubscribe={unsubscribe} />
                                     </Box>
