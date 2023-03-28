@@ -95,24 +95,21 @@ export default function Home() {
         </Box>
           {/*  value props */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
-              <Box sx={{ position: 'relative', top: '0px', right: '0px', left: '0px', bottom: '0px', backgroundColor: '#000000' }}></Box>
-              <Box sx={{ display: 'flex', flexDirection: 'row',}}>
-                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
-                      maxWidth: '800px', gap: '48px', color: '#ffffff' }}>
-                      <Typography sx={{ fontSize: 20, fontWeight: 100 }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
-                      <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
-                          <Typography sx={{ fontSize: 24, fontWeight: 400 }}>We're here to help you with:</Typography>
-                          <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
-                          <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />
-                          <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
-                          <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
-                      </Box>
+              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
+                      maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
+                  <Typography sx={{ fontSize: 20, fontWeight: 100 }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
+                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
+                      <Typography sx={{ fontSize: 24, fontWeight: 400 }}>We're here to help you with:</Typography>
+                      <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
+                      <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />
+                      <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
+                      <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
               </Box>
           </Box>
           {/*  partner section */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                   maxWidth: '800px', gap: '24px'}}>
                   <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D' }}>Protect your answering service</Typography>
                   <Typography sx={{ color: '#2B333B' }}>Relay Hawk provides a wide variety of security solutions to protect your answering service including risk assessments, vulnerability scanning, and penetration testing. Relay Hawk combines all of this into a single tool that will:</Typography>
@@ -126,7 +123,7 @@ export default function Home() {
           {/*  why section */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover'  }}>
               <Box sx={{ display: 'flex', flexDirection: 'row',}}>
-                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
+                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                       maxWidth: '800px', gap: '48px', color: '#ffffff' }}>
                       <Typography variant="h2" sx={{ fontWeight: '400' }}>Why Relay Hawk?</Typography>
                       <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
@@ -152,7 +149,7 @@ export default function Home() {
           </Box>
           {/*  social proof */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  backgroundColor: '#ffffff'  }}>
-              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
+              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                   maxWidth: '800px', gap: '48px', width: '100%'}}>
                   <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D' }}>Answering services that trust us</Typography>
                   {/*<Typography>Here are just a few answering services that trust Relay Hawk:</Typography>*/}
