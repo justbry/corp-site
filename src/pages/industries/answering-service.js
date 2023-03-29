@@ -53,8 +53,10 @@ function LetsTalk(props) {
 function ValueProp(props){
     return (
         <Box>
-            <Typography sx={{ fontSize: 20, fontWeight: 400 }}>{props.name}</Typography>
-            <Typography sx={{ fontSize: 18, fontWeight: 100, color: '#F2F5F7' }}>{props.description}</Typography>
+            <Typography sx={{ fontSize: 24, fontWeight: 400 }}>{props.name}</Typography>
+            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#ECF8FE' }}>{props.description}</Typography>*/}
+            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#F2F5F7' }}>{props.description}</Typography>
+            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#CFD9E3' }}>{props.description}</Typography>*/}
         </Box>
     )
 }
@@ -63,7 +65,7 @@ function CheckItem({children}){
     return (
         <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', color: '#2B333B'  }}>
             <CheckIcon color={"primary"}></CheckIcon>
-            <Typography>{children}</Typography>
+            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#161A1D'  }}>{children}</Typography>
         </Box>
     )
 }
@@ -87,7 +89,7 @@ export default function Home() {
         {/*  Contact section */}
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '48px', paddingBottom: '48px',
-            maxWidth: '800px', gap: '24px', width: '100%'}}>
+            maxWidth: '800px', gap: '24px'}}>
                 <Typography variant="h1" textAlign="center">Keep the attackers at bay</Typography>
                 <Typography variant="h2" textAlign="center">Relay Hawk can help secure your answering service</Typography>
                 <LetsTalk />
@@ -97,9 +99,9 @@ export default function Home() {
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
               <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
                       maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
-                  <Typography sx={{ fontSize: 20, fontWeight: 100 }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
-                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
-                      <Typography sx={{ fontSize: 24, fontWeight: 400 }}>We're here to help you with:</Typography>
+                  <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
+                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>
+                      <Typography sx={{ fontSize: 30, fontWeight: 400 }}>We're here to help you with:</Typography>
                       <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
                       <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
@@ -112,7 +114,7 @@ export default function Home() {
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                   maxWidth: '800px', gap: '24px'}}>
                   <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D' }}>Protect your answering service</Typography>
-                  <Typography sx={{ color: '#2B333B' }}>Relay Hawk provides a wide variety of security solutions to protect your answering service including risk assessments, vulnerability scanning, and penetration testing. Relay Hawk combines all of this into a single tool that will:</Typography>
+                  <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#161A1D' }}>Relay Hawk provides a wide variety of security solutions to protect your answering service including risk assessments, vulnerability scanning, and penetration testing. Relay Hawk combines all of this into a single tool that will:</Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '32px'}}>
                       <CheckItem>Prioritize the most important security issues</CheckItem>
                       <CheckItem>Automate the security checks</CheckItem>
@@ -129,7 +131,7 @@ export default function Home() {
                       <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
                           <ValueProp
                               name="We know the answering service industry."
-                              description="Our founder has been working with call centers since 2007 and has presented at a variety of industry conferences."
+                              description="Our founder has been working with call centers since 2007 and has presented at industry conferences."
                           />
                           <ValueProp
                               name="We analyze your business operations."
@@ -149,9 +151,9 @@ export default function Home() {
           </Box>
           {/*  social proof */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  backgroundColor: '#ffffff'  }}>
-              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
-                  maxWidth: '800px', gap: '48px', width: '100%'}}>
-                  <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D' }}>Answering services that trust us</Typography>
+              <Box sx={{  display: 'flex', flexDirection: 'column', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
+                  maxWidth: '800px', gap: '48px'}}>
+                  <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Answering services that trust us</Typography>
                   {/*<Typography>Here are just a few answering services that trust Relay Hawk:</Typography>*/}
                   <Box sx={{ display: 'flex', flexDirection: 'row', gap: '64px', alignItems: 'center', justifyContent: 'center', width: '100%', flexWrap: 'wrap' }}>
                       <Box sx={{width: '200px'}}>
