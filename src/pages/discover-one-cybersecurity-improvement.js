@@ -66,11 +66,116 @@ function IntroPage(props){
         </Interstitial>
     )
 }
-function NextPage(props){
+
+function SingleAnswer(props){
+    function Button({children}){
+        return (
+            <button type="button"
+                    className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
+                    onClick={() => nextView(props.view, props.setView)}
+            >
+                {children}
+            </button>
+        )
+    }
     return (
-        <Interstitial {...props}>
-            <p>next</p>
-        </Interstitial>
+        <div className="single-answer bg-white">
+            <NavBar />
+            <div className="flex flex-col items-start p-24px grow gap-16px">
+                <p>{props.question}</p>
+                <div className="flex flex-col items-start gap-8px self-stretch">
+                    {props.answers.map((answer, index) => (
+                        <Button key={answer}>{answer}</Button>
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+}
+
+function MultiAnswer(props){
+    function PressableButton({children}){
+        const [isPressed, setIsPressed] = useState(false);
+        const togglePressed = () => setIsPressed(!isPressed);
+        const buttonClasses = `rounded-md p-16px text-sm font-semibold text-rh-neutral-900 self-stretch text-left ${
+            isPressed
+                ? "bg-rh-blue-300 text-rh-blue-900 hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
+                : "bg-white hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
+        }`;
+
+        return (
+            <button type="button"
+                    className={buttonClasses}
+                    onClick={togglePressed}
+            >
+                {children}
+            </button>
+        )
+    }
+    return (
+        <div className="single-answer bg-white">
+            <NavBar />
+            <div className="flex flex-col items-start p-24px grow gap-16px">
+                <p>{props.question}</p>
+                <div className="flex flex-col items-start gap-8px self-stretch">
+                    {props.answers.map((answer, index) => (
+                        <PressableButton key={answer}>{answer}</PressableButton>
+                    ))}
+                </div>
+                <NextButton />
+            </div>
+        </div>
+    )
+}
+
+
+function Employees(props){
+    const question = "How many employees does your business employ?"
+    const answers = [
+        "1 - 25",
+        "25 - 100",
+        "100 - 250",
+        "250+",
+    ]
+    return (
+        <SingleAnswer
+            question={question}
+            answers={answers}
+            {...props}
+        />
+    )
+}
+
+function ITTasks(props){
+    const question = "Who handles your IT tasks?"
+    const answers = [
+        "Me",
+        "An employee",
+        "An outside company",
+    ]
+    return (
+        <SingleAnswer
+            question={question}
+            answers={answers}
+            {...props}
+        />
+    )
+}
+
+function Compliance(props){
+    const question = "Select all regulatory bodies your business must comply with."
+    const answers = [
+        "Payment Card Industry (PCI)",
+        "Health Insurance Portability & Accountability Act (HIPAA)",
+        "Other",
+        "None",
+    ]
+    return (
+        <MultiAnswer
+            question={question}
+            answers={answers}
+            {...props}
+        />
     )
 }
 
@@ -152,7 +257,9 @@ function LandingPage(props){
 const views = {
     landing: LandingPage,
     intro: IntroPage,
-    nextP: NextPage
+    employees: Employees,
+    itTasks: ITTasks,
+    compliance: Compliance
 }
 
 export default function RiskAssessment() {
