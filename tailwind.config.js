@@ -33,11 +33,24 @@ module.exports = {
         'rh-red-300': '#F28C8C',
         'rh-red-200': '#F28C8C',
         'rh-red-100': '#FFFAFA',
-
-
+      },
+      spacing: {
+        '4px': '4px',
+        '8px': '8px',
+        '12px': '12px',
+        '16px': '16px',
+        '24px': '24px',
+        '32px': '32px',
+        '48px': '48px',
+        '64px': '64px',
+        '96px': '96px',
+        '128px': '128px',
+        '192px': '192px',
       }
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/forms'),
+  ],
 }
 
