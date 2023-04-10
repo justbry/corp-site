@@ -2,6 +2,9 @@ import React, {useState} from "react"
 import Box from "@mui/material/Box";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
+import QuoteRight from "@/components/quote-right.svg";
+import QuoteLeft from "@/components/quote-left.svg";
+import Divider from "@/components/white-blue-rounded-divider.svg";
 import Button from "@/components/button";
 
 function nextView(view, setView) {
@@ -122,7 +125,7 @@ function MultiAnswer(props){
                         <PressableButton key={answer}>{answer}</PressableButton>
                     ))}
                 </div>
-                <NextButton />
+                <NextButton view={props.view} setView={props.setView}/>
             </div>
         </div>
     )
@@ -177,6 +180,36 @@ function Compliance(props){
             {...props}
         />
     )
+}
+
+function Rankings(props){
+    const question = "Select the security scenario that is most scary to you."
+    const answers = [
+        "An attacker logging into one of your email accounts.",
+        "A user downloading malware.",
+        "An attacker logging into your VPN.",
+    ]
+    return (
+        <SingleAnswer
+            question={question}
+            answers={answers}
+            {...props}
+        />
+    )
+}
+
+function Loading(props){
+    return (
+        <Interstitial {...props}>
+            <p>All of your work is done! Now sit back and let us crunch on some data!</p>
+            <ul>
+                <li>Putting our hacker hoodie on</li>
+                <li>Prioritizing what is most important</li>
+                <li>Simplifying security jargon</li>
+            </ul>
+        </Interstitial>
+    )
+
 }
 
 function LandingPage(props){
@@ -252,6 +285,136 @@ function LandingPage(props){
     )
 }
 
+function Results(props) {
+    return (
+        <div>
+            <NavBar />
+            {/* scorecard */}
+            <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
+                <div><p>Your cybersecurity scorecard for <b>user@samplewebsite.com</b>.</p></div>
+                <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
+                    <div>
+                        <div className="rectangle h-12px bg-rh-red-400 rounded-t"></div>
+                        <div className=" flex flex-col flex-start p-16px gap-24px grow">
+                            <div className=" flex flex-col rounded">
+                                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">Less Secure</div>
+                                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than similar companies in your peer group</div>
+                            </div>
+                            <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
+                            <div className=" text-xl text-rh-neutral-800">Implement a password manager.</div>
+                            <div className=" text-rh-neutral-700">
+                                <p>Password managers are a secure way to create, manage, and store passwords. They allow you to:</p>
+                                <ul className=" list-disc pl-16px pt-16px">
+                                    <li>Summarize how secure passwords are across your organization</li>
+                                    <li>See the health of a single user's passwords, which can help you gauge your security and compliance posture</li>
+                                    <li>Share passwords securely across your organization</li>
+                                </ul>
+                            </div>
+                            <div className=" flex">
+                                <button type="button"
+                                        className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
+                                >
+                                    Request Assistance
+                                </button>
+                            </div>
+
+                        </div>
+                        <div className=" flex flex-row flex-start p-16px grow">
+                            {/* todo: make this clickable*/}
+                            See what else Relay Hawk found about your company
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* what can a hacker do */}
+            <div className=" flex flex-col bg-rh-blue-500 ">
+                {/*/!* divider *!/*/}
+                {/*<div></div>*/}
+                <div className=" flex flex-col grow">
+                    {/* todo : figure out how to size this properly*/}
+                    <Divider className=" grow w-[100%]"  />
+                </div>
+                {/* logo */}
+                <div className=" flex flex-col grow items-center pb-32px">
+                    <LogoWhite className="h-[48px]"  />
+                </div>
+
+                {/* quotes */}
+                <div>
+                    <div className=" relative left-[-8px] flex flex-col w-[263px] h-[150px]">
+                        <div className=" bg-white rounded-[8px] p-24px">
+                            What can a hacker do from outside my network?
+                        </div>
+                        <QuoteLeft className=" relative left-[30px] top-[-28px]" />
+                    </div>
+                    {/*<div className=" relative top-[-10px]">*/}
+                    <div className=" relative flex flex-row-reverse grow">
+                        <div className=" relative left-[8px] flex flex-col w-[263px] h-[150px]">
+                            <div className=" bg-white rounded-[8px] p-24px">
+                                What can a hacker do from inside my network?
+                            </div>
+                            <QuoteRight className=" relative left-[180px] top-[-28px]" />
+                        </div>
+                    {/*</div>*/}
+                    </div>
+                    <div>
+                        <div className=" relative top-[-10px] left-[16px] flex flex-col w-[263px] ">
+                            <div className=" bg-white rounded-[8px] p-24px">
+                                What should I prioritize today?
+                            </div>
+                            <QuoteLeft className=" relative left-[30px] top-[-28px]" />
+                        </div>
+                    </div>
+                </div>
+
+                {/* CTA */}
+                <div className=" flex flex-col gap-24px grow text-white px-24px">
+                    <div className= "text-xl">
+                        Relay Hawk reduces the likelihood of a successful cybersecurity attack on your business by identifying cybersecurity risks.
+                    </div>
+                    <div className=" flex grow">
+                        <button type="button"
+                                className="rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow">
+                            Schedule a 15-minute demo
+                        {/*    todo - make demo clickable*/}
+                        </button>
+                    </div>
+                    <div className=" text-center underline pb-24px">
+                        Request more information
+                    </div>
+                </div>
+
+            </div>
+
+            {/* customers */}
+            <div className=" flex flex-col px-32px py-24px gap-32px">
+                <div className=" font-xl text-center">Current Customers</div>
+                <div>
+                    <div>Ambs</div>
+                    <div>Advantage TeleMessaging</div>
+                    <div>ASuperior Call Center</div>
+                </div>
+                <button className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
+                    Schedule a Call
+                </button>
+
+            </div>
+
+            {/* footer Logo */}
+            <div className=" bg-rh-blue-500 flex flex-col grow items-center p-64px">
+                    <LogoWhite className="h-[48px]"  />
+            </div>
+
+            {/* Copyright and links */}
+            <div className=" bg-rh-blue-900 flex flex-col grow p-24px text-white text-xs gap-[12px]">
+                <div>Copyright 2023 Relay Hawk, Inc.</div>
+                <div><a className=" hover:underline" href="/legal">Legal</a> | <a className=" hover:underline" href="/legal/privacy-policy">Privacy Policy</a></div>
+            </div>
+        </div>
+    )
+}
+
 // Views is a map with the key being the friendly name of a view and the key being the component name for the view
 // Order matters. When the `nextView` function is called, it goes to the next view in this map.
 const views = {
@@ -259,7 +422,10 @@ const views = {
     intro: IntroPage,
     employees: Employees,
     itTasks: ITTasks,
-    compliance: Compliance
+    compliance: Compliance,
+    rankings: Rankings,
+    loading: Loading,
+    results: Results,
 }
 
 export default function RiskAssessment() {

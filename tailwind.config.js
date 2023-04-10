@@ -4,6 +4,12 @@ module.exports = {
     "./src/**/*.{js,jsx}",
   ],
   theme: {
+    fontFamily: {
+        // For convenience, Preflight sets the font family on the html element to match your configured sans font, so
+        // one way to change the default font for your project is to customize the sans key in your fontFamily
+        // configuration. source: https://tailwindcss.com/docs/font-family
+        'sans': ['-apple-system','objektiv-mk1','Roboto','sans-serif']
+    },
     extend: {
       colors: {
         'rh-blue-900': '#04122F',
@@ -33,6 +39,9 @@ module.exports = {
         'rh-red-300': '#F28C8C',
         'rh-red-200': '#F28C8C',
         'rh-red-100': '#FFFAFA',
+        'rh-green-600': '#3EB558',
+        'rh-green-500': '#48D767',
+        'rh-green-400': '#BBFFCA',
       },
       spacing: {
         '4px': '4px',
@@ -46,6 +55,16 @@ module.exports = {
         '96px': '96px',
         '128px': '128px',
         '192px': '192px',
+      },
+      fontSize: {
+        xs: ['12px', '16px'],
+        sm: ['14px', '20px'],
+        base: ['16px', '24px'],
+        lg: ['18px', '28px'],
+        xl: ['20px', '28px'],
+        '2xl': ['24px', '32px'],
+        '3xl': ['30px', '36px'],
+        '4xl': ['36px', '40px'],
       }
     },
   },
