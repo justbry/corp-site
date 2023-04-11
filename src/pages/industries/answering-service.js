@@ -12,42 +12,52 @@ import Link from "@mui/material/Link";
 
 
 function LetsTalk(props) {
-    return (
-        <Box
-            component="form"
-            sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                gap: '16px',
-                padding: '10px'
-            }}>
-            <TextField
+    const [submitted, setSubmitted] = React.useState(false);
+
+    function handleSubmit() {
+        setSubmitted(true)
+    }
+    if (submitted) {
+        return <Box><Typography sx={{ color: "#000000" }}>Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.</Typography></Box>
+    } else {
+        return (
+            <Box
+                component="form"
+                onSubmit={handleSubmit}
                 sx={{
-                    background: "#ffffff",
-                    borderRadius: "10px",
-                    width: "280px",
-                    [`& fieldset`]: {
-                        borderRadius: "10px",
-                    },
-                }}
-                InputLabelProps={{
-                    style: { color: '#04122E' },
-                }}
-                label="Your email address"
-            />
-            <Button variant="contained"
-                    type="submit"
+                    display: 'flex',
+                    flexDirection: 'row',
+                    gap: '16px',
+                    padding: '10px'
+                }}>
+                <TextField
                     sx={{
+                        background: "#ffffff",
                         borderRadius: "10px",
-                        background: '#0C5394'
+                        width: "280px",
+                        [`& fieldset`]: {
+                            borderRadius: "10px",
+                        },
                     }}
+                    InputLabelProps={{
+                        style: {color: '#04122E'},
+                    }}
+                    label="Your email address"
+                />
+                <Button variant="contained"
+                        type="submit"
+                        sx={{
+                            borderRadius: "10px",
+                            background: '#0C5394'
+                        }}
 
 
-            >
-                Let's Talk
-            </Button>
-        </Box>
-    )
+                >
+                    Let's Talk
+                </Button>
+            </Box>
+        )
+    }
 }
 
 function ValueProp(props){
