@@ -20,8 +20,7 @@ const theme = createTheme({
     fontFamily : "-apple-system, objektiv-mk1, Roboto, sans-serif",
     h1 : {
       fontSize: '60px',
-        color: '#161A1D',
-      fontWeight: '400'
+        color: '#161A1D'
     },
     h2 : {
       fontSize: '30px',
