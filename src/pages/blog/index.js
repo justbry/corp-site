@@ -22,7 +22,7 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem auto auto 10rem',
+          gridTemplateRows: '5rem auto auto auto 10rem',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
