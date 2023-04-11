@@ -89,8 +89,7 @@ export default function Home() {
           <meta name="title" property="og:title" content="Cybersecurity Solutions for Answering Services" />
           <meta name="description" property="og:description" content="Read how Relay Hawk secures answering services" />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/industries/answering-service" />
-          {/* todo: add an image*/}
-          {/*<meta name="image" property="og:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />*/}
+          <meta name="image" propergty="og:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
@@ -98,8 +97,7 @@ export default function Home() {
           <meta name="twitter:site" content="@relay_hawk" />
           <meta name="twitter:title" content="Cybersecurity Solutions for Answering Services" />
           <meta name="twitter:description" content="Read how Relay Hawk secures answering services" />
-          {/* todo: add an image*/}
-          {/*<meta name="twitter:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />*/}
+          <meta name="twitter:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />
       </Head>
       <Box sx={{
           display: 'grid',
