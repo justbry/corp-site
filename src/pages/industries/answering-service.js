@@ -107,6 +107,7 @@ export default function Home() {
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
                       <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
+                  <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
               </Box>
           </Box>
           {/*  partner section */}
@@ -145,7 +146,9 @@ export default function Home() {
                               name="We work with your systems."
                               description="Every answering service is unique. We adapt to a wide range of systems and can provide security recommendations on them all."
                           />
+
                       </Box>
+                      <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
                   </Box>
               </Box>
           </Box>
