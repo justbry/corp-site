@@ -26,6 +26,26 @@ export default function Home() {
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
+          <Box sx={{
+              padding: '5rem',
+              // backgroundColor: '#f5f5f5',
+          }}>
+              <a href="/blog/phishing-email-targeted-at-call-centers" className={styles.post}>
+                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <Box sx={{ maxWidth: 800}}>
+                          <Image src={`/blog/protect-your-call-center-from-this-targeted-phishing-email.png`} alt="text" layout="responsive" width={0} height={0}/>
+                      </Box>
+                      <Box sx={{
+                          marginTop: '-70px',
+                          width: '65%',
+                          backgroundColor: '#ffffff'
+                      }}>
+                          <Typography variant="h1">Protect Your Call Center from this Targeted Phishing Email</Typography>
+                          <Typography sx={{ paddingTop: '1rem' }}>Learn how to protect your call center employees from this phishing campaign.</Typography>
+                      </Box>
+                  </Box>
+              </a>
+          </Box>
           {/* Blog 2 */}
           <Box sx={{
               padding: '5rem',
