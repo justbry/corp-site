@@ -6,7 +6,7 @@ publishDate: April 12, 2023
 image: protect-your-call-center-from-this-targeted-phishing-email.png
 url: /blog/phishing-email-targeted-at-call-centers
 ---
-Attackers are actively targeting answering services and call centers. Relay Hawk customers have reported phishing attacks designed specifically for these industries. This blog post will walk through an attacker sending a phishing email from a call center agent’s email address to a call center’s HR department.  If you are a call center owner, manager, supervisor, or agent, this blog post will help you stay vigilant and protect your business from becoming the next victim.
+Attackers are actively targeting answering services and call centers and Relay Hawk customers have reported phishing attacks designed specifically for these industries. This blog post will walk through an attacker sending a phishing email from a call center agent’s email address to a call center’s HR department.  If you are a call center owner, manager, supervisor, or agent, this blog post will help you stay vigilant and protect your business from becoming the next victim.
 
 # How this phishing attack works
 
@@ -23,7 +23,7 @@ After they have an org chart, they select their victim. HR managers are the like
 The attacker's next step is to gather the business's email addresses. This information may be available online, or they may simply send an email to a few different variations of the person’s name at the company’s domain to see if the email bounces. Examples:
 
 * lisa@callcenter.com
-* Lisa.johnson@callcenter.com
+* lisa.johnson@callcenter.com
 * ljohnson@callcenter.com
 
 After verifying the email, they must create an email address that looks like Michelle Martinez sent the email. Relay Hawk has seen attackers use Gmail accounts with email addresses such as agent91021@gmail.com for these phishing campaigns. They likely use Gmail accounts because they are free, easy to set up, and won’t set off spam filters. The attacker picked the username “agent91021” to mimic other call center email conventions to target call centers.
@@ -40,59 +40,63 @@ This email composition isn’t perfect English, but it isn’t terrible. Now the
 
 Hopefully, your spam filter has caught the email. Spam filters do not work 100% of the time, and you can do a few things to identify this as an attacker.
 
-## Check the “From” email address.
+## Check the “From” email address
 
-In this example, the name shows From “Michelle Martinez,” but if you click on the person’s name, you can see “agent91021@gmail.com.” Depending on your mail client (e.g. Gmail webmail, Outlook Web Access, Microsoft Outlook Desktop, Apple Mail, etc.), you may have slightly different ways to check the “from name.” But here is an example from a Google Workspaces email client.
+In this example, the name shows From “Michelle Martinez,” but if you click on the person’s name, you can see “agent91021@gmail.com.” Depending on your mail client (e.g. Gmail webmail, Outlook Web Access, Microsoft Outlook Desktop, Apple Mail), you may have slightly different ways to check the “from name.” But here is an example from a Google Workspace email client.
 ![screenshot of email with from details](/blog/new-bank-account-with-email-details.png)
 
-## Detect urgency.
+## Detect urgency
 
 This email says “before the forthcoming payroll is processed,” which you may think, “Oh no! Payroll is tomorrow! Let me get on that right now!” And that is exactly what the attacker wants you to believe. When something is urgent, you are less likely to think clearly and second guess that this email is legitimate. This urgency is subtle, but it could be effective.
 
-## Use your spidey senses.
+## Use your spidey senses
 
-Human intuition can be better at detecting illegitimate emails than spam filters. This could be because you know Michelle is on vacation, she just changed her bank account last month, or her signature looks different. If something feels “off,” you are probably right. Even if the email is from a legitimate email, don’t assume everything is OK.  If MIchelle’s real email is displayed (e.g. michelle@company.com), it could be because an attacker compromised Michelle’s email account.
+Human intuition can be better at detecting illegitimate emails than spam filters. This could be because you know Michelle is on vacation, she just changed her bank account last month, or her signature looks different. If something feels “off,” you are probably right. Even if the email is from a legitimate email, don’t assume everything is OK.  If Michelle’s real email is displayed (e.g. michelle@company.com), it could be because an attacker compromised Michelle’s email account.
 
 If any previous steps bullets set off an alarm, proceed to the next steps.
 
 # What should I do if I think an email is not legitimate?
 
-## Refrain from responding to the email.
+## Refrain from responding to the email
 
 By responding to the email, you may give the attacker additional information. You will verify your email address is legitimate and will likely include your signature. The attacker can use your signature in future emails to look like you. If another employee saw an email with your authentic signature, they would be more likely to believe it is legitimate.
 
-## Do not click on any links.
+## Do not click on any links
 
 The attacker could have included a link to your HR system to log into and change the bank account information. However, it could have been a look-alike HR system rather than your legitimate one. If you typed in your username and password, they would now have access to your HR account.
 
-## Contact the sender “out of band.”
+## Contact the sender “out of band”
 
 This email is requesting that you change where money is flowing. You likely have some process for changing a bank account and should follow this process. Any time before making a change like this, you should validate the email request out of band, which means something other than email. It would be best to pick up the phone and call them. You could also message them on your company messaging system (e.g. Microsoft Teams, Slack), but if their email account is compromised, these accounts may also be compromised.
 
-## Contact your manager or IT department.
+## Contact your manager or IT department
 
 Depending on the structure of your business, who you contact about this may vary. If this looks like a targeted attack, it is best to let everyone in your business know that it is occurring so that other employees are aware of it and less likely to fall victim to it.
 
-## Report it as junk.
+## Report it as junk
 
 To train your mail provider’s spam filter, you should label the email as spam. Hopefully, the next time an attacker attempts to trick you, the spam filter will be smarter, and you will not receive this email in your inbox.
 
 # How can I protect my business from phishing attacks?
 In security, we can implement preventative measures to stop attacks. These can include training our workforce or implementing technical controls. The following are a few ways to protect your business from phishing attacks
 
-## Train your employees.
+## Train your employees
 
 You should have some form of security awareness training for your employees. Larger organizations have formal training processes and often outsource their training to companies such as KnowBe4. Smaller businesses could use a much simpler approach, such as a wiki that links to articles like this one. After an employee has read the article, they could mark it as read.
 
-## Implement two-factor authentication (2FA).
+## Implement two-factor authentication (2FA)
 
 2FA is also known as multi-factor-authentication (MFA). 2FA would not have helped in this case because the agent’s email was not compromised. If an attacker did compromise the email account, the email would seem legitimate because the email address would have been correct. By implementing 2FA, the attacker will not be able to log in to the email account without compromising the second factor. For more information on 2FA and ways to better secure your accounts, please read our blog on [A Guide to Creating and Managing Passwords](/blog/a-guide-to-creating-and-managing-passwords).
 
-## Keep your machines up to date.
+## Review email authentication configuration
+
+Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), and Domain-based Message Authentication, Reporting, and Conformance (DMARC) are methods that mail servers use to identify whether a mail server is sending legitimate. If these are not set up correctly for your domain, an attacker may be able to send email on your behalf from a mail server they control and not be blocked by spam filters. You can use a free tool like [MXToolbox](https://mxtoolbox.com/) to get started.
+
+## Keep your machines up to date
 
 Keeping your machines up to date would not have prevented this attack. However, suppose the attacker asked the supervisor to download malware masquerading as a different file (e.g. a phone call recording). In that case, the up-to-date device would reduce the likelihood that running the malware on the machine would have ended in a successful attack.
 
-## Have a plan to respond to a successful phishing attack.
+## Have a plan to respond to a successful phishing attack
 
 What will you do if someone at your business falls for the phishing attack? You should think through this before being attacked and have a plan to respond.
 
@@ -104,4 +108,6 @@ If you have received a phishing email that you think is targeted at your busines
 
 If you would like to learn more about protecting your business, Relay Hawk is here to help. Relay Hawk’s product reviews your business security footprint and identifies ways to improve your security posture so you can reduce the likelihood of a successful cybersecurity attack such as phishing.
 
-If you are a call center or answering service, please see how we [protect businesses like yours](/industries/answering-service). For all other industries, you can [request more information](/secure-your-business) about Relay Hawk.
+[How does Relay Hawk protect answering services?](/industries/answering-service)
+
+[Request more information about Relay Hawk.](/secure-your-business)
