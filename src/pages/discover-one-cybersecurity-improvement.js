@@ -13,10 +13,27 @@ function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQ
     if (q_answer) {
         const updatedQuestions = [...questions]; // create a new array by copying the existing questions array
         updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], answer: q_answer}; // update the object at the specific index with the new answer
+        
+        // we need to see if we need to change the `to_recommend` true
+        // first we see if there is any value in the `recommendation`. If it is `false` then we know there is no false
+        if (updatedQuestions[questionIndex]["recommendation"]) {
+            if (q_answer.some(answer => updatedQuestions[questionIndex]["eliminating_options"].includes(answer))) {
+                console.log("found eliminating option")
+            } else {
+                console.log("not eliminating. recommending this")
+                updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: true}
+            }
+        }
+        else {
+            console.log('no recommendation')
+        }
+        
         setQuestions(updatedQuestions); // update the state with the new array
     }
 
-    // the next step is to go to the next question
+    // the next step is to see if we need to add this to the list of recommendations
+
+    // the final step is to go to the next question
     const nextIndex = questionIndex + 1;
     if (nextIndex >= questions.length) {
         // if we have completed all questions, lets change to the results
@@ -258,6 +275,7 @@ function Loading(props) {
 }
 
 function LandingPage(props){
+
     return (
         <div className="landing-page relative flex flex-col justify-start items-start h-[988.47px] box-border  bg-[rgba(255,255,255,1)]">
             <NavBar />
@@ -335,6 +353,8 @@ function LandingPage(props){
 
 function Results(props) {
     const [loading, setLoading] = useState(true)
+
+    console.log(props.questions)
 
     setTimeout(() => {
         setLoading(false);
@@ -486,7 +506,7 @@ const qs = [
     {
         id: 13,
         type: 'interstitial',
-        recommendation: false,
+        recommendation: null,
         question: 'By starting the process to identify what you can do to improve your cybersecurity posture, you are leagues ahead of other businesses. \n' +
             'We are going to ask you a few questions about your business to provide better recommendations for you.',
         options: [],
@@ -497,7 +517,7 @@ const qs = [
     {
         id: 1,
         type: 'single',
-        recommendation: false,
+        recommendation: null,
         question: 'How many employees does your business employ?',
         options: [
             "1 - 25", "25 - 100", "100 - 250", "250+",
@@ -509,7 +529,7 @@ const qs = [
     {
         id: 2,
         type: 'single',
-        recommendation: false,
+        recommendation: null,
         question: 'Who handles your IT tasks?',
         options: [
             "Me", "An employee", "An outside company", "Other"
@@ -520,7 +540,7 @@ const qs = [
     {
         id: 3,
         type: 'multi',
-        recommendation: false,
+        recommendation: null,
         question: 'What regulatory bodies is your business required to comply with? Select all that apply.',
         options: [
             "Payment Card Industry (PCI)",
@@ -534,7 +554,7 @@ const qs = [
     {
         id: 4,
         type: 'multi',
-        recommendation: false,
+        recommendation: null,
         question: 'Where is your IT infrastructure hosted? Select all that apply.',
         options: [
             "On-premise",
@@ -548,7 +568,7 @@ const qs = [
     {
         id: 5,
         type: 'single',
-        recommendation: false,
+        recommendation: null,
         question: 'Do you have any custom software?',
         options: [
             "Yes",
@@ -567,6 +587,7 @@ const qs = [
             "* Share passwords securely across your organization \n" +
             "\n" +
             "Relay Hawk's top two recommended password managers for businesses are 1Password and LastPass.",
+        to_recommend: false,
         question: 'Does your business pay for a password manager for all employees?',
         options: [
             "Yes",
@@ -578,7 +599,8 @@ const qs = [
     {
         id: 11,
         type: 'single',
-        recommendation: false,
+        recommendation: "implement MFA with VPN",
+        to_recommend: false,
         question: 'Are all employees required to use MFA when logging into the VPN?',
         options: [
             "Yes",
@@ -592,7 +614,8 @@ const qs = [
     {
         id: 12,
         type: 'single',
-        recommendation: false,
+        recommendation: "implement MFA with email",
+        to_recommend: false,
         question: 'Are all employees required to use MFA when logging into their E-mail?',
         options: [
             "Yes",
@@ -605,7 +628,8 @@ const qs = [
     {
         id: 7,
         type: 'single',
-        recommendation: false,
+        recommendation: "implement a device update policy",
+        to_recommend: false,
         question: 'What percentage of your devices have installed updates in the past 30 days?',
         options: [
             "<25%",
@@ -620,7 +644,8 @@ const qs = [
     {
         id: 8,
         type: 'single',
-        recommendation: false,
+        recommendation: "review what systems are open to the Internet",
+        to_recommend: false,
         question: 'Do you know what systems are open to the Internet?',
         options: [
             "Yes",
@@ -632,7 +657,7 @@ const qs = [
     {
         id: 9,
         type: 'multi',
-        recommendation: false,
+        recommendation: null,
         question: 'What cybersecurity services have you conducted in the past year? Select all that apply.',
         options: [
             "Phishing awareness training",
@@ -707,6 +732,6 @@ export default function RiskAssessment() {
         return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
     }
     else if (phase === "results") {
-        return (<Results />)
+        return (<Results questions={questions} />)
     }
 }
