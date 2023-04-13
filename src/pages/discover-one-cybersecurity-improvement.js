@@ -425,6 +425,176 @@ function Results(props) {
 
 // Views is a map with the key being the friendly name of a view and the key being the component name for the view
 // Order matters. When the `nextView` function is called, it goes to the next view in this map.
+const question = "Select all regulatory bodies your business must comply with."
+const answers = [
+    "Payment Card Industry (PCI)",
+    "Health Insurance Portability & Accountability Act (HIPAA)",
+    "Other",
+    "None",
+]
+
+
+const questions = [
+    {
+        id: 13,
+        type: 'interstitial',
+        recommendation: false,
+        question: 'By starting the process to identify what you can do to improve your cybersecurity posture, you are leagues ahead of other businesses. \n' +
+            'We are going to ask you a few questions about your business to provide better recommendations for you.',
+        options: [],
+        eliminating_options: [],
+        note: null,
+    },
+    {
+        id: 1,
+        type: 'single',
+        recommendation: false,
+        question: 'How many employees does your business employ?',
+        options: [
+            "1 - 25", "25 - 100", "100 - 250", "250+",
+        ],
+        eliminating_options: [],
+        note: null,
+    },
+    {
+        id: 2,
+        type: 'single',
+        recommendation: false,
+        question: 'Who handles your IT tasks?',
+        options: [
+            "Me", "An employee", "An outside company", "Other"
+        ],
+        eliminating_options: [],
+        note: null,
+    },
+    {
+        id: 3,
+        type: 'multi',
+        recommendation: false,
+        question: 'What regulatory bodies is your business required to comply with? Select all that apply.',
+        options: [
+            "Payment Card Industry (PCI)",
+            "Health Insurance Portability & Accountability Act (HIPAA)",
+            "Other",
+            "None",
+        ],
+        eliminating_options: [],
+        note: 'If there are multiple answers, please select who handles IT tasks the majority of the time.'
+    },
+    {
+        id: 4,
+        type: 'multi',
+        recommendation: false,
+        question: 'Where is your IT infrastructure hosted? Select all that apply.',
+        options: [
+            "On-premise",
+            "Data center",
+            "AWS, GCP, or Azure",
+            "None of these",
+        ],
+        eliminating_options: [],
+        note: null,
+    },
+    {
+        id: 5,
+        type: 'single',
+        recommendation: false,
+        question: 'Do you have any custom software?',
+        options: [
+            "Yes",
+            "No",
+        ],
+        eliminating_options: [],
+        note: null,
+    },
+    {
+        id: 10,
+        type: 'single',
+        recommendation: "# Implement a password manager. \n" +
+            "Password Managers are a secure way to create, manage, and store passwords. They allow you to: \n" +
+            "* Summarize how secure passwords are cross your organization \n" +
+            "* See the health of a single user's passwords, which can help you gaugue your security and compliance posture \n" +
+            "* Share passwords securely across your organization \n" +
+            "\n" +
+            "Relay Hawk's top two recommended password managers for businesses are 1Password and LastPass.",
+        question: 'Does your business pay for a password manager for all employees?',
+        options: [
+            "Yes",
+            "No",
+        ],
+        note: null,
+        eliminating_options: ["Yes"],
+    },
+    {
+        id: 11,
+        type: 'single',
+        recommendation: false,
+        question: 'Are all employees required to use MFA when logging into the VPN?',
+        options: [
+            "Yes",
+            "No",
+            "I don't know",
+            "I don't have a VPN"
+        ],
+        eliminating_options: ["Yes", "I don't have a VPN"],
+        note: null,
+    },
+    {
+        id: 12,
+        type: 'single',
+        recommendation: false,
+        question: 'Are all employees required to use MFA when logging into their E-mail?',
+        options: [
+            "Yes",
+            "No",
+            "I don't know"
+        ],
+        eliminating_options: ["Yes"],
+        note: null,
+    },
+    {
+        id: 7,
+        type: 'single',
+        recommendation: false,
+        question: 'What percentage of your devices have installed updates in the past 30 days?',
+        options: [
+            "<25%",
+            "25-50%",
+            "50-75%",
+            ">75%",
+            "I don't know",
+        ],
+        eliminating_options: ["50-75%", ">75%"],
+        note: null,
+    },
+    {
+        id: 8,
+        type: 'single',
+        recommendation: false,
+        question: 'Do you know what systems are open to the Internet?',
+        options: [
+            "Yes",
+            "No",
+        ],
+        eliminating_options: ["Yes"],
+        note: "If you cannot say for example, \"I am positive that my internal database is not open to the Internet.\" Then, the answer should be no.",
+    },
+    {
+        id: 9,
+        type: 'multi',
+        recommendation: false,
+        question: 'What cybersecurity services have you conducted in the past year? Select all that apply.',
+        options: [
+            "Phishing awareness training",
+            "A vulnerability assessment",
+            "A penetration test",
+            "None of these",
+            "I don't know",
+        ],
+        note: "A vulnerability assessment is an automated scan run by o security professional that identifies vulnerabilities on your network. A penetration test is an assessment run by a security professional that is not automated. It typically has a minimum time of 40 hours and the average starting cost is $10,000"
+    },
+];
+
 const views = {
     landing: LandingPage,
     intro: IntroPage,
@@ -435,6 +605,7 @@ const views = {
     loading: Loading,
     results: Results,
 }
+
 
 export default function RiskAssessment() {
     const [view, setView] = useState("landing");
