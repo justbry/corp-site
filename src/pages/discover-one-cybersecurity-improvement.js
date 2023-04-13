@@ -5,6 +5,7 @@ import LogoWhite from "@/components/logo-horizontal-white.svg";
 import QuoteRight from "@/components/quote-right.svg";
 import QuoteLeft from "@/components/quote-left.svg";
 import Divider from "@/components/white-blue-rounded-divider.svg";
+import Image from 'next/image'
 import Button from "@/components/button";
 
 function nextView(view, setView) {
@@ -32,7 +33,8 @@ function NavBar({help}){
     return (
         <Box className="flex w-[100%] h-[80px] bg-rh-blue-500">
             <Box className="flex flex-row justify-start items-start w-[100%] box-border">
-                <Box className="w-[200px] relative left-[32px] top-[calc(50%-32px/2)] grow">
+                {/*<Box className="relative left-[32px] top-[calc(50%-32px/2)] grow">*/}
+                <Box className="relative left-[32px] top-[calc(50%-32px/2)]">
                     <LogoWhite className="h-[32px]"  />
                 </Box>
                 {help ? (
@@ -314,26 +316,24 @@ function Results(props) {
                                 <button type="button"
                                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
                                 >
-                                    Request Assistance
+                                    Request Assistance From Relay Hawk
                                 </button>
                             </div>
 
                         </div>
-                        <div className=" flex flex-row flex-start p-16px grow">
-                            {/* todo: make this clickable*/}
-                            See what else Relay Hawk found about your company
-                        </div>
+                        {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
+                        {/*<div className=" flex flex-row flex-start p-16px grow">*/}
+                        {/*    See what else Relay Hawk found about your company*/}
+                        {/*</div>*/}
                     </div>
                 </div>
             </div>
 
             {/* what can a hacker do */}
             <div className=" flex flex-col bg-rh-blue-500 ">
-                {/*/!* divider *!/*/}
-                {/*<div></div>*/}
-                <div className=" flex flex-col grow">
-                    {/* todo : figure out how to size this properly*/}
-                    <Divider className=" grow w-[100%]"  />
+                <div className="h-[60px] w-[100%] bg-rh-blue-500">
+                    <Image src="/images/white-blue-rounded-divider.svg" layout="responsive" width={0} height={0} />
+                    {/*<Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>*/}
                 </div>
                 {/* logo */}
                 <div className=" flex flex-col grow items-center pb-32px">
@@ -350,7 +350,9 @@ function Results(props) {
                     </div>
                     {/*<div className=" relative top-[-10px]">*/}
                     <div className=" relative flex flex-row-reverse grow">
-                        <div className=" relative left-[8px] flex flex-col w-[263px] h-[150px]">
+                        {/* todo: the right quote bubble should be shifted 10 pixels to the right off screen. I can't figure out how to make it offscreen without increasing the width of the page. Leaving it like this for now.*/}
+                        {/*<div className=" relative left-[8px] flex flex-col w-[263px] h-[150px]">*/}
+                        <div className=" relative flex flex-col w-[263px] h-[150px]">
                             <div className=" bg-white rounded-[8px] p-24px">
                                 What can a hacker do from inside my network?
                             </div>
@@ -371,7 +373,7 @@ function Results(props) {
                 {/* CTA */}
                 <div className=" flex flex-col gap-24px grow text-white px-24px">
                     <div className= "text-xl">
-                        Relay Hawk reduces the likelihood of a successful cybersecurity attack on your business by identifying cybersecurity risks.
+                        Relay Hawk identifies security risks with your IT infrastructure and processes. We will work with you to identify the fixes, remediate the issues, and reduce the likelihood of a successful cybersecurity attack.
                     </div>
                     <div className=" flex grow">
                         <button type="button"
@@ -389,14 +391,20 @@ function Results(props) {
 
             {/* customers */}
             <div className=" flex flex-col px-32px py-24px gap-32px">
-                <div className=" font-xl text-center">Current Customers</div>
-                <div>
-                    <div>Ambs</div>
-                    <div>Advantage TeleMessaging</div>
-                    <div>ASuperior Call Center</div>
+                <div className=" text-2xl text-center text-rh-blue-800 ">Current Customers</div>
+                <div className=" flex flex-col gap-32px justify-center align-center">
+                    <div className=" flex grow justify-center align-center">
+                            <Image src="/images/customers/ambs.svg" width="250" height="70" />
+                    </div>
+                    <div className=" flex grow justify-center align-center">
+                        <Image src="/images/customers/atm.png" width="200" height="105" />
+                    </div>
+                    <div className=" flex grow justify-center align-center">
+                        <Image src="/images/customers/ascc.webp" width="270" height="67" />
+                    </div>
                 </div>
                 <button className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
-                    Schedule a Call
+                    Schedule a 15-minute demo
                 </button>
 
             </div>
