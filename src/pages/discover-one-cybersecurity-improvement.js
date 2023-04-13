@@ -37,7 +37,7 @@ function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQ
     const nextIndex = questionIndex + 1;
     if (nextIndex >= questions.length) {
         // if we have completed all questions, lets change to the results
-        setPhase("results")
+        setPhase("ranking")
     } else {
         setQuestionIndex(nextIndex);
     }
@@ -588,6 +588,7 @@ const qs = [
             "\n" +
             "Relay Hawk's top two recommended password managers for businesses are 1Password and LastPass.",
         to_recommend: false,
+        ranking_question: "An employee re-using passwords",
         question: 'Does your business pay for a password manager for all employees?',
         options: [
             "Yes",
@@ -601,6 +602,7 @@ const qs = [
         type: 'single',
         recommendation: "implement MFA with VPN",
         to_recommend: false,
+        ranking_question: "An attacker logging into your VPN",
         question: 'Are all employees required to use MFA when logging into the VPN?',
         options: [
             "Yes",
@@ -616,6 +618,7 @@ const qs = [
         type: 'single',
         recommendation: "implement MFA with email",
         to_recommend: false,
+        ranking_question: "An attacker logging into one of your employee's email accounts",
         question: 'Are all employees required to use MFA when logging into their E-mail?',
         options: [
             "Yes",
@@ -630,6 +633,7 @@ const qs = [
         type: 'single',
         recommendation: "implement a device update policy",
         to_recommend: false,
+        ranking_question: "An employee accidentally downloading and running malware on a machine",
         question: 'What percentage of your devices have installed updates in the past 30 days?',
         options: [
             "<25%",
@@ -646,6 +650,7 @@ const qs = [
         type: 'single',
         recommendation: "review what systems are open to the Internet",
         to_recommend: false,
+        ranking_question: "An attacker compromising a system open to the Internet that shouldn't be available.",
         question: 'Do you know what systems are open to the Internet?',
         options: [
             "Yes",
@@ -714,6 +719,49 @@ function RenderQuestion(props){
     )
 }
 
+function Rank(props){
+    // const [rankingQuestions, setRankingQuestions] = useState([])
+    let rankingQuestions = [];
+
+    for (let i = 0; i < props.questions.length; i++) {
+        if (props.questions[i].to_recommend) {
+            rankingQuestions.push({
+                id: props.questions[i].id,
+                ranking_question: props.questions[i].ranking_question,
+            });
+        }
+    }
+
+    // todo: is should probably refactor `NextButton` to support a `key` value and then I could remove this
+    function Button({value, children}){
+            return (
+                <button type="button"
+                        className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
+                        value={value}
+                        key={value}
+                        // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
+                >
+                    {children}
+                </button>
+            )
+        }
+        return (
+            <div className="single-answer bg-white">
+                <NavBar />
+                <div className="flex flex-col items-start p-24px grow gap-16px">
+                    <p>Select which scenario scares you the most</p>
+                    <div className="flex flex-col items-start gap-8px self-stretch">
+                        {rankingQuestions.map((answer, index) => (
+                            <Button value={answer.id}>{answer.ranking_question}</Button>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        )
+    // return (
+    //     <div>test</div>
+    // )
+}
 
 
 export default function RiskAssessment() {
@@ -730,6 +778,9 @@ export default function RiskAssessment() {
     }
     else if (phase === "questionnaire") {
         return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
+    }
+    else if (phase === "ranking") {
+        return (<Rank questions={questions} />)
     }
     else if (phase === "results") {
         return (<Results questions={questions} />)
