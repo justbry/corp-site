@@ -1,4 +1,4 @@
-import React, {useState} from "react"
+import React, {useEffect, useState} from "react"
 import Box from "@mui/material/Box";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
@@ -8,22 +8,27 @@ import Divider from "@/components/white-blue-rounded-divider.svg";
 import Image from 'next/image'
 import Button from "@/components/button";
 
-function nextView(view, setView) {
-    const viewKeys = Object.keys(views);
-    const currentIndex = viewKeys.indexOf(view);
-    const nextIndex = currentIndex + 1;
-    if (nextIndex >= viewKeys.length) {
-        // If the current view is the last one, do not change the view
-        console.log('cannot change view. you are already at the last view')
+function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer) {
+    // The first step is to add the answers to the questions
+    if (q_answer) {
+        const updatedQuestions = [...questions]; // create a new array by copying the existing questions array
+        updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], answer: q_answer}; // update the object at the specific index with the new answer
+        setQuestions(updatedQuestions); // update the state with the new array
+    }
+
+    // the next step is to go to the next question
+    const nextIndex = questionIndex + 1;
+    if (nextIndex >= questions.length) {
+        // if we have completed all questions, lets change to the results
+        setPhase("results")
     } else {
-        console.log(viewKeys[nextIndex])
-        setView(viewKeys[nextIndex]);
+        setQuestionIndex(nextIndex);
     }
 }
 
-function NextButton({view, setView, text = "Next"  }){
+function NextButton({questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer, text = "Next"  }){
     return (
-        <Button onClick={() => nextView(view, setView)}>
+        <Button onClick={() => nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer)}>
             {text}
         </Button>
     )
@@ -33,7 +38,6 @@ function NavBar({help}){
     return (
         <Box className="flex w-[100%] h-[80px] bg-rh-blue-500">
             <Box className="flex flex-row justify-start items-start w-[100%] box-border">
-                {/*<Box className="relative left-[32px] top-[calc(50%-32px/2)] grow">*/}
                 <Box className="relative left-[32px] top-[calc(50%-32px/2)]">
                     <LogoWhite className="h-[32px]"  />
                 </Box>
@@ -57,7 +61,7 @@ function Interstitial(props){
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
                     {props.children}
                 </div>
-                <NextButton view={props.view} setView={props.setView}/>
+                <NextButton q_answer={null} {...props}/>
             </div>
         </div>
     )
@@ -77,7 +81,7 @@ function SingleAnswer(props){
         return (
             <button type="button"
                     className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
-                    onClick={() => nextView(props.view, props.setView)}
+                    onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
             >
                 {children}
             </button>
@@ -98,25 +102,19 @@ function SingleAnswer(props){
     )
 }
 
-function MultiAnswer(props){
-    function PressableButton({children}){
-        const [isPressed, setIsPressed] = useState(false);
-        const togglePressed = () => setIsPressed(!isPressed);
-        const buttonClasses = `rounded-md p-16px text-sm font-semibold text-rh-neutral-900 self-stretch text-left ${
-            isPressed
-                ? "bg-rh-blue-300 text-rh-blue-900 hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
-                : "bg-white hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
-        }`;
+function MultiAnswer(props) {
+    // we need to maintain the state of all answers selected which will be passed to nextQuestion to store in the `questions` object
+    const [selectedAnswers, setSelectedAnswers] = useState([]);
 
-        return (
-            <button type="button"
-                    className={buttonClasses}
-                    onClick={togglePressed}
-            >
-                {children}
-            </button>
-        )
-    }
+    // we will add the answer to the selectedAnswers array whenever the answer was not in the array
+    const handleAnswerSelect = (answer) => {
+        setSelectedAnswers((prevSelected) =>
+            prevSelected.includes(answer)
+                ? prevSelected.filter((a) => a !== answer)
+                : [...prevSelected, answer]
+        );
+    };
+
     return (
         <div className="single-answer bg-white">
             <NavBar />
@@ -124,13 +122,43 @@ function MultiAnswer(props){
                 <p>{props.question}</p>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
-                        <PressableButton key={answer}>{answer}</PressableButton>
+                        <PressableButton
+                            key={answer}
+                            answer={answer}
+                            isSelected={selectedAnswers.includes(answer)}
+                            onClick={handleAnswerSelect}
+                        />
                     ))}
                 </div>
-                <NextButton view={props.view} setView={props.setView}/>
+                <NextButton
+                    questionIndex={props.questionIndex}
+                    setQuestionIndex={props.setQuestionIndex}
+                    setPhase={props.setPhase}
+                    questions={props.questions}
+                    setQuestions={props.setQuestions}
+                    q_answer={selectedAnswers}
+                />
             </div>
         </div>
-    )
+    );
+}
+
+function PressableButton({ answer, isSelected, onClick }) {
+    const buttonClasses = `rounded-md p-16px text-sm font-semibold text-rh-neutral-900 self-stretch text-left ${
+        isSelected
+            ? "bg-rh-blue-300 text-rh-blue-900 hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
+            : "bg-white hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
+    }`;
+
+    const handleButtonClick = () => {
+        onClick(answer);
+    };
+
+    return (
+        <button type="button" className={buttonClasses} onClick={handleButtonClick}>
+            {answer}
+        </button>
+    );
 }
 
 
@@ -200,18 +228,33 @@ function Rankings(props){
     )
 }
 
-function Loading(props){
+function Loading(props) {
+    const [showList, setShowList] = useState(false);
+    const [listItems, setListItems] = useState([]);
+    const listItemsArray = ["Putting our hacker hoodie on", "Prioritizing what is most important", "Simplifying security jargon"];
+
+    useEffect(() => {
+        const timers = listItemsArray.map((item, index) => {
+            return setTimeout(() => {
+                setListItems(prevItems => [...prevItems, item]);
+            }, (index + 1) * 2000);
+        });
+
+        return () => {
+            timers.forEach(timer => clearTimeout(timer));
+        };
+    }, []);
+
     return (
         <Interstitial {...props}>
             <p>All of your work is done! Now sit back and let us crunch on some data!</p>
-            <ul>
-                <li>Putting our hacker hoodie on</li>
-                <li>Prioritizing what is most important</li>
-                <li>Simplifying security jargon</li>
-            </ul>
+                <ul>
+                    {listItems.map(item => (
+                        <li key={item}>{item}</li>
+                    ))}
+                </ul>
         </Interstitial>
-    )
-
+    );
 }
 
 function LandingPage(props){
@@ -242,7 +285,10 @@ function LandingPage(props){
                                    className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
                                    placeholder="user@contoso.com" />
                         </div>
-                        <NextButton view={props.view} setView={props.setView}  text="Get Started" />
+                        <Button onClick={() => props.setPhase("questionnaire")}>
+                            Get Started
+                        </Button>
+                        {/*<NextButton view={props.view} setView={props.setView}  text="Get Started" />*/}
                     </Box>
                 </div>
             </div>
@@ -288,7 +334,16 @@ function LandingPage(props){
 }
 
 function Results(props) {
-    return (
+    const [loading, setLoading] = useState(true)
+
+    setTimeout(() => {
+        setLoading(false);
+    }, 8000);
+
+    if (loading) {
+        return <Loading />
+    }
+    else return (
         <div>
             <NavBar />
             {/* scorecard */}
@@ -425,16 +480,9 @@ function Results(props) {
 
 // Views is a map with the key being the friendly name of a view and the key being the component name for the view
 // Order matters. When the `nextView` function is called, it goes to the next view in this map.
-const question = "Select all regulatory bodies your business must comply with."
-const answers = [
-    "Payment Card Industry (PCI)",
-    "Health Insurance Portability & Accountability Act (HIPAA)",
-    "Other",
-    "None",
-]
 
 
-const questions = [
+const qs = [
     {
         id: 13,
         type: 'interstitial',
@@ -444,6 +492,7 @@ const questions = [
         options: [],
         eliminating_options: [],
         note: null,
+        answer: null,
     },
     {
         id: 1,
@@ -455,6 +504,7 @@ const questions = [
         ],
         eliminating_options: [],
         note: null,
+        answer: null,
     },
     {
         id: 2,
@@ -606,14 +656,57 @@ const views = {
     results: Results,
 }
 
+function RenderQuestion(props){
+
+    if (props.questionObj.type === 'interstitial') {
+        return (
+            <Interstitial {...props}>
+                {/* todo: figure out how to make new lines work. */}
+                {props.questionObj.question}
+            </Interstitial>
+        )
+    }
+    else if (props.questionObj.type === 'single') {
+        return (
+            <SingleAnswer
+                question={props.questionObj.question}
+                answers={props.questionObj.options}
+                {...props}
+            />
+        )
+    }
+    else if (props.questionObj.type === 'multi') {
+        return (
+            <MultiAnswer
+                question={props.questionObj.question}
+                answers={props.questionObj.options}
+                {...props}
+            />
+        )
+    }
+    return (
+        <div>hello</div>
+    )
+}
+
+
 
 export default function RiskAssessment() {
-    const [view, setView] = useState("landing");
-    const ViewComponent = views[view];
+    // phases: landing, questionnaire, results
+    const [phase, setPhase] = useState("landing")
+    const [questions, setQuestions] = useState(qs)
 
-    return (
-        <div>
-            <ViewComponent view={view} setView={setView} />
-        </div>
-    )
+    const [questionIndex, setQuestionIndex] = useState(0);
+    const questionObj = questions[questionIndex]
+
+
+    if (phase === "landing") {
+        return (<LandingPage setPhase={setPhase} />)
+    }
+    else if (phase === "questionnaire") {
+        return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
+    }
+    else if (phase === "results") {
+        return (<Results />)
+    }
 }
