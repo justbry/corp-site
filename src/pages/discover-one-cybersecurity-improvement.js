@@ -8,6 +8,11 @@ import Divider from "@/components/white-blue-rounded-divider.svg";
 import Image from 'next/image'
 import Button from "@/components/button";
 
+// for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
+const userObject = {
+    "email": "",
+}
+
 function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer) {
     // The first step is to add the answers to the questions
     if (q_answer) {
@@ -588,6 +593,7 @@ const qs = [
             "\n" +
             "Relay Hawk's top two recommended password managers for businesses are 1Password and LastPass.",
         to_recommend: false,
+        recommended: false,
         ranking_question: "An employee re-using passwords",
         question: 'Does your business pay for a password manager for all employees?',
         options: [
@@ -602,6 +608,7 @@ const qs = [
         type: 'single',
         recommendation: "implement MFA with VPN",
         to_recommend: false,
+        recommended: false,
         ranking_question: "An attacker logging into your VPN",
         question: 'Are all employees required to use MFA when logging into the VPN?',
         options: [
@@ -618,6 +625,7 @@ const qs = [
         type: 'single',
         recommendation: "implement MFA with email",
         to_recommend: false,
+        recommended: false,
         ranking_question: "An attacker logging into one of your employee's email accounts",
         question: 'Are all employees required to use MFA when logging into their E-mail?',
         options: [
@@ -633,6 +641,7 @@ const qs = [
         type: 'single',
         recommendation: "implement a device update policy",
         to_recommend: false,
+        recommended: false,
         ranking_question: "An employee accidentally downloading and running malware on a machine",
         question: 'What percentage of your devices have installed updates in the past 30 days?',
         options: [
@@ -650,6 +659,7 @@ const qs = [
         type: 'single',
         recommendation: "review what systems are open to the Internet",
         to_recommend: false,
+        recommended: false,
         ranking_question: "An attacker compromising a system open to the Internet that shouldn't be available.",
         question: 'Do you know what systems are open to the Internet?',
         options: [
@@ -720,6 +730,23 @@ function RenderQuestion(props){
 }
 
 function Rank(props){
+
+    function handleClick(question_id) {
+        const updatedQuestions = props.questions.map(question => {
+            if (question.id === question_id) {
+                return {
+                    ...question,
+                    recommended: true
+                }
+            }
+            console.log(question_id)
+            return question;
+        });
+        props.setQuestions(updatedQuestions)
+        props.setPhase("results")
+        console.log(props.questions)
+    }
+
     // const [rankingQuestions, setRankingQuestions] = useState([])
     let rankingQuestions = [];
 
@@ -739,7 +766,8 @@ function Rank(props){
                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
                         value={value}
                         key={value}
-                        // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
+                        onClick={() => handleClick(value)}
+                            // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
                 >
                     {children}
                 </button>
@@ -772,6 +800,8 @@ export default function RiskAssessment() {
     const [questionIndex, setQuestionIndex] = useState(0);
     const questionObj = questions[questionIndex]
 
+    // const [userObj] =
+
 
     if (phase === "landing") {
         return (<LandingPage setPhase={setPhase} />)
@@ -780,7 +810,7 @@ export default function RiskAssessment() {
         return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
     }
     else if (phase === "ranking") {
-        return (<Rank questions={questions} />)
+        return (<Rank questions={questions} setQuestions={setQuestions} setPhase={setPhase}/>)
     }
     else if (phase === "results") {
         return (<Results questions={questions} />)
