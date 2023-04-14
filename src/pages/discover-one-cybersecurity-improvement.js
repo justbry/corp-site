@@ -285,6 +285,21 @@ function Loading(props) {
 }
 
 function LandingPage(props){
+    const [emaild, setEmail] = useState("")
+
+    function handleEmailChange(event) {
+        console.log(event.target.value)
+        setEmail(event.target.value);
+    }
+
+    function handleSubmit(){
+        props.setUser({
+            ...props.user,
+            email: emaild
+        })
+        props.setPhase("questionnaire")
+    }
+
 
     return (
         <div className="landing-page relative flex flex-col justify-start items-start h-[988.47px] box-border  bg-[rgba(255,255,255,1)]">
@@ -307,13 +322,15 @@ function LandingPage(props){
                     </p>
                     <Box className=" flex flex-col justify-start items-start gap-2 w-[100%] box-border" component="form">
                         <div className="relative w-[100%]">
-                            <label htmlFor="name"
+                            <label htmlFor="email"
                                    className="absolute -top-2 left-2 inline-block bg-rh-neutral-900 px-1 text-xs font-medium text-white">E-mail</label>
-                            <input type="text" name="name" id="name"
+                            <input type="text" name="email" id="email"
                                    className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
-                                   placeholder="user@contoso.com" />
+                                   placeholder="user@contoso.com"
+                                   onChange={handleEmailChange}
+                            />
                         </div>
-                        <Button onClick={() => props.setPhase("questionnaire")}>
+                        <Button onClick={handleSubmit}>
                             Get Started
                         </Button>
                         {/*<NextButton view={props.view} setView={props.setView}  text="Get Started" />*/}
@@ -378,7 +395,7 @@ function Results(props) {
             <NavBar />
             {/* scorecard */}
             <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
-                <div><p>Your cybersecurity scorecard for <b>user@samplewebsite.com</b>.</p></div>
+                <div><p>Your cybersecurity scorecard for <b>{props.user.email}</b>.</p></div>
                 <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
                     <div>
                         <div className="rectangle h-12px bg-rh-red-400 rounded-t"></div>
@@ -805,11 +822,11 @@ export default function RiskAssessment() {
     const [questionIndex, setQuestionIndex] = useState(0);
     const questionObj = questions[questionIndex]
 
-    // const [userObj] =
+    const [user, setUser] = useState(userObject)
 
 
     if (phase === "landing") {
-        return (<LandingPage setPhase={setPhase} />)
+        return (<LandingPage setPhase={setPhase} user={user} setUser={setUser} />)
     }
     else if (phase === "questionnaire") {
         return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
@@ -818,6 +835,6 @@ export default function RiskAssessment() {
         return (<Rank questions={questions} setQuestions={setQuestions} setPhase={setPhase}/>)
     }
     else if (phase === "results") {
-        return (<Results questions={questions} />)
+        return (<Results questions={questions} user={user} />)
     }
 }
