@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {createElement, useEffect, useState} from "react"
 import Box from "@mui/material/Box";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
@@ -7,6 +7,8 @@ import QuoteLeft from "@/components/quote-left.svg";
 import Divider from "@/components/white-blue-rounded-divider.svg";
 import Image from 'next/image'
 import Button from "@/components/button";
+import matter from "gray-matter";
+import ReactMarkdown from 'react-markdown'
 
 // for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
 const userObject = {
@@ -381,7 +383,43 @@ function LandingPage(props){
 function Results(props) {
     const [loading, setLoading] = useState(true)
 
+    const question = props.questions.find(question => question.recommended === true);
+    const { data: matterData, content } = matter(question.recommendation);
+
+
+    const customRenderers = {
+        h1: ({children}) => <h1 className=" text-xl text-rh-neutral-800">{children}</h1>,
+        ul: ({children}) => <ul className=" list-disc pl-16px">{children}</ul>,
+        li:({children}) => <li className=" text-rh-neutral-700">{children}</li>,
+        p: ({children}) => <p className=" text-rh-neutral-700">{children}</p>
+    }
+
+    function RenderMarkdown(props) {
+        return(
+            <ReactMarkdown
+                children={props.content}
+                components={customRenderers}
+            />
+        )
+    }
+
+    console.log(content)
+
     console.log(props.questions)
+
+    function h1(props) {
+
+        return createElement(props.node.tagName, props, props.children);
+    }
+
+    function RenderMarkdown(props) {
+        return(
+            <ReactMarkdown
+                children={props.content}
+                components={customRenderers}
+            />
+        )
+    }
 
     setTimeout(() => {
         setLoading(false);
@@ -405,15 +443,16 @@ function Results(props) {
                                 <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than similar companies in your peer group</div>
                             </div>
                             <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
-                            <div className=" text-xl text-rh-neutral-800">Implement a password manager.</div>
-                            <div className=" text-rh-neutral-700">
-                                <p>Password managers are a secure way to create, manage, and store passwords. They allow you to:</p>
-                                <ul className=" list-disc pl-16px pt-16px">
-                                    <li>Summarize how secure passwords are across your organization</li>
-                                    <li>See the health of a single user's passwords, which can help you gauge your security and compliance posture</li>
-                                    <li>Share passwords securely across your organization</li>
-                                </ul>
-                            </div>
+                                <RenderMarkdown content={content}/>
+                            {/*<div className=" text-xl text-rh-neutral-800">Implement a password manager.</div>*/}
+                            {/*<div className=" text-rh-neutral-700">*/}
+                            {/*    <p>Password managers are a secure way to create, manage, and store passwords. They allow you to:</p>*/}
+                            {/*    <ul className=" list-disc pl-16px pt-16px">*/}
+                            {/*        <li>Summarize how secure passwords are across your organization</li>*/}
+                            {/*        <li>See the health of a single user's passwords, which can help you gauge your security and compliance posture</li>*/}
+                            {/*        <li>Share passwords securely across your organization</li>*/}
+                            {/*    </ul>*/}
+                            {/*</div>*/}
                             <div className=" flex">
                                 <button type="button"
                                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
@@ -645,7 +684,15 @@ const qs = [
     {
         id: 12,
         type: 'single',
-        recommendation: "implement MFA with email",
+        // todo: update this for MFA with email text
+        recommendation: "# Implement MFA with email. \n" +
+            "Password Managers are a secure way to create, manage, and store passwords. They allow you to: \n" +
+            "* Summarize how secure passwords are cross your organization \n" +
+            "* See the health of a single user's passwords, which can help you gaugue your security and compliance posture \n" +
+            "* Share passwords securely across your organization \n" +
+            "\n" +
+            "Relay Hawk's top two recommended password managers for businesses are 1Password and LastPass.",
+
         to_recommend: false,
         recommended: false,
         ranking_question: "An attacker logging into one of your employee's email accounts",
