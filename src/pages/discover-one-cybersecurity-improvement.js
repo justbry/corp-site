@@ -268,14 +268,19 @@ function Loading(props) {
     }, []);
 
     return (
-        <Interstitial {...props}>
-            <p>All of your work is done! Now sit back and let us crunch on some data!</p>
-                <ul>
-                    {listItems.map(item => (
-                        <li key={item}>{item}</li>
-                    ))}
-                </ul>
-        </Interstitial>
+        <div className="interstitial bg-rh-neutral-200">
+            <NavBar />
+            <div className="flex flex-col items-start p-24px grow gap-16px">
+                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
+                    <p>All of your work is done! Now sit back and let us crunch on some data!</p>
+                    <ul>
+                        {listItems.map(item => (
+                            <li key={item}>{item}</li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </div>
     );
 }
 
@@ -793,7 +798,7 @@ function Rank(props){
 
 
 export default function RiskAssessment() {
-    // phases: landing, questionnaire, results
+    // phases: landing, questionnaire, ranking, results
     const [phase, setPhase] = useState("landing")
     const [questions, setQuestions] = useState(qs)
 
