@@ -1,4 +1,4 @@
-import React, {createElement, useEffect, useState} from "react"
+import React, {createElement, useEffect, useState, Fragment} from "react"
 import Box from "@mui/material/Box";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
@@ -404,6 +404,45 @@ function LandingPage(props){
     )
 }
 
+function RequestMoreInfo({children}){
+    const [clicked, setClicked] = useState(false);
+
+    const handleClick = () => {
+        setClicked(true);
+    };
+
+    return (
+        <div className=" text-center">
+            {clicked ? (
+                <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
+            ) : (
+                <div className="text-center underline" onClick={handleClick}>{children}</div>
+            )}
+        </div>
+    )
+}
+
+function RequestAssistance({children}){
+    const [clicked, setClicked] = useState(false);
+    const handleClick = () => {
+        setClicked(true);
+    };
+    return (
+        <div className=" flex">
+            {clicked ? (
+                <div className="text-center text-rh-neutral-800 grow" >We will reach out to you with more information on this recommendation. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a 30-minute meeting</a> to discuss this recommendation with Relay Hawk at no cost to you.</div>
+                ) : (
+                <button type="button"
+                        className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
+                        onClick={handleClick}
+                >
+                    {children}
+                </button>
+                )}
+        </div>
+    )
+}
+
 function Results(props) {
     const [loading, setLoading] = useState(true)
 
@@ -487,13 +526,14 @@ function Results(props) {
                             {/*        <li>Share passwords securely across your organization</li>*/}
                             {/*    </ul>*/}
                             {/*</div>*/}
-                            <div className=" flex">
-                                <button type="button"
-                                        className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
-                                >
-                                    Request Assistance From Relay Hawk
-                                </button>
-                            </div>
+                            <RequestAssistance>Request Assistance From Relay Hawk</RequestAssistance>
+                            {/*<div className=" flex">*/}
+                            {/*    <button type="button"*/}
+                            {/*            className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"*/}
+                            {/*    >*/}
+                            {/*        Request Assistance From Relay Hawk*/}
+                            {/*    </button>*/}
+                            {/*</div>*/}
 
                         </div>
                         {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
@@ -546,20 +586,23 @@ function Results(props) {
                 </div>
 
                 {/* CTA */}
-                <div className=" flex flex-col gap-24px grow text-white px-24px">
+                <div className=" flex flex-col gap-24px grow text-white px-24px pb-24px">
                     <div className= "text-xl">
                         Relay Hawk identifies security risks with your IT infrastructure and processes. We will work with you to identify the fixes, remediate the issues, and reduce the likelihood of a successful cybersecurity attack.
                     </div>
                     <div className=" flex grow">
-                        <button type="button"
-                                className="rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow">
-                            Schedule a 15-minute demo
-                        {/*    todo - make demo clickable*/}
-                        </button>
+                        <div className=" flex grow">
+                            <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
+                                <div className=" flex grow">
+                                <button type="button"
+                                        className=" grow rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow">
+                                    Schedule a 15-minute demo
+                                </button>
+                                </div>
+                            </a>
+                        </div>
                     </div>
-                    <div className=" text-center underline pb-24px">
-                        Request more information
-                    </div>
+                    <RequestMoreInfo>Request More Information</RequestMoreInfo>
                 </div>
 
             </div>
@@ -578,9 +621,12 @@ function Results(props) {
                         <Image src="/images/customers/ascc.webp" width="270" height="67" />
                     </div>
                 </div>
+                <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
+
                 <button className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
                     Schedule a 15-minute demo
                 </button>
+                </a>
 
             </div>
 
