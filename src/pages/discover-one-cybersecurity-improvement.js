@@ -9,6 +9,7 @@ import Image from 'next/image'
 import Button from "@/components/button";
 import matter from "gray-matter";
 import ReactMarkdown from 'react-markdown'
+import { useForm } from "react-hook-form";
 
 // for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
 const userObject = {
@@ -303,17 +304,19 @@ function Loading(props) {
 }
 
 function LandingPage(props){
-    const [emaild, setEmail] = useState("")
+    const [email, setEmail] = useState("")
+    const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
     function handleEmailChange(event) {
         console.log(event.target.value)
         setEmail(event.target.value);
     }
 
-    function handleSubmit(){
+    function onSubmit(data){
+        console.log(data);
         props.setUser({
             ...props.user,
-            email: emaild
+            email: email
         })
         props.setPhase("questionnaire")
     }
@@ -338,7 +341,7 @@ function LandingPage(props){
                         Please use your work email address because we will use it to inform
                         our security recommendations
                     </p>
-                    <Box className=" flex flex-col justify-start items-start gap-2 w-[100%] box-border" component="form">
+                    <Box className=" flex flex-col justify-start items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="relative w-[100%]">
                             <label htmlFor="email"
                                    className="absolute -top-2 left-2 inline-block bg-rh-neutral-900 px-1 text-xs font-medium text-white">E-mail</label>
@@ -346,9 +349,21 @@ function LandingPage(props){
                                    className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
                                    placeholder="user@contoso.com"
                                    onChange={handleEmailChange}
+                                   {...register("email", {
+                                       required: true,
+                                       pattern: {
+                                           value: /\S+@\S+\.\S+/,
+                                           message: "This does not look like a valid email address."
+                                       }
+                                   })}
                             />
+                            {errors.email &&
+                                <div className=" text-rh-red-200">
+                                    {errors.email.message}
+                                </div>
+                            }
                         </div>
-                        <Button onClick={handleSubmit}>
+                        <Button type="submit">
                             Get Started
                         </Button>
                         {/*<NextButton view={props.view} setView={props.setView}  text="Get Started" />*/}
