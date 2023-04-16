@@ -236,21 +236,21 @@ function Compliance(props){
     )
 }
 
-function Rankings(props){
-    const question = "Select the security scenario that is most scary to you."
-    const answers = [
-        "An attacker logging into one of your email accounts.",
-        "A user downloading malware.",
-        "An attacker logging into your VPN.",
-    ]
-    return (
-        <SingleAnswer
-            question={question}
-            answers={answers}
-            {...props}
-        />
-    )
-}
+// function Rankings(props){
+//     const question = "Select the security scenario that is most scary to you."
+//     const answers = [
+//         "An attacker logging into one of your email accounts.",
+//         "A user downloading malware.",
+//         "An attacker logging into your VPN.",
+//     ]
+//     return (
+//         <SingleAnswer
+//             question={question}
+//             answers={answers}
+//             {...props}
+//         />
+//     )
+// }
 
 function Loading(props) {
     const [showList, setShowList] = useState(false);
@@ -383,7 +383,20 @@ function LandingPage(props){
 function Results(props) {
     const [loading, setLoading] = useState(true)
 
-    const question = props.questions.find(question => question.recommended === true);
+    let question = ""
+
+    if (props.questions.find(question => question.recommended === true)){
+        question = props.questions.find(question => question.recommended === true)
+    }
+    else {
+        question = {
+            id: 0,
+            recommendation: "# Conduct a risk assessment",
+            to_recommend: true,
+            recommended: true,
+        }
+    }
+
     const { data: matterData, content } = matter(question.recommendation);
 
 
@@ -394,6 +407,7 @@ function Results(props) {
         p: ({children}) => <p className=" text-rh-neutral-700">{children}</p>
     }
 
+
     function RenderMarkdown(props) {
         return(
             <ReactMarkdown
@@ -402,10 +416,6 @@ function Results(props) {
             />
         )
     }
-
-    console.log(content)
-
-    console.log(props.questions)
 
     function h1(props) {
 
@@ -754,16 +764,16 @@ const qs = [
     },
 ];
 
-const views = {
-    landing: LandingPage,
-    intro: IntroPage,
-    employees: Employees,
-    itTasks: ITTasks,
-    compliance: Compliance,
-    rankings: Rankings,
-    loading: Loading,
-    results: Results,
-}
+// const views = {
+//     landing: LandingPage,
+//     intro: IntroPage,
+//     employees: Employees,
+//     itTasks: ITTasks,
+//     compliance: Compliance,
+//     rankings: Rankings,
+//     loading: Loading,
+//     results: Results,
+// }
 
 function RenderQuestion(props){
 
@@ -813,8 +823,8 @@ function Rank(props){
         });
         props.setQuestions(updatedQuestions)
         props.setPhase("results")
-        console.log(props.questions)
     }
+
 
     // const [rankingQuestions, setRankingQuestions] = useState([])
     let rankingQuestions = [];
@@ -827,6 +837,17 @@ function Rank(props){
             });
         }
     }
+
+    // if there is only one item in the ranking questions, we set `recommended` true on that question and we do not display the ranking question
+    if (rankingQuestions.length === 1) {
+        handleClick(rankingQuestions[0]["id"])
+    }
+
+    // if there are zero items in rankingQuestions, we don't show ranking question and we do not set any value
+    if (rankingQuestions.length === 0) {
+        props.setPhase("results")
+    }
+
 
     // todo: is should probably refactor `NextButton` to support a `key` value and then I could remove this
     function Button({value, children}){
