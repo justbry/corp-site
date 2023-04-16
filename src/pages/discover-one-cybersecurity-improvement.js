@@ -100,6 +100,15 @@ function IntroPage(props){
     )
 }
 
+
+function Note(props){
+    return (
+        <div className="notes flex flex-row items-start p-16px grow gap-16px bg-rh-neutral-200 rounded-md self-stretch">
+            {props.note}
+        </div>
+    )
+}
+
 function SingleAnswer(props){
     function Button({children}){
         return (
@@ -111,6 +120,7 @@ function SingleAnswer(props){
             </button>
         )
     }
+    console.log(props.note)
     return (
         <div className="single-answer bg-white">
             <NavBar />
@@ -121,6 +131,9 @@ function SingleAnswer(props){
                         <Button key={answer}>{answer}</Button>
                     ))}
                 </div>
+                {props.note && props.note.length > 0 &&
+                    <Note note={props.note}/>
+                }
             </div>
         </div>
     )
@@ -162,6 +175,9 @@ function MultiAnswer(props) {
                     setQuestions={props.setQuestions}
                     q_answer={selectedAnswers}
                 />
+                {props.note && props.note.length > 0 &&
+                    <Note note={props.note}/>
+                }
             </div>
         </div>
     );
@@ -611,7 +627,7 @@ const qs = [
             "Me", "An employee", "An outside company", "Other"
         ],
         eliminating_options: [],
-        note: null,
+        note: "If there are multiple answers, please select who handles IT tasks the majority of the time.",
     },
     {
         id: 3,
@@ -625,7 +641,7 @@ const qs = [
             "None",
         ],
         eliminating_options: [],
-        note: 'If there are multiple answers, please select who handles IT tasks the majority of the time.'
+        note: null
     },
     {
         id: 4,
@@ -790,6 +806,7 @@ function RenderQuestion(props){
             <SingleAnswer
                 question={props.questionObj.question}
                 answers={props.questionObj.options}
+                note={props.questionObj.note}
                 {...props}
             />
         )
@@ -799,6 +816,7 @@ function RenderQuestion(props){
             <MultiAnswer
                 question={props.questionObj.question}
                 answers={props.questionObj.options}
+                note={props.questionObj.note}
                 {...props}
             />
         )
