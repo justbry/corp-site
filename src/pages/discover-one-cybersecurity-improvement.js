@@ -304,19 +304,13 @@ function Loading(props) {
 }
 
 function LandingPage(props){
-    const [email, setEmail] = useState("")
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
-
-    function handleEmailChange(event) {
-        console.log(event.target.value)
-        setEmail(event.target.value);
-    }
 
     function onSubmit(data){
         console.log(data);
         props.setUser({
             ...props.user,
-            email: email
+            email: data["email"]
         })
         props.setPhase("questionnaire")
     }
@@ -348,7 +342,6 @@ function LandingPage(props){
                             <input type="text" name="email" id="email"
                                    className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
                                    placeholder="user@contoso.com"
-                                   onChange={handleEmailChange}
                                    {...register("email", {
                                        required: true,
                                        pattern: {
