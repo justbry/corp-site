@@ -1,4 +1,4 @@
-import React, {createElement, useEffect, useState, Fragment} from "react"
+import React, {createElement, useEffect, useState, Fragment, useCallback } from "react"
 import Box from "@mui/material/Box";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
@@ -10,6 +10,12 @@ import matter from "gray-matter";
 import ReactMarkdown from 'react-markdown'
 import { useForm } from "react-hook-form";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import {
+    GoogleReCaptchaProvider,
+    useGoogleReCaptcha
+} from 'react-google-recaptcha-v3';
+
+
 
 // for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
 const userObject = {
@@ -319,12 +325,26 @@ function Loading(props) {
 function LandingPage(props){
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
+    const { executeRecaptcha } = useGoogleReCaptcha();
+
+    const handleReCaptchaVerify = useCallback(async () => {
+        if (!executeRecaptcha) {
+            console.log('Execute recaptcha not yet available');
+            return;
+        }
+
+        const token = await executeRecaptcha('UserStartLeadMagnet');
+        console.log(token)
+    }, [executeRecaptcha]);
+
+
     function onSubmit(data){
         console.log(data);
         props.setUser({
             ...props.user,
             email: data["email"]
         })
+        handleReCaptchaVerify()
         props.setPhase("questionnaire")
     }
 
@@ -523,7 +543,7 @@ function Results(props) {
                         <div className=" flex flex-col flex-start p-16px gap-24px grow">
                             <div className=" flex flex-col rounded">
                                 <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">Less Secure</div>
-                                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than similar companies in your peer group</div>
+                                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
                             </div>
                             <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
                                 <RenderMarkdown content={content}/>
@@ -1089,7 +1109,22 @@ export default function RiskAssessment() {
     }
 
     return (
-        <>
+        <GoogleReCaptchaProvider
+            reCaptchaKey="6Ld2aJUlAAAAAJ9WEBc2bWWFG6UACwJgFKQGZHUC"
+            scriptProps={{
+                async: false, // optional, default to false,
+                defer: false, // optional, default to false
+                appendTo: 'head', // optional, default to "head", can be "head" or "body",
+                nonce: undefined // optional, default undefined
+            }}
+            // container={{ // optional to render inside custom element
+            //     element: "[required_id_or_htmlelement]",
+            //     parameters: {
+            //         badge: '[inline|bottomright|bottomleft]', // optional, default undefined
+            //         theme: 'dark', // optional, default undefined
+            //     }
+            // }}
+        >
             {isDesktop ? (
                 <Desktop>
                     <NavBar />
@@ -1123,6 +1158,6 @@ export default function RiskAssessment() {
                     <Footer />
                 </Mobile>
             )}
-            </>
+        </GoogleReCaptchaProvider>
     )
 }
