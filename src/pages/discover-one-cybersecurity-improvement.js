@@ -4,8 +4,6 @@ import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
 import QuoteRight from "@/components/quote-right.svg";
 import QuoteLeft from "@/components/quote-left.svg";
-import BackCircle from "@/components/back-circle.svg";
-import Divider from "@/components/white-blue-rounded-divider.svg";
 import Image from 'next/image'
 import Button from "@/components/button";
 import matter from "gray-matter";
