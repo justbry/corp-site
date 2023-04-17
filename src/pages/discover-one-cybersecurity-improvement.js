@@ -38,6 +38,7 @@ function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQ
         if (updatedQuestions[questionIndex]["recommendation"]) {
             if (q_answer.some(answer => updatedQuestions[questionIndex]["eliminating_options"].includes(answer))) {
                 console.log("found eliminating option")
+                updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: false}
             } else {
                 console.log("not eliminating. recommending this")
                 updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: true}
@@ -412,7 +413,6 @@ function LandingPage(props){
                     </div>
                 </div>
             </div>
-            <Footer />
             </Fragment>
     )
 }
@@ -557,7 +557,7 @@ function Results(props) {
             </div>
 
             {/* what can a hacker do */}
-            <div className=" flex flex-col bg-rh-blue-500 ">
+            <div className=" flex flex-col bg-rh-blue-500 overflow-hidden">
                 <div className="h-[60px] w-[100%] bg-rh-blue-500">
                     <Image src="/images/white-blue-rounded-divider.svg" layout="responsive" width={0} height={0} />
                     {/*<Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>*/}
@@ -1059,21 +1059,72 @@ export default function RiskAssessment() {
 
     const [user, setUser] = useState(userObject)
 
+    const [isDesktop, setIsDesktop] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsDesktop(window.innerWidth >= 800);
+        };
+        window.addEventListener("resize", handleResize);
+        handleResize();
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    function Desktop({children}){
+        return (
+            <div className="flex flex-col items-center w-full h-full min-h-screen">
+                <div className="landing-page relative flex flex-col justify-start
+            items-start box-border h-full bg-[rgba(255,255,255,1)]
+            max-w-[800px] shadow-[0_4px_64px_-0px_rgba(0,0,0,0.4)] rounded-md w-full min-h-screen">
+                    {children}
+                </div>
+            </div>
+        )
+    }
+
+    function Mobile({children}){
+        return (
+            <div className=" flex flex-col w-full">
+                {children}
+            </div>
+        )
+    }
+
     return (
-        <div className="landing-page relative flex flex-col justify-start items-start h-[988.47px] box-border  bg-[rgba(255,255,255,1)]">
-            <NavBar />
-            <RenderContent
-                phase={phase}
-                setPhase={setPhase}
-                user={user}
-                setUser={setUser}
-                questionObj={questionObj}
-                questionIndex={questionIndex}
-                setQuestionIndex={setQuestionIndex}
-                questions={questions}
-                setQuestions={setQuestions}
-            />
-            <Footer />
-        </div>
+        <>
+            {isDesktop ? (
+                <Desktop>
+                    <NavBar />
+                    <RenderContent
+                        phase={phase}
+                        setPhase={setPhase}
+                        user={user}
+                        setUser={setUser}
+                        questionObj={questionObj}
+                        questionIndex={questionIndex}
+                        setQuestionIndex={setQuestionIndex}
+                        questions={questions}
+                        setQuestions={setQuestions}
+                    />
+                    <Footer />
+                </Desktop>
+            ) : (
+                <Mobile>
+                    <NavBar />
+                    <RenderContent
+                        phase={phase}
+                        setPhase={setPhase}
+                        user={user}
+                        setUser={setUser}
+                        questionObj={questionObj}
+                        questionIndex={questionIndex}
+                        setQuestionIndex={setQuestionIndex}
+                        questions={questions}
+                        setQuestions={setQuestions}
+                    />
+                    <Footer />
+                </Mobile>
+            )}
+            </>
     )
 }
