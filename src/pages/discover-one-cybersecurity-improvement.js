@@ -16,6 +16,15 @@ const userObject = {
     "email": "",
 }
 
+function Footer(props){
+    return (
+        <div className=" bg-rh-blue-900 flex flex-col p-24px text-white text-xs gap-[12px] w-full">
+            <div>Copyright 2023 Relay Hawk, Inc.</div>
+            <div><a className=" hover:underline" href="/legal">Legal</a> | <a className=" hover:underline" href="/legal/privacy-policy">Privacy Policy</a></div>
+        </div>
+    )
+}
+
 function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer) {
     // The first step is to add the answers to the questions
     if (q_answer) {
@@ -61,8 +70,8 @@ function NextButton({questionIndex, setQuestionIndex, setPhase, questions, setQu
 
 function NavBar({help}){
     return (
-        <Box className="flex w-[100%] h-[80px] bg-rh-blue-500">
-            <Box className="flex flex-row justify-start items-start w-[100%] box-border">
+        <div className="flex w-[100%] h-[80px] bg-rh-blue-500">
+            <Box className="flex flex-row justify-start items-start w-[100%] box-border h-[80px]">
                 <Box className="relative left-[32px] top-[calc(50%-32px/2)]">
                     <LogoWhite className="h-[32px]"  />
                 </Box>
@@ -73,20 +82,28 @@ function NavBar({help}){
                 ) : null}
             </Box>
 
-        </Box>
+        </div>
 
     )
 }
 
 function Interstitial(props){
     return (
-        <div className="interstitial bg-rh-neutral-200">
-            <NavBar />
+        <div className="interstitial bg-rh-neutral-200 grow w-full">
+            {/*<NavBar />*/}
             <div className="flex flex-col items-start p-24px grow gap-16px">
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
                     {props.children}
                 </div>
-                <NextButton q_answer={null} {...props}/>
+                {/*<NextButton q_answer={null} {...props}/>*/}
+                <NextButton
+                    questionIndex={props.questionIndex}
+                    setQuestionIndex={props.setQuestionIndex}
+                    setPhase={props.setPhase}
+                    questions={props.questions}
+                    setQuestions={props.setQuestions}
+                    q_answer={null}
+                    />
             </div>
         </div>
     )
@@ -104,7 +121,7 @@ function IntroPage(props){
 
 function Note(props){
     return (
-        <div className="notes flex flex-row items-start p-16px grow gap-16px bg-rh-neutral-200 rounded-md self-stretch">
+        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch">
             {props.note}
         </div>
     )
@@ -123,9 +140,9 @@ function SingleAnswer(props){
     }
     console.log(props.note)
     return (
-        <div className="single-answer bg-white">
-            <NavBar />
-            <div className="flex flex-col items-start p-24px grow gap-16px">
+        // <div className="single-answer bg-white">
+        //     <NavBar />
+            <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
                 <p>{props.question}</p>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
@@ -136,7 +153,7 @@ function SingleAnswer(props){
                     <Note note={props.note}/>
                 }
             </div>
-        </div>
+        // </div>
     )
 }
 
@@ -154,9 +171,7 @@ function MultiAnswer(props) {
     };
 
     return (
-        <div className="single-answer bg-white">
-            <NavBar />
-            <div className="flex flex-col items-start p-24px grow gap-16px">
+            <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
                 <p>{props.question}</p>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
@@ -180,7 +195,6 @@ function MultiAnswer(props) {
                     <Note note={props.note}/>
                 }
             </div>
-        </div>
     );
 }
 
@@ -287,10 +301,8 @@ function Loading(props) {
     }, []);
 
     return (
-        <div className="interstitial bg-rh-neutral-200">
-            <NavBar />
-            <div className="flex flex-col items-start p-24px grow gap-16px">
-                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
+            <div className="flex flex-col items-start p-24px gap-16px w-full bg-rh-neutral-200 w-full grow">
+                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded w-full self-stretch" >
                     <p>All of your work is done! Now sit back and let us crunch on some data!</p>
                     <ul>
                         {listItems.map(item => (
@@ -299,7 +311,6 @@ function Loading(props) {
                     </ul>
                 </div>
             </div>
-        </div>
     );
 }
 
@@ -317,9 +328,7 @@ function LandingPage(props){
 
 
     return (
-        <div className="landing-page relative flex flex-col justify-start items-start h-[988.47px] box-border  bg-[rgba(255,255,255,1)]">
-            <NavBar />
-
+            <Fragment>
             <div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] p-6 box-border">
                 <p className="  border-[#2b333bff] text-4xl  leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
                     Discover the Most Impactful Improvement to Better Secure Your Business
@@ -363,7 +372,7 @@ function LandingPage(props){
                     </Box>
                 </div>
             </div>
-            <div className=" flex flex-col justify-start items-start gap-6 w-[100%] p-6 box-border">
+            <div className=" flex flex-col justify-start items-start gap-6 w-[100%] p-6 box-border grow">
                 <p className="  border-[#393f49ff] text-2xl  leading-[125%]  font-objektiv mk1  font-[500]">
                     Relay Hawk can help you...
                 </p>
@@ -400,7 +409,8 @@ function LandingPage(props){
                     </div>
                 </div>
             </div>
-        </div>
+            <Footer />
+            </Fragment>
     )
 }
 
@@ -502,8 +512,7 @@ function Results(props) {
         return <Loading />
     }
     else return (
-        <div>
-            <NavBar />
+        <div className=" w-full">
             {/* scorecard */}
             <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
                 <div><p>Your cybersecurity scorecard for <b>{props.user.email}</b>.</p></div>
@@ -636,10 +645,6 @@ function Results(props) {
             </div>
 
             {/* Copyright and links */}
-            <div className=" bg-rh-blue-900 flex flex-col grow p-24px text-white text-xs gap-[12px]">
-                <div>Copyright 2023 Relay Hawk, Inc.</div>
-                <div><a className=" hover:underline" href="/legal">Legal</a> | <a className=" hover:underline" href="/legal/privacy-policy">Privacy Policy</a></div>
-            </div>
         </div>
     )
 }
@@ -936,9 +941,7 @@ function Rank(props){
             )
         }
         return (
-            <div className="single-answer bg-white">
-                <NavBar />
-                <div className="flex flex-col items-start p-24px grow gap-16px">
+                <div className="flex flex-col items-start p-24px grow gap-16px w-full">
                     <p>Select which scenario scares you the most</p>
                     <div className="flex flex-col items-start gap-8px self-stretch">
                         {rankingQuestions.map((answer, index) => (
@@ -946,13 +949,26 @@ function Rank(props){
                         ))}
                     </div>
                 </div>
-            </div>
         )
     // return (
     //     <div>test</div>
     // )
 }
 
+function RenderContent(props){
+    if (props.phase === "landing") {
+        return (<LandingPage {...props} />)
+    }
+    else if (props.phase === "questionnaire") {
+        return (<RenderQuestion {...props} />)
+    }
+    else if (props.phase === "ranking") {
+        return (<Rank {...props}/>)
+    }
+    else if (props.phase === "results") {
+        return (<Results {...props} />)
+    }
+}
 
 export default function RiskAssessment() {
     // phases: landing, questionnaire, ranking, results
@@ -964,17 +980,21 @@ export default function RiskAssessment() {
 
     const [user, setUser] = useState(userObject)
 
-
-    if (phase === "landing") {
-        return (<LandingPage setPhase={setPhase} user={user} setUser={setUser} />)
-    }
-    else if (phase === "questionnaire") {
-        return (<RenderQuestion questionObj={questionObj} questionIndex={questionIndex} setQuestionIndex={setQuestionIndex} setPhase={setPhase} questions={questions} setQuestions={setQuestions} />)
-    }
-    else if (phase === "ranking") {
-        return (<Rank questions={questions} setQuestions={setQuestions} setPhase={setPhase}/>)
-    }
-    else if (phase === "results") {
-        return (<Results questions={questions} user={user} />)
-    }
+    return (
+        <div className="landing-page relative flex flex-col justify-start items-start h-[988.47px] box-border  bg-[rgba(255,255,255,1)]">
+            <NavBar />
+            <RenderContent
+                phase={phase}
+                setPhase={setPhase}
+                user={user}
+                setUser={setUser}
+                questionObj={questionObj}
+                questionIndex={questionIndex}
+                setQuestionIndex={setQuestionIndex}
+                questions={questions}
+                setQuestions={setQuestions}
+            />
+            <Footer />
+        </div>
+    )
 }
