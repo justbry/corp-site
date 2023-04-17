@@ -20,6 +20,8 @@ import {
 // for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
 const userObject = {
     "email": "",
+    "submission_id": "",
+    "submission_time": "",
 }
 
 function Footer(props){
@@ -334,18 +336,41 @@ function LandingPage(props){
         }
 
         const token = await executeRecaptcha('UserStartLeadMagnet');
-        console.log(token)
+        return token
     }, [executeRecaptcha]);
 
+    function send_to_rh(email, recaptchaToken) {
+        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/start", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                recaptcha_token: recaptchaToken
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                props.setUser(prevUser => ({
+                    ...prevUser,
+                    email: email,
+                    submission_id: data["submission_id"],
+                    submission_time: data["submission_time"],
+                }));
+                console.log(props.user)
+                props.setPhase("questionnaire");
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    }
 
     function onSubmit(data){
-        console.log(data);
-        props.setUser({
-            ...props.user,
-            email: data["email"]
-        })
         handleReCaptchaVerify()
-        props.setPhase("questionnaire")
+            .then(recaptchaToken=> {
+                send_to_rh(data["email"], recaptchaToken)
+            })
     }
 
 
@@ -492,6 +517,33 @@ function Results(props) {
     }
 
     const { data: matterData, content } = matter(question.recommendation);
+
+    function send_to_rh() {
+        console.log("ddddd")
+        console.log(props.user)
+        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                submission_id: props.user.submission_id,
+                submission_time: props.user.submission_time,
+                email: props.user.email,
+                results: props.questions
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('response from results')
+                console.log(data)
+                //    todo: set response id in user object
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    }
+    send_to_rh()
 
 
     const customRenderers = {
@@ -1102,7 +1154,7 @@ export default function RiskAssessment() {
 
     function Mobile({children}){
         return (
-            <div className=" flex flex-col w-full">
+            <div className=" flex flex-col w-full h-full min-h-screen">
                 {children}
             </div>
         )
