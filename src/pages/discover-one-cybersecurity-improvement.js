@@ -62,6 +62,11 @@ function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQ
     }
 }
 
+function backOneQuestion(questionIndex, setQuestionIndex) {
+    const previousIndex = questionIndex - 1 ;
+    setQuestionIndex(previousIndex)
+}
+
 function NextButton({questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer, text = "Next"  }){
     return (
         <Button onClick={() => nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer)}>
@@ -860,11 +865,18 @@ function getProgressWidthStyle(props) {
     return { width: calculate_percentage({...props}) };
 }
 
-function BackButton(){
+function BackButton(props){
+    function handleClick(){
+        backOneQuestion(props.questionIndex, props.setQuestionIndex)
+    }
+
     return (
         <div>
             {/*<BackCircle className=" hover:text-rh-neutral-800 text-green fill-current" />*/}
-            <div className="rounded-full p-4px hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer">
+            <div
+                className="rounded-full p-4px hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer"
+                onClick={handleClick}
+            >
                 <ArrowBackIcon className=" text-rh-neutral-600" />
             </div>
         </div>
@@ -884,7 +896,7 @@ function RenderQuestion(props){
     function BackAndProgress(){
         return (
             <div className=" flex flex-row p-24px pb-[0px] gap-16px items-center w-full">
-                <BackButton />
+                {props.questionIndex > 0 ? <BackButton {...props} /> : null}
                 <ProgressBar />
             </div>
         )
