@@ -11,6 +11,7 @@ import Button from "@/components/button";
 import matter from "gray-matter";
 import ReactMarkdown from 'react-markdown'
 import { useForm } from "react-hook-form";
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 // for now we will only store the email. There is likely a future that we store more things like responses from other APIs (e.g. have i been pwn)
 const userObject = {
@@ -862,7 +863,10 @@ function getProgressWidthStyle(props) {
 function BackButton(){
     return (
         <div>
-            <BackCircle className=" " />
+            {/*<BackCircle className=" hover:text-rh-neutral-800 text-green fill-current" />*/}
+            <div className="rounded-full p-4px hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer">
+                <ArrowBackIcon className=" text-rh-neutral-600" />
+            </div>
         </div>
     )
 }
@@ -879,7 +883,7 @@ function RenderQuestion(props){
 
     function BackAndProgress(){
         return (
-            <div className=" flex flex-row p-24px pb-[0px] gap-24px items-center w-full">
+            <div className=" flex flex-row p-24px pb-[0px] gap-16px items-center w-full">
                 <BackButton />
                 <ProgressBar />
             </div>
@@ -940,7 +944,7 @@ function Rank(props){
 
     function BackAndProgress(){
         return (
-            <div className=" flex flex-row p-24px pb-[0px] gap-24px items-center w-full">
+            <div className=" flex flex-row p-24px pb-[0px] gap-16px items-center w-full">
                 <BackButton />
                 <ProgressBar />
             </div>
