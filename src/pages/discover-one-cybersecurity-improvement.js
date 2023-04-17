@@ -4,6 +4,7 @@ import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
 import QuoteRight from "@/components/quote-right.svg";
 import QuoteLeft from "@/components/quote-left.svg";
+import BackCircle from "@/components/back-circle.svg";
 import Divider from "@/components/white-blue-rounded-divider.svg";
 import Image from 'next/image'
 import Button from "@/components/button";
@@ -89,8 +90,6 @@ function NavBar({help}){
 
 function Interstitial(props){
     return (
-        <div className="interstitial bg-rh-neutral-200 grow w-full">
-            {/*<NavBar />*/}
             <div className="flex flex-col items-start p-24px grow gap-16px">
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
                     {props.children}
@@ -105,7 +104,6 @@ function Interstitial(props){
                     q_answer={null}
                     />
             </div>
-        </div>
     )
 }
 
@@ -153,7 +151,6 @@ function SingleAnswer(props){
                     <Note note={props.note}/>
                 }
             </div>
-        // </div>
     )
 }
 
@@ -850,34 +847,80 @@ const qs = [
 //     results: Results,
 // }
 
+function calculate_percentage(props){
+    console.log(props.questions)
+    const num_of_questions = props.questions.length + 1
+    const question_number = props.questionIndex + 1
+    const percentage = (question_number/num_of_questions) * 100
+    return `${percentage}%`
+}
+
+function getProgressWidthStyle(props) {
+    return { width: calculate_percentage({...props}) };
+}
+
+function BackButton(){
+    return (
+        <div>
+            <BackCircle className=" " />
+        </div>
+    )
+}
+
 function RenderQuestion(props){
+
+    function ProgressBar(){
+        return (
+            <div className="w-full bg-rh-neutral-300 rounded-full h-16px">
+                <div className="bg-rh-blue-500 h-16px rounded-full" style={getProgressWidthStyle({...props})}></div>
+            </div>
+        )
+    }
+
+    function BackAndProgress(){
+        return (
+            <div className=" flex flex-row p-24px pb-[0px] gap-24px items-center w-full">
+                <BackButton />
+                <ProgressBar />
+            </div>
+        )
+    }
 
     if (props.questionObj.type === 'interstitial') {
         return (
-            <Interstitial {...props}>
-                {/* todo: figure out how to make new lines work. */}
-                {props.questionObj.question}
-            </Interstitial>
+            <div className="interstitial bg-rh-neutral-200 grow w-full">
+                <BackAndProgress />
+                <Interstitial {...props}>
+                    {/* todo: figure out how to make new lines work. */}
+                    {props.questionObj.question}
+                </Interstitial>
+            </div>
         )
     }
     else if (props.questionObj.type === 'single') {
         return (
+            <Fragment>
+                <BackAndProgress />
             <SingleAnswer
                 question={props.questionObj.question}
                 answers={props.questionObj.options}
                 note={props.questionObj.note}
                 {...props}
             />
+            </Fragment>
         )
     }
     else if (props.questionObj.type === 'multi') {
         return (
+            <Fragment>
+                <BackAndProgress />
             <MultiAnswer
                 question={props.questionObj.question}
                 answers={props.questionObj.options}
                 note={props.questionObj.note}
                 {...props}
             />
+            </Fragment>
         )
     }
     return (
@@ -886,6 +929,23 @@ function RenderQuestion(props){
 }
 
 function Rank(props){
+    // Rank is always last so we hardcode width to full `w-full`
+    function ProgressBar(){
+        return (
+            <div className="w-full bg-rh-neutral-300 rounded-full h-16px">
+                <div className="bg-rh-blue-500 h-16px rounded-full w-full" ></div>
+            </div>
+        )
+    }
+
+    function BackAndProgress(){
+        return (
+            <div className=" flex flex-row p-24px pb-[0px] gap-24px items-center w-full">
+                <BackButton />
+                <ProgressBar />
+            </div>
+        )
+    }
 
     function handleClick(question_id) {
         const updatedQuestions = props.questions.map(question => {
@@ -941,6 +1001,8 @@ function Rank(props){
             )
         }
         return (
+            <Fragment>
+                <BackAndProgress />
                 <div className="flex flex-col items-start p-24px grow gap-16px w-full">
                     <p>Select which scenario scares you the most</p>
                     <div className="flex flex-col items-start gap-8px self-stretch">
@@ -949,6 +1011,7 @@ function Rank(props){
                         ))}
                     </div>
                 </div>
+            </Fragment>
         )
     // return (
     //     <div>test</div>
