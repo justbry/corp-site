@@ -34,6 +34,7 @@ function Footer(props){
 }
 
 function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer) {
+
     // The first step is to add the answers to the questions
     if (q_answer) {
         const updatedQuestions = [...questions]; // create a new array by copying the existing questions array
@@ -141,8 +142,9 @@ function Note(props){
 function SingleAnswer(props){
     function Button({children}){
         return (
+            // note: I added the `md:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
             <button type="button"
-                    className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
+                    className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 md:hover:bg-rh-neutral-200 self-stretch text-left"
                     onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
             >
                 {children}
@@ -211,8 +213,8 @@ function MultiAnswer(props) {
 function PressableButton({ answer, isSelected, onClick }) {
     const buttonClasses = `rounded-md p-16px text-sm font-semibold text-rh-neutral-900 self-stretch text-left ${
         isSelected
-            ? "bg-rh-blue-300 text-rh-blue-900 hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
-            : "bg-white hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
+            ? "bg-rh-blue-300 text-rh-blue-900 md:hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
+            : "bg-white md:hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
     }`;
 
     const handleButtonClick = () => {
@@ -945,7 +947,7 @@ function BackButton(props){
         <div>
             {/*<BackCircle className=" hover:text-rh-neutral-800 text-green fill-current" />*/}
             <div
-                className="rounded-full p-4px hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer"
+                className="rounded-full p-4px md:hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer"
                 onClick={handleClick}
             >
                 <ArrowBackIcon className=" text-rh-neutral-600" />
