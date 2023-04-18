@@ -359,7 +359,6 @@ function LandingPage(props){
                     submission_time: data["submission_time"],
                 }));
                 console.log(props.user)
-                props.setPhase("questionnaire");
             })
             .catch(error => {
                 console.error(error);
@@ -367,6 +366,8 @@ function LandingPage(props){
     }
 
     function onSubmit(data){
+        // changing phase before submitting recaptcha so the HTTP requests are made async.
+        props.setPhase("questionnaire");
         handleReCaptchaVerify()
             .then(recaptchaToken=> {
                 send_to_rh(data["email"], recaptchaToken)
