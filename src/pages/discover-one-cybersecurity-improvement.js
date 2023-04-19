@@ -554,7 +554,7 @@ function Results(props) {
         ul: ({children}) => <ul className=" list-disc pl-16px">{children}</ul>,
         li:({children}) => <li className=" text-rh-neutral-700">{children}</li>,
         p: ({children}) => <p className=" text-rh-neutral-700">{children}</p>,
-        a: ({children}) => <a className=" text-rh-blue-500">{children}</a>,
+        a: ({children, href}) => <a className="text-rh-blue-500 hover:text-rh-blue-700" href={href} target="_blank">{children}</a>,
         ol: ({children}) => <ol className=" list-decimal pl-16px">{children}</ol>
     }
 
