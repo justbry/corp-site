@@ -505,6 +505,7 @@ function RequestAssistance({children}){
 
 function Results(props) {
     const [loading, setLoading] = useState(true)
+    let secure_as_peers = false
 
     let question = ""
 
@@ -514,10 +515,22 @@ function Results(props) {
     else {
         question = {
             id: 0,
-            recommendation: "# Conduct a risk assessment",
+            recommendation: "# Conduct a risk assessment\n" +
+                "\n" +
+                "Congratulations! Your business is already practicing the following minimum best practices for a small business:\n" +
+                "\n" +
+                "* Provide a password manager for all employees\n" +
+                "* Implement two-factor authentication on critical systems\n" +
+                "* Update systems regularly\n" +
+                "* Review Internet-facing services\n" +
+                "\n" +
+                "Security is a never-ending process, and you should keep up the great work. One way to identify areas for improvement is to conduct a risk assessment. There are various ways to conduct risk assessments, but you should pick one that is simple to use, measurable to track improvements over time, and prioritizes what you should focus on. Relay Hawk prefers the [risk decomposition](https://magoo.medium.com/a-risk-decomposition-walkthrough-678df4b9b2fc) method. \n" +
+                "\n" +
+                "If conducting a risk assessment by yourself seems overwhelming, Relay Hawk can help you through the process and identify what security improvements you should prioritize today.",
             to_recommend: true,
             recommended: true,
         }
+        secure_as_peers = true
     }
 
     const { data: matterData, content } = matter(question.recommendation);
@@ -583,6 +596,52 @@ function Results(props) {
         )
     }
 
+    function ScorecardHeader(secure_as_peers){
+        if (secure_as_peers) {
+            return (<div className=" rectangle h-12px bg-rh-blue-300 rounded-t" />)
+        }
+        else {
+            return (<div className=" rectangle h-12px bg-rh-red-400 rounded-t" />)
+        }
+    }
+
+    function ScorecardLevel(secure_as_peers) {
+        if (secure_as_peers) {
+            return (
+                <div className=" flex flex-col rounded">
+                    <div className=" bg-rh-blue-300 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">More Secure</div>
+                    <div className=" bg-rh-blue-100 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
+                </div>
+            )
+        }
+        else return (
+            <div className=" flex flex-col rounded">
+                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">Less Secure</div>
+                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
+            </div>
+        )
+    }
+
+    function Scorecard(){
+
+
+        return (
+            <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
+                <div>
+                    <ScorecardHeader secure_as_peers={secure_as_peers} />
+                    <div className=" flex flex-col flex-start p-16px gap-24px grow">
+                        <ScorecardLevel secure_as_peers={secure_as_peers} />
+                        <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
+                        <RenderMarkdown content={content}/>
+                        <RequestAssistance>Request Assistance From Relay Hawk</RequestAssistance>
+                    </div>
+                    {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
+                </div>
+            </div>
+        )
+
+    }
+
     setTimeout(() => {
         setLoading(false);
     }, 8000);
@@ -592,44 +651,9 @@ function Results(props) {
     }
     else return (
         <div className=" w-full">
-            {/* scorecard */}
             <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
                 <div><p>Your cybersecurity scorecard for <b>{props.user.email}</b>.</p></div>
-                <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
-                    <div>
-                        <div className="rectangle h-12px bg-rh-red-400 rounded-t"></div>
-                        <div className=" flex flex-col flex-start p-16px gap-24px grow">
-                            <div className=" flex flex-col rounded">
-                                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">Less Secure</div>
-                                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
-                            </div>
-                            <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
-                                <RenderMarkdown content={content}/>
-                            {/*<div className=" text-xl text-rh-neutral-800">Implement a password manager.</div>*/}
-                            {/*<div className=" text-rh-neutral-700">*/}
-                            {/*    <p>Password managers are a secure way to create, manage, and store passwords. They allow you to:</p>*/}
-                            {/*    <ul className=" list-disc pl-16px pt-16px">*/}
-                            {/*        <li>Summarize how secure passwords are across your organization</li>*/}
-                            {/*        <li>See the health of a single user's passwords, which can help you gauge your security and compliance posture</li>*/}
-                            {/*        <li>Share passwords securely across your organization</li>*/}
-                            {/*    </ul>*/}
-                            {/*</div>*/}
-                            <RequestAssistance>Request Assistance From Relay Hawk</RequestAssistance>
-                            {/*<div className=" flex">*/}
-                            {/*    <button type="button"*/}
-                            {/*            className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"*/}
-                            {/*    >*/}
-                            {/*        Request Assistance From Relay Hawk*/}
-                            {/*    </button>*/}
-                            {/*</div>*/}
-
-                        </div>
-                        {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
-                        {/*<div className=" flex flex-row flex-start p-16px grow">*/}
-                        {/*    See what else Relay Hawk found about your company*/}
-                        {/*</div>*/}
-                    </div>
-                </div>
+                <Scorecard />
             </div>
 
             {/* what can a hacker do */}
