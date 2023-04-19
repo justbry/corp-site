@@ -553,7 +553,9 @@ function Results(props) {
         h1: ({children}) => <h1 className=" text-xl text-rh-neutral-800">{children}</h1>,
         ul: ({children}) => <ul className=" list-disc pl-16px">{children}</ul>,
         li:({children}) => <li className=" text-rh-neutral-700">{children}</li>,
-        p: ({children}) => <p className=" text-rh-neutral-700">{children}</p>
+        p: ({children}) => <p className=" text-rh-neutral-700">{children}</p>,
+        a: ({children}) => <a className=" text-rh-blue-500">{children}</a>,
+        ol: ({children}) => <ol className=" list-decimal pl-16px">{children}</ol>
     }
 
 
