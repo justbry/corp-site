@@ -523,7 +523,6 @@ function Results(props) {
     const { data: matterData, content } = matter(question.recommendation);
 
     function send_to_rh() {
-        console.log("ddddd")
         console.log(props.user)
         fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
             method: "POST",
@@ -563,6 +562,7 @@ function Results(props) {
             <ReactMarkdown
                 children={props.content}
                 components={customRenderers}
+                breaks={true}
             />
         )
     }
