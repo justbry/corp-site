@@ -15,6 +15,7 @@ import {
     useGoogleReCaptcha
 } from 'react-google-recaptcha-v3';
 import yaml from 'js-yaml';
+import Head from "next/head";
 
 
 
@@ -382,7 +383,7 @@ function LandingPage(props){
             <Fragment>
             <div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] p-6 box-border">
                 <p className="  border-[#2b333bff] text-4xl  leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
-                    Discover the Most Impactful Improvement to Better Secure Your Business
+                    Discover the Top Cybersecurity Priority to Protect Your Business
                 </p>
             </div>
             <div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-rh-neutral-900">
@@ -623,7 +624,6 @@ function Results(props) {
     }
 
     function Scorecard(){
-
 
         return (
             <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
@@ -1012,14 +1012,23 @@ export default function RiskAssessment() {
                 appendTo: 'head', // optional, default to "head", can be "head" or "body",
                 nonce: undefined // optional, default undefined
             }}
-            // container={{ // optional to render inside custom element
-            //     element: "[required_id_or_htmlelement]",
-            //     parameters: {
-            //         badge: '[inline|bottomright|bottomleft]', // optional, default undefined
-            //         theme: 'dark', // optional, default undefined
-            //     }
-            // }}
         >
+            <Head>
+                <title>Discover the Top Cybersecurity Priority to Protect Your Business</title>
+                <link rel="canonical" href="https://www.relayhawk.com/discover-your-top-cybersecurity-priority" />
+                <meta name="title" property="og:title" content="Discover the Top Cybersecurity Priority to Protect Your Business" />
+                <meta name="description" property="og:description" content="In under 5 minutes, you can receive a personalized cybersecurity recommendation." />
+                <meta name="url" property="og:url" content="https://www.relayhawk.com/discover-your-top-cybersecurity-priority" />
+                <meta name="image" property="og:image" content="https://www.relayhawk.com/images/discover-the-top-cybersecurity-priority.png" />
+                <meta name="type" property="og:website" content="website" />
+
+                {/* twitter information */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:site" content="@relay_hawk" />
+                <meta name="twitter:title" content="Discover the Top Cybersecurity Priority to Protect Your Business" />
+                <meta name="twitter:description" content="In under 5 minutes, you can receive a personalized cybersecurity recommendation." />
+                <meta name="twitter:image" content="https://www.relayhawk.com/images/discover-the-top-cybersecurity-priority.png" />
+            </Head>
             {isDesktop ? (
                 <Desktop>
                     <NavBar />
