@@ -597,8 +597,9 @@ function Results(props) {
         )
     }
 
-    function ScorecardHeader(secure_as_peers){
-        if (secure_as_peers) {
+    function ScorecardHeader(props){
+        console.log(props.secure_as_peers)
+        if (secure_as_peers===true) {
             return (<div className=" rectangle h-12px bg-rh-blue-300 rounded-t" />)
         }
         else {
@@ -606,8 +607,8 @@ function Results(props) {
         }
     }
 
-    function ScorecardLevel(secure_as_peers) {
-        if (secure_as_peers) {
+    function ScorecardLevel(props) {
+        if (props.secure_as_peers===true) {
             return (
                 <div className=" flex flex-col rounded">
                     <div className=" bg-rh-blue-300 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">More Secure</div>
@@ -624,11 +625,10 @@ function Results(props) {
     }
 
     function Scorecard(){
-
         return (
             <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
                 <div>
-                    <ScorecardHeader secure_as_peers={secure_as_peers} />
+                    <ScorecardHeader secure_as_peers={secure_as_peers}/>
                     <div className=" flex flex-col flex-start p-16px gap-24px grow">
                         <ScorecardLevel secure_as_peers={secure_as_peers} />
                         <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
