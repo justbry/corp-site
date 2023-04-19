@@ -1,6 +1,7 @@
 import '@/styles/globals.css'
 import {ThemeProvider, createTheme} from "@mui/material";
 import Script from 'next/script'
+import { datadogRum } from '@datadog/browser-rum'
 
 
 const theme = createTheme({
@@ -59,6 +60,24 @@ const theme = createTheme({
   //   }
   // }
 });
+
+datadogRum.init({
+  applicationId: '44cdda3f-9b72-4755-aa5a-d6426f7cdaed',
+  clientToken: 'pub94e49eeb503986e9f0d4265ee7735bc1',
+  site: 'datadoghq.com',
+  service:'corporate-website',
+  env: process.env.env || 'not-configured',
+  // Specify a version number to identify the deployed version of your application in Datadog
+  // version: '1.0.0',
+  sessionSampleRate: 100,
+  sessionReplaySampleRate: 100,
+  trackUserInteractions: true,
+  trackResources: true,
+  trackLongTasks: true,
+  defaultPrivacyLevel:'mask-user-input'
+});
+
+datadogRum.startSessionReplayRecording();
 
 export default function App({ Component, pageProps }) {
   return (
