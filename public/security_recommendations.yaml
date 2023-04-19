@@ -142,7 +142,7 @@
     # Implement a device update policy
 
     An attacker will target laptops, workstations, and servers your business has not updated. If a user runs malware on a device that is up to date, the malware is less likely to be successful. Relay Hawk recommends implementing a device update policy. If this device update policy is not easy to adhere to, then it will likely be ineffective (e.g. an administrator manually updating all machines once a month). Relay Hawk recommends the following update policy as it will ensure that you are likely to follow it:
-    1. Configure your devices to be remotely managed with a tool such as Azure Active Directory. A remote management tool will allow you to monitor when devices have applied updates remotely.
+    1. Configure your devices to be remotely managed with a tool such as Azure Update Management Center. A remote management tool will allow you to remotely monitor when devices have applied updates.
     2. Enable Automatic Windows Updates.
     3. Track the percentage of systems that have received updates in the past 30 days. This number should be greater than 75%.
     4. Set up notifications to be notified if the operating system has not applied the automatic updates within 60 days.
