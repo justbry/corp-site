@@ -417,7 +417,10 @@ function LandingPage(props){
                                 </div>
                             }
                         </div>
-                        <Button type="submit">
+                        <Button
+                            type="submit"
+                            data-dd-action-name="lead-magnet-start"
+                        >
                             Get Started
                         </Button>
                         {/*<NextButton view={props.view} setView={props.setView}  text="Get Started" />*/}
@@ -477,7 +480,13 @@ function RequestMoreInfo({children}){
             {clicked ? (
                 <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
             ) : (
-                <div className="text-center underline" onClick={handleClick}>{children}</div>
+                <div
+                    className="text-center underline"
+                    data-dd-action-name="lead-magnet-click-cta"
+                    onClick={handleClick}
+                >
+                    {children}
+                </div>
             )}
         </div>
     )
@@ -496,6 +505,7 @@ function RequestAssistance({children}){
                 <button type="button"
                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
                         onClick={handleClick}
+                        data-dd-action-name="lead-magnet-click-cta"
                 >
                     {children}
                 </button>
@@ -707,7 +717,9 @@ function Results(props) {
                             <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
                                 <div className=" flex grow">
                                 <button type="button"
-                                        className=" grow rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow">
+                                        className=" grow rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow"
+                                        data-dd-action-name="lead-magnet-click-cta"
+                                >
                                     Schedule a 15-minute demo
                                 </button>
                                 </div>
@@ -735,7 +747,10 @@ function Results(props) {
                 </div>
                 <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
 
-                <button className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
+                <button
+                    className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
+                    data-dd-action-name="lead-magnet-click-cta"
+                >
                     Schedule a 15-minute demo
                 </button>
                 </a>
@@ -908,6 +923,7 @@ function Rank(props){
                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
                         value={value}
                         key={value}
+                        data-dd-action-name="lead-magnet-complete"
                         onClick={() => handleClick(value)}
                             // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
                 >

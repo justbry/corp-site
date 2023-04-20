@@ -66,7 +66,7 @@ datadogRum.init({
   clientToken: 'pub94e49eeb503986e9f0d4265ee7735bc1',
   site: 'datadoghq.com',
   service:'corporate-website',
-  env: process.env.env || 'not-configured',
+  env: process.env.ENV || 'not-configured',
   // Specify a version number to identify the deployed version of your application in Datadog
   // version: '1.0.0',
   sessionSampleRate: 100,
