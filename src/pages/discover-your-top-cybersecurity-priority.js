@@ -717,7 +717,7 @@ function Results(props) {
                             <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
                                 <div className=" flex grow">
                                 <button type="button"
-                                        className=" grow rounded-md bg-rh-green-500 px-3 py-2 text-sm text-rh-neutral-800 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow"
+                                        className=" grow rounded-md bg-rh-green-400 px-3 py-2 text-sm text-rh-neutral-900 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow"
                                         data-dd-action-name="lead-magnet-click-cta"
                                 >
                                     Schedule a 15-minute demo
