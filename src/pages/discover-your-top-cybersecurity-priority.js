@@ -317,7 +317,7 @@ function Loading(props) {
     return (
             <div className="flex flex-col items-start p-24px gap-16px w-full bg-rh-neutral-200 w-full grow">
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded w-full self-stretch" >
-                    <p>All of your work is done! Now sit back and let us crunch on some data!</p>
+                    <p>All of your work is done! Now sit back and let us crunch on some data! This should take less than 15 seconds.</p>
                     <ul>
                         {listItems.map(item => (
                             <li key={item}>{item}</li>
