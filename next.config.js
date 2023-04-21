@@ -41,6 +41,16 @@ module.exports = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/event',
+        destination: '/events/snug-2023',
+        permanent: false,
+      },
+      {
+        source: '/snug',
+        destination: '/events/snug-2023',
+        permanent: true,
+      },
     ]
   },
 };
