@@ -491,11 +491,30 @@ function LandingPage(props){
     )
 }
 
-function RequestMoreInfo({children}){
+function RequestMoreInfo(props){
     const [clicked, setClicked] = useState(false);
+
+    const { executeRecaptcha } = useGoogleReCaptcha();
+    const handleReCaptchaVerify = useCallback(async () => {
+        if (!executeRecaptcha) {
+            console.log('Execute recaptcha not yet available');
+            return;
+        }
+
+        const recaptchaToken = await executeRecaptcha('UserStartLeadMagnet');
+        return recaptchaToken
+    }, [executeRecaptcha]);
 
     const handleClick = () => {
         setClicked(true);
+        handleReCaptchaVerify()
+            .then(recaptchaToken=> {
+                HandleContactSubmission( {
+                    form: "lead-magnet-request-more-information",
+                    email: props.user.email,
+                    recaptchaToken: recaptchaToken
+                } )
+            })
     };
 
     return (
@@ -508,7 +527,7 @@ function RequestMoreInfo({children}){
                     data-dd-action-name="lead-magnet-click-cta"
                     onClick={handleClick}
                 >
-                    {children}
+                    {props.children}
                 </div>
             )}
         </div>
@@ -533,6 +552,7 @@ function RequestAssistance(props){
         setClicked(true);
         handleReCaptchaVerify()
             .then(recaptchaToken=> {
+                console.log(recaptchaToken)
                 HandleContactSubmission( {
                     form: "lead-magnet-request-assistance",
                     email: props.user.email,
@@ -772,7 +792,7 @@ function Results(props) {
                             </a>
                         </div>
                     </div>
-                    <RequestMoreInfo>Request More Information</RequestMoreInfo>
+                    <RequestMoreInfo {...props}>Request More Information</RequestMoreInfo>
                 </div>
 
             </div>
