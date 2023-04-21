@@ -177,7 +177,7 @@ export default function Home() {
         <title>Startel National Users Group (SNUG) Conference 2023 | Relay Hawk</title>
           <link rel="canonical" href="https://www.relayhawk.com/event/snug-2023" />
           <meta name="title" property="og:title" content="Startel National Users Group (SNUG) Conference 2023" />
-          <meta name="description" property="og:description" content="Learn how we are securing answering services at the 2023 SNUG conference." />
+          <meta name="description" property="og:description" content="Learn how Relay Hawk is securing answering services at the 2023 SNUG conference." />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/event/snug-2023" />
           <meta name="image" property="og:image" content="https://www.relayhawk.com/images/snug_relayhawk.png" />
           <meta name="type" property="og:website" content="website" />
@@ -186,7 +186,7 @@ export default function Home() {
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
           <meta name="twitter:title" content="Startel National Users Group (SNUG) Conference 2023" />
-          <meta name="twitter:description" content="Learn how we are securing answering services at the 2023 SNUG conference." />
+          <meta name="twitter:description" content="Learn how Relay Hawk is securing answering services at the 2023 SNUG conference." />
           <meta name="twitter:image" content="https://www.relayhawk.com/images/snug_relayhawk.png" />
       </Head>
       <Box sx={{
