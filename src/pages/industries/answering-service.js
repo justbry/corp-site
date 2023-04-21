@@ -9,7 +9,7 @@ import Footer from "@/components/footer";
 import * as React from "react";
 import CheckIcon from '@mui/icons-material/Check';
 import Link from "@mui/material/Link";
-
+import {useForm} from "react-hook-form";
 
 function LetsTalk(props) {
     const [submitted, setSubmitted] = React.useState(false);
@@ -30,31 +30,33 @@ function LetsTalk(props) {
                     gap: '16px',
                     padding: '10px'
                 }}>
-                <TextField
-                    sx={{
-                        background: "#ffffff",
-                        borderRadius: "10px",
-                        width: "280px",
-                        [`& fieldset`]: {
-                            borderRadius: "10px",
-                        },
-                    }}
-                    InputLabelProps={{
-                        style: {color: '#04122E'},
-                    }}
-                    label="Your email address"
-                />
-                <Button variant="contained"
-                        type="submit"
-                        sx={{
-                            borderRadius: "10px",
-                            background: '#0C5394'
-                        }}
+
+                {/*<TextField*/}
+                {/*    sx={{*/}
+                {/*        background: "#ffffff",*/}
+                {/*        borderRadius: "10px",*/}
+                {/*        width: "280px",*/}
+                {/*        [`& fieldset`]: {*/}
+                {/*            borderRadius: "10px",*/}
+                {/*        },*/}
+                {/*    }}*/}
+                {/*    InputLabelProps={{*/}
+                {/*        style: {color: '#04122E'},*/}
+                {/*    }}*/}
+                {/*    label="Your email address"*/}
+                {/*/>*/}
+
+                {/*<Button variant="contained"*/}
+                {/*        type="submit"*/}
+                {/*        sx={{*/}
+                {/*            borderRadius: "10px",*/}
+                {/*            background: '#0C5394'*/}
+                {/*        }}*/}
 
 
-                >
-                    Let's Talk
-                </Button>
+                {/*>*/}
+                {/*    Let's Talk*/}
+                {/*</Button>*/}
             </Box>
         )
     }
