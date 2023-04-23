@@ -26,6 +26,29 @@ const userObject = {
     "submission_time": "",
 }
 
+
+
+function HandleContactSubmission(props) {
+    fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            form: props.form,
+            email: props.email,
+            recaptcha_token: props.recaptchaToken
+        })
+    })
+        .then(response => response.json())
+        .then(data => {
+            return data
+        })
+        .catch(error => {
+            console.error(error);
+        });
+}
+
 function Footer(props){
     return (
         <div className=" bg-rh-blue-900 flex flex-col p-24px text-white text-xs gap-[12px] w-full">
@@ -468,11 +491,30 @@ function LandingPage(props){
     )
 }
 
-function RequestMoreInfo({children}){
+function RequestMoreInfo(props){
     const [clicked, setClicked] = useState(false);
+
+    const { executeRecaptcha } = useGoogleReCaptcha();
+    const handleReCaptchaVerify = useCallback(async () => {
+        if (!executeRecaptcha) {
+            console.log('Execute recaptcha not yet available');
+            return;
+        }
+
+        const recaptchaToken = await executeRecaptcha('UserStartLeadMagnet');
+        return recaptchaToken
+    }, [executeRecaptcha]);
 
     const handleClick = () => {
         setClicked(true);
+        handleReCaptchaVerify()
+            .then(recaptchaToken=> {
+                HandleContactSubmission( {
+                    form: "lead-magnet-request-more-information",
+                    email: props.user.email,
+                    recaptchaToken: recaptchaToken
+                } )
+            })
     };
 
     return (
@@ -485,17 +527,38 @@ function RequestMoreInfo({children}){
                     data-dd-action-name="lead-magnet-click-cta"
                     onClick={handleClick}
                 >
-                    {children}
+                    {props.children}
                 </div>
             )}
         </div>
     )
 }
 
-function RequestAssistance({children}){
+function RequestAssistance(props){
     const [clicked, setClicked] = useState(false);
+
+    const { executeRecaptcha } = useGoogleReCaptcha();
+    const handleReCaptchaVerify = useCallback(async () => {
+        if (!executeRecaptcha) {
+            console.log('Execute recaptcha not yet available');
+            return;
+        }
+
+        const recaptchaToken = await executeRecaptcha('UserStartLeadMagnet');
+        return recaptchaToken
+    }, [executeRecaptcha]);
+
     const handleClick = () => {
         setClicked(true);
+        handleReCaptchaVerify()
+            .then(recaptchaToken=> {
+                console.log(recaptchaToken)
+                HandleContactSubmission( {
+                    form: "lead-magnet-request-assistance",
+                    email: props.user.email,
+                    recaptchaToken: recaptchaToken
+                } )
+            })
     };
     return (
         <div className=" flex">
@@ -507,7 +570,7 @@ function RequestAssistance({children}){
                         onClick={handleClick}
                         data-dd-action-name="lead-magnet-click-cta"
                 >
-                    {children}
+                    {props.children}
                 </button>
                 )}
         </div>
@@ -570,7 +633,10 @@ function Results(props) {
                 console.error(error);
             });
     }
-    send_to_rh()
+    if (!props.resultsSent) {
+        props.setResultsSent(true)
+        send_to_rh()
+    }
 
 
     const customRenderers = {
@@ -643,7 +709,7 @@ function Results(props) {
                         <ScorecardLevel secure_as_peers={secure_as_peers} />
                         <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
                         <RenderMarkdown content={content}/>
-                        <RequestAssistance>Request Assistance From Relay Hawk</RequestAssistance>
+                        <RequestAssistance {...props} >Request Assistance From Relay Hawk</RequestAssistance>
                     </div>
                     {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
                 </div>
@@ -663,7 +729,7 @@ function Results(props) {
         <div className=" w-full">
             <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
                 <div><p>Your cybersecurity scorecard for <b>{props.user.email}</b>.</p></div>
-                <Scorecard />
+                <Scorecard {...props} />
             </div>
 
             {/* what can a hacker do */}
@@ -726,7 +792,7 @@ function Results(props) {
                             </a>
                         </div>
                     </div>
-                    <RequestMoreInfo>Request More Information</RequestMoreInfo>
+                    <RequestMoreInfo {...props}>Request More Information</RequestMoreInfo>
                 </div>
 
             </div>
@@ -966,6 +1032,7 @@ function RenderContent(props){
 
 export default function RiskAssessment() {
     // phases: landing, questionnaire, ranking, results
+    const [resultsSent, setResultsSent] = useState(false)
     const [phase, setPhase] = useState("landing")
     const [questions, setQuestions] = useState([])
     useEffect(() => {
@@ -1058,6 +1125,8 @@ export default function RiskAssessment() {
                         setQuestionIndex={setQuestionIndex}
                         questions={questions}
                         setQuestions={setQuestions}
+                        resultsSent={resultsSent}
+                        setResultsSent={setResultsSent}
                     />
                     <Footer />
                 </Desktop>
@@ -1074,6 +1143,8 @@ export default function RiskAssessment() {
                         setQuestionIndex={setQuestionIndex}
                         questions={questions}
                         setQuestions={setQuestions}
+                        resultsSent={resultsSent}
+                        setResultsSent={setResultsSent}
                     />
                     <Footer />
                 </Mobile>
