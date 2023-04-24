@@ -51,7 +51,7 @@ function HandleContactSubmission(props) {
 
 function Footer(props){
     return (
-        <div className=" bg-rh-blue-900 flex flex-col p-24px text-white text-xs gap-[12px] w-full">
+        <div className=" bg-rh-blue-900 flex flex-col p-24px text-white text-xs md:text-base gap-[12px] w-full">
             <div>Copyright 2023 Relay Hawk, Inc.</div>
             <div><a className=" hover:underline" href="/legal">Legal</a> | <a className=" hover:underline" href="/legal/privacy-policy">Privacy Policy</a></div>
         </div>
@@ -130,7 +130,7 @@ function NavBar({help}){
 function Interstitial(props){
     return (
             <div className="flex flex-col items-start p-24px grow gap-16px">
-                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch" >
+                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch md:text-xl" >
                     {props.children}
                 </div>
                 {/*<NextButton q_answer={null} {...props}/>*/}
@@ -158,7 +158,7 @@ function IntroPage(props){
 
 function Note(props){
     return (
-        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch">
+        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch text-md md:text-xl">
             {props.note}
         </div>
     )
@@ -169,7 +169,7 @@ function SingleAnswer(props){
         return (
             // note: I added the `md:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
             <button type="button"
-                    className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 md:hover:bg-rh-neutral-200 self-stretch text-left"
+                    className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 md:hover:bg-rh-neutral-200 self-stretch text-left"
                     onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
             >
                 {children}
@@ -181,7 +181,7 @@ function SingleAnswer(props){
         // <div className="single-answer bg-white">
         //     <NavBar />
             <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
-                <p>{props.question}</p>
+                <div className=" text-lg md:text-2xl">{props.question}</div>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
                         <Button key={answer}>{answer}</Button>
@@ -209,7 +209,7 @@ function MultiAnswer(props) {
 
     return (
             <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
-                <p>{props.question}</p>
+                <div className=" text-lg md:text-2xl">{props.question}</div>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
                         <PressableButton
@@ -236,7 +236,7 @@ function MultiAnswer(props) {
 }
 
 function PressableButton({ answer, isSelected, onClick }) {
-    const buttonClasses = `rounded-md p-16px text-sm font-semibold text-rh-neutral-900 self-stretch text-left ${
+    const buttonClasses = `rounded-md p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 self-stretch text-left ${
         isSelected
             ? "bg-rh-blue-300 text-rh-blue-900 md:hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
             : "bg-white md:hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
@@ -340,10 +340,10 @@ function Loading(props) {
     return (
             <div className="flex flex-col items-start p-24px gap-16px w-full bg-rh-neutral-200 w-full grow">
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded w-full self-stretch" >
-                    <p>All of your work is done! Now sit back and let us crunch on some data! This should take less than 15 seconds.</p>
-                    <ul>
+                    <div className=" text-lg md:text-2xl">All of your work is done! Now sit back and let us crunch on some data! This should take less than 15 seconds.</div>
+                    <ul className=" list-disc pl-16px">
                         {listItems.map(item => (
-                            <li key={item}>{item}</li>
+                            <li className=" text-lg md:text-2xl" key={item}>{item}</li>
                         ))}
                     </ul>
                 </div>
@@ -405,26 +405,26 @@ function LandingPage(props){
     return (
             <Fragment>
             <div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] p-6 box-border">
-                <p className="  border-[#2b333bff] text-4xl  leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
+                <p className="  border-[#2b333bff] text-4xl md:text-6xl leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
                     Discover the Top Cybersecurity Priority to Protect Your Business
                 </p>
             </div>
             <div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-rh-neutral-900">
                 {/*<div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-[rgba(35,31,32,1)]">*/}
-                <div className=" flex flex-col justify-start items-start gap-4 w-[100%] h-[100%] p-6 box-border">
-                    <p className="  border-[#ffffffff] text-lg  leading-[122%]  font-objektiv mk1  font-[500] text-white">
+                <div className=" flex flex-col justify-start items-start gap-16px w-[100%] h-[100%] p-6 box-border">
+                    <p className="  border-[#ffffffff] text-lg md:text-3xl  leading-[122%]  font-objektiv mk1  font-[500] text-white">
                         Get a personalized cybersecurity recommendation in under 5 minutes
                     </p>
-                    <p className="  border-[#ffffffff] text-base  leading-[150%]  font-objektiv mk1  font-[400] text-white">
+                    <p className="  border-[#ffffffff] text-base md:text-xl  leading-[150%]  font-objektiv mk1  font-[400] text-white">
                         Please use your work email address because we will use it to inform
                         our security recommendations
                     </p>
-                    <Box className=" flex flex-col justify-start items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
+                    <Box className=" flex flex-col justify-start items-start gap-2 md:gap-16px w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="relative w-[100%]">
                             <label htmlFor="email"
-                                   className="absolute -top-2 left-2 inline-block bg-rh-neutral-900 px-1 text-xs font-medium text-white">E-mail</label>
+                                   className="absolute -top-2 md:-top-3 left-2 inline-block bg-rh-neutral-900 px-1 text-xs md:text-base font-medium text-white">E-mail</label>
                             <input type="text" name="email" id="email"
-                                   className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
+                                   className="block w-full rounded-md border-0 py-1.5 md:py-16px text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-xl sm:leading-6 bg-rh-neutral-900"
                                    placeholder="user@contoso.com"
                                    {...register("email", {
                                        required: true,
@@ -454,14 +454,14 @@ function LandingPage(props){
                 <p className="  border-[#393f49ff] text-2xl  leading-[125%]  font-objektiv mk1  font-[500]">
                     Relay Hawk can help you...
                 </p>
-                <div className=" flex flex-col justify-center items-start gap-4 w-[undefinedundefined] box-border">
-                    <div className=" flex flex-row justify-start items-center gap-4 w-[100%] box-border">
+                <div className=" flex flex-col justify-center items-start gap-4 md:gap-32px w-[100%] box-border">
+                    <div className=" flex flex-row justify-start items-center gap-4 w-[100%] box-border ">
                         <img
                             src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A296?alt=media&token=b483c637-46b9-4ca7-b321-1ebd535533ea"
                             alt="Not Found"
-                            className=" w-12 h-[100%]"
+                            className=" w-48px md:w-64px h-[100%]"
                         />
-                        <p className="  border-[#393f49ff] text-base  leading-[150%]  font-objektiv mk1  font-[400]">
+                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
                             Protect your company from ransomware
                         </p>
                     </div>
@@ -469,9 +469,9 @@ function LandingPage(props){
                         <img
                             src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A301?alt=media&token=95cac9c1-62c9-4146-b712-b10f5f09da62"
                             alt="Not Found"
-                            className=" w-12 h-[40.11px]"
+                            className=" w-48px md:w-64px h-[100%]"
                         />
-                        <p className="  border-[#393f49ff] text-base  leading-[150%]  font-objektiv mk1  font-[400]">
+                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
                             Secure your IT infrastructure
                         </p>
                     </div>
@@ -479,9 +479,9 @@ function LandingPage(props){
                         <img
                             src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A310?alt=media&token=1b2ad903-0099-4de5-b332-a24357c16b37"
                             alt="Not Found"
-                            className=" w-12 h-12"
+                            className=" w-48px md:w-64px h-[100%]"
                         />
-                        <p className="  border-[#393f49ff] text-base  leading-[150%]  font-objektiv mk1  font-[400]">
+                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
                             Stay compliant with industry requirements
                         </p>
                     </div>
@@ -687,14 +687,14 @@ function Results(props) {
         if (props.secure_as_peers===true) {
             return (
                 <div className=" flex flex-col rounded">
-                    <div className=" bg-rh-blue-300 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">More Secure</div>
+                    <div className=" bg-rh-blue-300 rounded-t px-24px pt-24px pb-12px text-5xl md:text-6xl font-extrabold">More Secure</div>
                     <div className=" bg-rh-blue-100 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
                 </div>
             )
         }
         else return (
             <div className=" flex flex-col rounded">
-                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-4xl font-extrabold">Less Secure</div>
+                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-5xl md:text-6xl font-extrabold">Less Secure</div>
                 <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
             </div>
         )
@@ -986,7 +986,7 @@ function Rank(props){
     function Button({value, children}){
             return (
                 <button type="button"
-                        className="rounded-md bg-white p-16px text-sm font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
+                        className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
                         value={value}
                         key={value}
                         data-dd-action-name="lead-magnet-complete"
@@ -1001,7 +1001,7 @@ function Rank(props){
             <Fragment>
                 <BackAndProgress />
                 <div className="flex flex-col items-start p-24px grow gap-16px w-full">
-                    <p>Select which scenario scares you the most</p>
+                    <div className="text-lg md:text-2xl">Select which scenario scares you the most</div>
                     <div className="flex flex-col items-start gap-8px self-stretch">
                         {rankingQuestions.map((answer, index) => (
                             <Button value={answer.id}>{answer.ranking_question}</Button>
@@ -1127,6 +1127,7 @@ export default function RiskAssessment() {
                         setQuestions={setQuestions}
                         resultsSent={resultsSent}
                         setResultsSent={setResultsSent}
+                        isDesktop={isDesktop}
                     />
                     <Footer />
                 </Desktop>
@@ -1145,6 +1146,7 @@ export default function RiskAssessment() {
                         setQuestions={setQuestions}
                         resultsSent={resultsSent}
                         setResultsSent={setResultsSent}
+                        isDesktop={isDesktop}
                     />
                     <Footer />
                 </Mobile>
