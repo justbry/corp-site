@@ -423,7 +423,7 @@ function LandingPage(props){
                         <div className="relative w-[100%]">
                             <label htmlFor="email"
                                    className="absolute -top-2 md:-top-3 left-2 inline-block bg-rh-neutral-900 px-1 text-xs md:text-base font-medium text-white">E-mail</label>
-                            <input type="text" name="email" id="email"
+                            <input type="email" name="email" id="email"
                                    className="block w-full rounded-md border-0 py-1.5 md:py-16px text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-xl sm:leading-6 bg-rh-neutral-900"
                                    placeholder="user@contoso.com"
                                    {...register("email", {
