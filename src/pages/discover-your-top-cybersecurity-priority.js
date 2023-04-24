@@ -167,9 +167,9 @@ function Note(props){
 function SingleAnswer(props){
     function Button({children}){
         return (
-            // note: I added the `md:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
+            // note: I added the `lg:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
             <button type="button"
-                    className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 md:hover:bg-rh-neutral-200 self-stretch text-left"
+                    className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 lg:hover:bg-rh-neutral-200 self-stretch text-left"
                     onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
             >
                 {children}
@@ -239,7 +239,7 @@ function PressableButton({ answer, isSelected, onClick }) {
     const buttonClasses = `rounded-md p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 self-stretch text-left ${
         isSelected
             ? "bg-rh-blue-300 text-rh-blue-900 md:hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
-            : "bg-white md:hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
+            : "bg-white lg:hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
     }`;
 
     const handleButtonClick = () => {
