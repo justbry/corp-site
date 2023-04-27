@@ -11,6 +11,7 @@ import Button from '@mui/material/Button';
 import * as React from 'react';
 import { useExitIntent } from 'use-exit-intent'
 import {useRouter} from "next/router";
+import {useForm} from "react-hook-form";
 
 
 const style = {
@@ -24,55 +25,64 @@ const style = {
     borderRadius: "10px",
 };
 
-function SubscribeSection(props) {
-    // required props = unsubscribe
-    const [subscribed, setSubscribed] = React.useState(false);
+function LetsTalk(props) {
+    const [submitted, setSubmitted] = React.useState(false);
+    const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
     function handleSubscribe() {
-        setSubscribed(true)
+        setSubmitted(true)
         props.unsubscribe()
     }
 
-    if (subscribed) {
+    function onSubmit() {
+        setSubmitted(true)
+    }
+    if (submitted) {
         return (
-            <Box><Typography sx={{ color: "#062247" }}>Thank you for subscribing!</Typography></Box>
+            <div className="text-rh-neutral-900 text-center">
+                Thank you your subscribing to the newsletter! If you would like to schedule a meeting to chat with us, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
+            </div>
         )
     } else {
         return (
-            <Box
-                component="form"
-                onSubmit={handleSubscribe}
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    gap: '16px',
-                    padding: '10px'
-                }}>
-                <TextField
-                    sx={{
-                        background: "#ffffff",
-                        borderRadius: "10px",
-                        width: "280px",
-                        [`& fieldset`]: {
-                            borderRadius: "10px",
-                        },
-                    }}
-                    InputLabelProps={{
-                        style: { color: '#04122E' },
-                    }}
-                    label="Your email address"
-                />
-                <Button variant="contained"
-                        type="submit"
-                        sx={{
-                            borderRadius: "10px",
-                            background: '#0C5394'
-                        }}
-
-
-                >
+            <Box className=" flex flex-row justify-center items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
+                <div className="relative w-[300px]">
+                    <label htmlFor="email"
+                           className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
+                        E-mail
+                    </label>
+                    <input type="text" name="email" id="email"
+                           className="block w-full rounded-md border-0 py-12px text-rh-neutral-900 h-48px
+                           sm:text-sm
+                           sm:leading-6 bg-white
+                           shadow-sm
+                           ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400
+                           placeholder:text-rh-neutral-400"
+                           placeholder="your.name@answeringservice.com"
+                           {...register("email", {
+                                   required: true,
+                                   pattern: {
+                                       value: /\S+@\S+\.\S+/,
+                                       message: "This does not look like a valid email address."
+                                   }
+                               }
+                           )}
+                    />
+                    {errors.email &&
+                        <div className=" text-rh-red-200">
+                            {errors.email.message}
+                        </div>
+                    }
+                </div>
+                <button type="submit"
+                        className="rounded-md bg-rh-blue-500 px-16px py-12px
+                        text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600
+                        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+                        focus-visible:outline-rh-blue-500
+                        h-48px
+                        ">
                     Subscribe
-                </Button>
+                </button>
             </Box>
         )
     }
@@ -184,7 +194,7 @@ export default function BlogLayout({matterData, children}) {
                                         </Typography>
                                     </Box>
                                     {/* email subscription div */}
-                                    <SubscribeSection unsubscribe={unsubscribe} />
+                                    <LetsTalk unsubscribe={unsubscribe} />
 
                                     {/*<SubscribeSection {...props} />*/}
                                     <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
@@ -238,7 +248,7 @@ export default function BlogLayout({matterData, children}) {
                                     }}>
                                         <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Keep up to date</Typography>
                                         <Typography sx={{ fontSize: "20px", color: "#062247", textAlign: "center", lineHeight: "26px" }}>Get the latest cybersecurity news and tips from our experts</Typography>
-                                        <SubscribeSection unsubscribe={unsubscribe} />
+                                        <LetsTalk unsubscribe={unsubscribe} />
                                     </Box>
 
                                 </Box>

@@ -73,14 +73,20 @@ export default function PostPage({ content, matterData }) {
 
     function RenderMarkdown(props) {
         return(
+            <div className=" prose pt-8px">
             <ReactMarkdown
                 children={props.content}
                 components={{
                     h1: addToTOC,
                     h2: addToTOC,
-                    img: renderImage
+                    img: renderImage,
+                    // p: (props) => <Typography.Paragraph {...props} />,
+                    // ul: (props) => <Typography.UnorderedList {...props} />,
+                    // ol: (props) => <Typography.OrderedList {...props} />,
+                    // li: (props) => <Typography.ListItem {...props} />,
                 }}
             />
+            </div>
         )
     }
 
