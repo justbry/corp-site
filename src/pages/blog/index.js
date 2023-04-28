@@ -22,10 +22,30 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem auto auto auto 10rem',
+          gridTemplateRows: '5rem auto auto auto auto 10rem',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
+          <Box sx={{
+              padding: '5rem',
+              // backgroundColor: '#f5f5f5',
+          }}>
+              <a href="/blog/zero-trust-architecture-will-replace-vpns-in-tas-software" className={styles.post}>
+                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <Box sx={{ maxWidth: 800}}>
+                          <Image src={`/blog/the-future-of-tas-software-does-not-include-vpns.png`} alt="text" layout="responsive" width={0} height={0}/>
+                      </Box>
+                      <Box sx={{
+                          marginTop: '-70px',
+                          width: '65%',
+                          backgroundColor: '#ffffff'
+                      }}>
+                          <Typography variant="h1">The Future of TAS Software Does Not Include VPNs</Typography>
+                          <Typography sx={{ paddingTop: '1rem' }}>Learn about how you can prepare for the day that will not include VPNs.</Typography>
+                      </Box>
+                  </Box>
+              </a>
+          </Box>
           <Box sx={{
               padding: '5rem',
               // backgroundColor: '#f5f5f5',
