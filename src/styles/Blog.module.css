@@ -74,8 +74,6 @@ a.anchor {
     padding: 0;
     font-size: 14px;
     color: #161A1D;
-    position: sticky;
-    top: 70px;
     display: flex;
     flex-direction: column;
     row-gap: 16px;

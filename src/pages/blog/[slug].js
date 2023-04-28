@@ -53,21 +53,24 @@ export default function PostPage({ content, matterData }) {
 
     function TOC(){
         return (
-            <Box className={styles.toc}>
-                {toc.map(item => {
-                    const link = "#" + item.id
-                    if (item.level === 1) {
-                        return <div className={styles.tocEntryLevelOne}>
-                            <a href={link}>{item.title}</a>
-                        </div>;
-                    } else if (item.level === 2) {
-                        return <div className={styles.tocEntryLevelTwo}>
-                            <a href={link}>{item.title}</a>
-                        </div>;
-                    }
-                    return null;
-                })}
-            </Box>
+            <div className=" flex flex-col sticky top-[70px] gap-32px">
+                <Box className={styles.toc}>
+                    {toc.map(item => {
+                        const link = "#" + item.id
+                        if (item.level === 1) {
+                            return <div className={styles.tocEntryLevelOne}>
+                                <a href={link}>{item.title}</a>
+                            </div>;
+                        } else if (item.level === 2) {
+                            return <div className={styles.tocEntryLevelTwo}>
+                                <a href={link}>{item.title}</a>
+                            </div>;
+                        }
+                        return null;
+                    })}
+                </Box>
+                <LeadMagnet />
+            </div>
         )
     }
 
@@ -87,6 +90,22 @@ export default function PostPage({ content, matterData }) {
                 }}
             />
             </div>
+        )
+    }
+
+    function LeadMagnet(props) {
+        return (
+            <div className=" flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
+                <div className=" flex align-center grow text-center text-white text-md leading-7">
+                    What is one thing you can do today to improve your business's security?
+                </div>
+                <a href="/discover-your-top-cybersecurity-priority">
+                    <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200">
+                        Find Out Now
+                    </div>
+                </a>
+            </div>
+
         )
     }
 
