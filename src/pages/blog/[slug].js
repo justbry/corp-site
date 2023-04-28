@@ -73,7 +73,7 @@ export default function PostPage({ content, matterData }) {
 
     function RenderMarkdown(props) {
         return(
-            <div className=" prose pt-8px">
+            <div className="prose prose-xl lg:prose-base pt-8px">
             <ReactMarkdown
                 children={props.content}
                 components={{

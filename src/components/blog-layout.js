@@ -127,82 +127,84 @@ export default function BlogLayout({matterData, children}) {
             </Head>
             <Box sx={{
                 display: 'grid',
-                gridTemplateRows: '5rem auto auto auto 200px',
+                gridTemplateRows: '5rem auto auto 200px',
                 alignItems: 'center'
             }} >
                 <NavBar></NavBar>
-                <Box sx={{
-                    paddingTop: "16px",
-                    paddingBottom: "32px",
-                    marginLeft: 'auto',
-                    marginRight: 'auto',
-                    maxWidth: '800px',
-                    display: "flex",
-                    flexDirection: 'column',
-                }}>
-                    <Typography variant="h1">{matterData.title}</Typography>
-                    <Box sx={{ paddingTop: '32px', color: '#2B333B' }}>
-                        <Typography>by <b>{matterData.author}</b></Typography>
-                        <Typography>{matterData.publishDate}</Typography>
+                <div className=" px-8px">
+                    <Box sx={{
+                        paddingTop: "16px",
+                        paddingBottom: "32px",
+                        marginLeft: 'auto',
+                        marginRight: 'auto',
+                        maxWidth: '800px',
+                        display: "flex",
+                        flexDirection: 'column',
+                    }}>
+                        <Typography variant="h1">{matterData.title}</Typography>
+                        <Box sx={{ paddingTop: '32px', color: '#2B333B' }}>
+                            <Typography>by <b>{matterData.author}</b></Typography>
+                            <Typography>{matterData.publishDate}</Typography>
+                        </Box>
                     </Box>
-                </Box>
-                <Box sx={{
-                    display: 'flex',
-                }}>
-                    <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '128px', }}>
-                        <Box sx={{ maxWidth: 1200}} >
-                            <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
-                        </Box>
-                        <Box className={styles.post}>
-                            { children }
-                        </Box>
-                        <Modal
-                            open={open}
-                            onClose={handleClose}
-                            aria-labelledby="modal-modal-title"
-                            aria-describedby="modal-modal-description"
-                        >
-                            <Box sx={style}>
-                                <CancelOutlined sx={{
-                                    width: 32,
-                                    height: 32,
-                                    position:"absolute",
-                                    top:16,
-                                    right:16,
-                                    color: "#2B333B",
-                                    '&:hover': {
-                                        cursor: 'pointer',
-                                        color: "#576775"
-                                    }
-                                }}
-                                                onClick={handleClose}
-
-                                />
-                                <Box sx={{  display: "flex", flexDirection: 'column', justifyContent: 'center', alignItems: 'center', paddingLeft: '64px', paddingRight: '64px', paddingTop: '96px', paddingBottom: '96px', gap: '16px' }}>
-                                    <Box sx={{ paddingBottom: "16px" }}>
-                                        <Typography sx={{
-                                            textAlign: "center",
-                                            fontSize: 48,
-                                            fontWeight: 700,
-                                            backgroundColor: "primary",
-                                            color: '#062247',
-                                            backgroundSize: "100%",
-                                            lineHeight: "48px",
-                                            maxWidth: "500px"
-                                        }} >
-                                            Get cybersecurity tips in your inbox
-                                        </Typography>
-                                    </Box>
-                                    {/* email subscription div */}
-                                    <LetsTalk unsubscribe={unsubscribe} />
-
-                                    {/*<SubscribeSection {...props} />*/}
-                                    <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
-                                </Box>
+                    <Box sx={{
+                        display: 'flex',
+                    }}>
+                        <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '128px', }}>
+                            <Box sx={{ maxWidth: 1200}} >
+                                <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
                             </Box>
-                        </Modal>
+                            <Box className={styles.post}>
+                                { children }
+                            </Box>
+                            <Modal
+                                open={open}
+                                onClose={handleClose}
+                                aria-labelledby="modal-modal-title"
+                                aria-describedby="modal-modal-description"
+                            >
+                                <Box sx={style}>
+                                    <CancelOutlined sx={{
+                                        width: 32,
+                                        height: 32,
+                                        position:"absolute",
+                                        top:16,
+                                        right:16,
+                                        color: "#2B333B",
+                                        '&:hover': {
+                                            cursor: 'pointer',
+                                            color: "#576775"
+                                        }
+                                    }}
+                                                    onClick={handleClose}
+
+                                    />
+                                    <Box sx={{  display: "flex", flexDirection: 'column', justifyContent: 'center', alignItems: 'center', paddingLeft: '64px', paddingRight: '64px', paddingTop: '96px', paddingBottom: '96px', gap: '16px' }}>
+                                        <Box sx={{ paddingBottom: "16px" }}>
+                                            <Typography sx={{
+                                                textAlign: "center",
+                                                fontSize: 48,
+                                                fontWeight: 700,
+                                                backgroundColor: "primary",
+                                                color: '#062247',
+                                                backgroundSize: "100%",
+                                                lineHeight: "48px",
+                                                maxWidth: "500px"
+                                            }} >
+                                                Get cybersecurity tips in your inbox
+                                            </Typography>
+                                        </Box>
+                                        {/* email subscription div */}
+                                        <LetsTalk unsubscribe={unsubscribe} />
+
+                                        {/*<SubscribeSection {...props} />*/}
+                                        <Typography sx={{ color: "#576775", fontSize: 18 }} >Your email is safe with us. We don't spam.</Typography>
+                                    </Box>
+                                </Box>
+                            </Modal>
+                        </Box>
                     </Box>
-                </Box>
+                </div>
                 <Box>
                     <Box sx={{
                         height: "300px",
