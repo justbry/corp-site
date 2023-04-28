@@ -100,7 +100,7 @@ export default function PostPage({ content, matterData }) {
                     What is one thing you can do today to improve your business's security?
                 </div>
                 <a href="/discover-your-top-cybersecurity-priority">
-                    <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200">
+                    <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
                         Find Out Now
                     </div>
                 </a>
