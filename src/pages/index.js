@@ -32,8 +32,8 @@ export default function Home() {
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
                 </Box>
                 <Box sx={{ paddingTop: '30px' }}>
-                    <Typography variant="h1">Cybersecurity for your small business</Typography>
-                    <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk reduces the likelihood of a successful cybersecurity attack on your business.</Typography>
+                    <Typography variant="h1">Cybersecurity for your answering service</Typography>
+                    <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Reduce the risk of cybersecurity attacks on your business with Relay Hawk</Typography>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
                         <Box sx={{ padding: '5px' }}>
                             <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="outlined" size="large">Schedule a call</Button>
@@ -56,8 +56,8 @@ export default function Home() {
                       <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required" height="313" width="400" style={{ paddingRight: '20px'}}/>
                   </Box>
                   <Box>
-                      <Typography variant="h1" >Identify areas for improvement</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk identifies areas to reduce your cybersecurity risk and prioritizes low-hanging fruit. </Typography>
+                      <Typography variant="h1" >Balance security and exceptional customer experience</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Improve security without compromising your agents' ability to provide outstanding customer service</Typography>
                       <Button href="https://meetings.hubspot.com/justin-massey/cybersecurity-risk-assessment" variant="contained" >Schedule a free risk assessment</Button>
                   </Box>
               </Box>
@@ -72,8 +72,8 @@ export default function Home() {
                       <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored" height="313" width="400"/>
                   </Box>
                   <Box>
-                      <Typography variant="h1" >Continuous monitoring</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Relay Hawk notifies you when an issue is identified so your team can react quickly and keep the attackers at bay.</Typography>
+                      <Typography variant="h1" >Identify security vulnerabilities proactively</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Stay one step ahead of potential threats with continuous monitoring and proactive alerts</Typography>
                       <Button href="https://app.relayhawk.com/signup" variant="contained" >Sign up</Button>
                   </Box>
                   {/*<Box>*/}
@@ -92,8 +92,8 @@ export default function Home() {
                       <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team" height="313" width="400"/>
                   </Box>
                   <Box>
-                      <Typography variant="h1" >Collaborate with your entire team.</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >You can invite your entire team to use Relay Hawk at no additional cost. Your business leaders can review the findings, assign the IT team to fix issues, and review the status of the fixes. The IT team can log in and review the findings, see what they have been assigned, and check to see if their fixes are working.</Typography>
+                      <Typography variant="h1" >Built by an industry insider</Typography>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the answering service industry, Relay Hawk’s founder understands your unique needs</Typography>
                       <Button href="/secure-your-business" variant="contained" >Request more information</Button>
                   </Box>
               </Box>
