@@ -43,13 +43,18 @@ module.exports = {
       },
       {
         source: '/event',
-        destination: '/events/snug-2023',
+        destination: '/events/atsi-2023',
         permanent: false,
       },
       {
         source: '/snug',
         destination: '/events/snug-2023',
-        permanent: true,
+        permanent: false,
+      },
+      {
+        source: '/atsi',
+        destination: '/events/atsi-2023',
+        permanent: false,
       },
     ]
   },
