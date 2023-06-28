@@ -22,10 +22,30 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto 10rem',
+          gridTemplateRows: '5rem auto auto auto auto auto 10rem',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
+          <Box sx={{
+              padding: '5rem',
+              // backgroundColor: '#f5f5f5',
+          }}>
+              <a href="/blog/cybersecurity-insights-from-atsi-2023" className={styles.post}>
+                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <Box sx={{ maxWidth: 800}}>
+                          <Image src={`/blog/cybersecurity-insights-from-atsi-2023.png`} alt="text" layout="responsive" width={0} height={0}/>
+                      </Box>
+                      <Box sx={{
+                          marginTop: '-70px',
+                          width: '65%',
+                          backgroundColor: '#ffffff'
+                      }}>
+                          <Typography variant="h1">Navigating Cybersecurity Challenges in Answering Services: Insights from ATSI 2023</Typography>
+                          <Typography sx={{ paddingTop: '1rem' }}>Discover valuable insights into navigating cybersecurity challenges within the answering service industry, as discussed during the 2023 annual ATSI conference.</Typography>
+                      </Box>
+                  </Box>
+              </a>
+          </Box>
           <Box sx={{
               padding: '5rem',
               // backgroundColor: '#f5f5f5',
