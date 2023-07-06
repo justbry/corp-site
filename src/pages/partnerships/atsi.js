@@ -177,19 +177,19 @@ export default function Home() {
     <>
       <Head>
         <title>Association of Teleservices International, Inc. (ATSI) Conference 2023 | Relay Hawk</title>
-          <link rel="canonical" href="https://www.relayhawk.com/event/atsi-2023" />
+          <link rel="canonical" href="https://www.relayhawk.com/partnerships/atsi" />
           <meta name="title" property="og:title" content="ATSI and Relay Hawk's Partnership" />
-          <meta name="description" property="og:description" content="ATSI members can secure their business and receive an exclusive discount for Relay Hawk’s cybersecurity product focused on securing answering services." />
+          <meta name="description" property="og:description" content="ATSI and Relay Hawk have partnered to provide a cybersecurity product tailored for answering services." />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/partnerships/atsi" />
-          <meta name="image" property="og:image" content="https://www.relayhawk.com/images/atsi_relayhawk.png" />
+          <meta name="image" property="og:image" content="https://www.relayhawk.com/images/atsi_relayhawk_partnership.png" />
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
           <meta name="twitter:title" content="ATSI and Relay Hawk's Partnership" />
-          <meta name="twitter:description" content="ATSI members can secure their business and receive an exclusive discount for Relay Hawk’s cybersecurity product focused on securing answering services." />
-          <meta name="twitter:image" content="https://www.relayhawk.com/images/atsi_relayhawk.png" />
+          <meta name="twitter:description" content="ATSI and Relay Hawk have partnered to provide a cybersecurity product tailored for answering services." />
+          <meta name="twitter:image" content="https://www.relayhawk.com/images/atsi_relayhawk_partnership.png" />
       </Head>
       <Box sx={{
           display: 'grid',
