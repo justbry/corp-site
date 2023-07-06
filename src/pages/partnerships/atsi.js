@@ -157,8 +157,8 @@ function SectionSocialProof(){
 function SectionProtect(){
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
-                maxWidth: '800px', gap: '24px'}}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingRight: '24px',  paddingLeft: '24px',
+                maxWidth: '800px', gap: '24px'}} className="px-6 py-24 sm:py-32 lg:px-8">
                 <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D' }}>Protect your answering service</Typography>
                 <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#161A1D' }}>Relay Hawk provides a wide variety of security solutions to protect your answering service including risk assessments, vulnerability scanning, and penetration testing. Relay Hawk combines all of this into a single tool that will:</Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: '32px'}}>
@@ -198,33 +198,40 @@ export default function Home() {
       }} >
         <NavBar></NavBar>
         {/*  Contact section */}
-        <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-            <div className=" flex flex-col items-center py-64px px-16px gap-64px max-w-[800px]">
+        <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}} >
+            <div className=" flex flex-col items-center px-6 py-24 sm:py-32 lg:px-8 gap-64px max-w-[800px]">
                 <div className=" flex flex-col gap-24px">
                     <Typography variant="h1" textAlign="center">ATSI + Relay Hawk’s Partnership</Typography>
-                    <Typography variant="h2" textAlign="center">Relay Hawk can help secure your answering service</Typography>
+                    <Typography variant="h2" textAlign="center">ATSI and Relay Hawk have partnered to provide a cybersecurity product tailored for answering services.</Typography>
                 </div>
-                    <Link href="/discover-your-top-cybersecurity-priority">
+                <div className="flex flex-wrap justify-center gap-24px">
+                    <Link href="https://meetings.hubspot.com/justin-massey/atsi-member-relay-hawk-intro">
+                        <button className="h-full rounded-md border border-rh-blue-500 text-rh-blue-800 px-32px py-16px text-xl hover:bg-rh-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
+                        Want more information?<br />Book a meeting now.
+                        </button>
+                    </Link>
+                <Link href="https://buy.stripe.com/00gaHe8rxeh88GAdR1?prefilled_promo_code=ATSIMEMBER">
                     <button
                         // className=" bg-rh-green-600 shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_1px_3px_hsla(0,0%,0%,0.2)]"
-                            className="rounded-md bg-rh-green-600
+                            className="rounded-md bg-rh-blue-500
                             px-32px py-16px
                             text-xl text-white
                             shadow-inner
                             {/*shadow-[inset 0 1px 0 rgba(255, 0, 0, 1)]*/}
                             shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)]
-                            hover:bg-rh-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
+                            hover:bg-rh-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
                     >
-                        Spend five minutes and discover the top<br />cybersecurity priority to protect your business
+                        ATSI members receive a 10% discount.<br />Sign up now.
                     </button>
                 </Link>
+                </div>
             </div>
         </Box>
           {/*  value props */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
-              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
-                      maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
-                  <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
+              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
+                      maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }} className="px-6 py-24 sm:py-32 lg:px-8">
+                  <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, Relay Hawk knows every call counts. We partner with you to identify ways to improve the security of your business without sacrificing uptime.</Typography>
                   <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>
                       <Typography sx={{ fontSize: 30, fontWeight: 400 }}>We're here to help you with:</Typography>
                       <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
@@ -240,8 +247,8 @@ export default function Home() {
           {/*  why section */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover'  }}>
               <Box sx={{ display: 'flex', flexDirection: 'row',}}>
-                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
-                      maxWidth: '800px', gap: '48px', color: '#ffffff' }}>
+                  <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',  paddingRight: '24px',  paddingLeft: '24px',
+                      maxWidth: '800px', gap: '48px', color: '#ffffff' }} className="px-6 py-24 sm:py-32 lg:px-8">
                       <Typography variant="h2" sx={{ fontWeight: '400' }}>Why Relay Hawk?</Typography>
                       <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
                           <ValueProp
