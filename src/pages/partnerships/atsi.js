@@ -234,10 +234,10 @@ export default function Home() {
                   <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, Relay Hawk knows every call counts. We partner with you to identify ways to improve the security of your business without sacrificing uptime.</Typography>
                   <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>
                       <Typography sx={{ fontSize: 30, fontWeight: 400 }}>We're here to help you with:</Typography>
-                      <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
+                      <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack." />
                       <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
-                      <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
+                      <ValueProp name="Self-Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
                   <Button href="https://meetings.hubspot.com/justin-massey/atsi-member-relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
               </Box>
