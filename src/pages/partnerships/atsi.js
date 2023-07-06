@@ -239,7 +239,7 @@ export default function Home() {
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
                       <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
-                  <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+                  <Button href="https://meetings.hubspot.com/justin-massey/atsi-member-relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
               </Box>
           </Box>
           <Testimonial />
@@ -253,7 +253,7 @@ export default function Home() {
                       <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
                           <ValueProp
                               name="We know the answering service industry."
-                              description="Our founder has been working with call centers since 2007 and has presented at industry conferences."
+                              description="Our founder has been working with answering services since 2007 and has presented at industry conferences such as ATSI and SNUG."
                           />
                           <ValueProp
                               name="We analyze your business operations."
@@ -269,7 +269,7 @@ export default function Home() {
                           />
 
                       </Box>
-                      <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+                      <Button href="https://meetings.hubspot.com/justin-massey/atsi-member-relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
                   </Box>
               </Box>
           </Box>
