@@ -41,7 +41,7 @@ export default function Home() {
                           backgroundColor: '#ffffff'
                       }}>
                           <Typography variant="h1">Disclosing Security Vulnerabilities to Answering Service Vendors</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn how Relay Hawk discloses software vulnerability in TAS vendors' software.</Typography>
+                          <Typography sx={{ paddingTop: '1rem' }}>Learn how Relay Hawk discloses software vulnerabilities in TAS vendors' software.</Typography>
                       </Box>
                   </Box>
               </a>
