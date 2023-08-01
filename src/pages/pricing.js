@@ -6,7 +6,7 @@ import NavBar from "@/components/navbar";
 import {Button, Chip, Typography} from "@mui/material";
 import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
-
+import { CheckIcon } from '@heroicons/react/20/solid'
 
 export default function Home() {
   return (
@@ -28,7 +28,8 @@ export default function Home() {
             padding: '5rem',
             textAlign: 'center'
         }}>
-            <Typography variant="h1" > Pricing </Typography>
+            <h3 className='text-lg text-rh-blue-800'>Pricing</h3>
+            <h2 className='text-2xl font-semibold text-rh-blue-800'>Cybersecurity pricing for your answering service</h2>
         </Box>
           <Box sx={{
               display: 'flex',
@@ -38,141 +39,52 @@ export default function Home() {
               marginLeft: 'auto',
               marginRight: 'auto',
           }}>
-              <Box sx={{
-                  backgroundColor: '#0c5394',
-                  flexDirection: 'column',
-                  width: '25rem',
-                  borderRadius: '1rem',
-                  color: '#ffffff',
-                  padding: '2rem',
-                  textAlign: 'center'
-              }}>
-                  <Chip label="Recommended" color="white" />
-                  <Typography variant="h2" sx={{ paddingTop: '1rem' }}>Security Starter Package</Typography>
-                  <Typography sx={{ paddingTop: '1rem' }}>For businesses without security experts on staff</Typography>
-                  <Typography variant="h1" sx={{ paddingTop: '1rem' }}>$500/month</Typography>
-                  <Typography variant="h3" sx={{ paddingTop: '1rem', textDecoration: 'underline' }}>Features</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Security recommendations tailored to your business</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Website security configuration monitoring</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Scans for services exposed to the Internet</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Notifications when issues are detected</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>SSL Certificate Inventory</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Weekly email reports</Typography>
-                  <Typography sx={{ lineHeight: '2.5em' }}>Unlimited users</Typography>
-                  {/*<Typography sx={{ lineHeight: '2.5em' }}>25 IPs included</Typography>*/}
-                  {/*<Typography sx={{ lineHeight: '2.5em' }}>Additional IPs can be added for $20/month billed annually</Typography>*/}
-                  {/*<Typography sx={{ lineHeight: '2.5em' }}>$500/month is billed annually at $6,000</Typography>*/}
+              <div className="flex flex-col items-left justify-center bg-rh-blue-500 w-[500px] rounded-lg text-white p-8 gap-y-16px">
+              {/*<Chip label="Recommended" color="white" />*/}
+                  <h3 className='text-lg font-semibold text-rh-neutral-200'>TAS Security Starter Package</h3>
+                  <p className='text-sm text-rh-neutral-300'>For answering services and call centers without security experts on staff.</p>
+                  <p><span className='text-4xl font-bold tracking-tight text-rh-neutral-100'>$500</span><span className='text-rh-neutral-200'>/month</span></p>
+                  <ul role="list" className="mt-8px space-y-8px text-sm text-rh-neutral-100 text-left">
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          One external penetration test per year
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Ongoing external vulnerability assessments
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Security recommendations in plain English
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Monitor TAS customer portal for security issues
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Identify systems that should not be open to the Internet
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Alerts when one of your SSL certificates is about to expire
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Review remote agent configuration for security improvements
+                      </li>
+                      <li key='recommendations' className="flex gap-x-3">
+                          <CheckIcon className="h-6 w-5 flex-none text-rh-neutral-200" />
+                          Weekly reports and email notifications when issues are detected
+                      </li>
+                  </ul>
                   <Box sx={{ paddingTop: '1rem' }}>
                     <Button variant="outlined" color="white" href={"https://app.relayhawk.com/signup"}>Sign Up</Button>
                   </Box>
-              </Box>
+              </div>
           </Box>
           <Footer />
       </Box>
-      {/*<main className={styles.main}>*/}
-      {/*  <div className={styles.description}>*/}
-      {/*    <p>*/}
-      {/*      Get started by editing&nbsp;*/}
-      {/*      <code className={styles.code}>src/pages/index.js</code>*/}
-      {/*    </p>*/}
-      {/*    <div>*/}
-      {/*      <a*/}
-      {/*        href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*        target="_blank"*/}
-      {/*        rel="noopener noreferrer"*/}
-      {/*      >*/}
-      {/*        By{' '}*/}
-      {/*        <Image*/}
-      {/*          src="/vercel.svg"*/}
-      {/*          alt="Vercel Logo"*/}
-      {/*          className={styles.vercelLogo}*/}
-      {/*          width={100}*/}
-      {/*          height={24}*/}
-      {/*          priority*/}
-      {/*        />*/}
-      {/*      </a>*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-
-      {/*  <div className={styles.center}>*/}
-      {/*    <Image*/}
-      {/*      className={styles.logo}*/}
-      {/*      src="/next.svg"*/}
-      {/*      alt="Next.js Logo"*/}
-      {/*      width={180}*/}
-      {/*      height={37}*/}
-      {/*      priority*/}
-      {/*    />*/}
-      {/*    <div className={styles.thirteen}>*/}
-      {/*      <Image*/}
-      {/*        src="/thirteen.svg"*/}
-      {/*        alt="13"*/}
-      {/*        width={40}*/}
-      {/*        height={31}*/}
-      {/*        priority*/}
-      {/*      />*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-
-      {/*  <div className={styles.grid}>*/}
-      {/*    <a*/}
-      {/*      href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Docs <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Find in-depth information about Next.js features and&nbsp;API.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Learn <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Learn about Next.js in an interactive course with&nbsp;quizzes!*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Templates <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Discover and deploy boilerplate example Next.js&nbsp;projects.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Deploy <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Instantly deploy your Next.js site to a shareable URL*/}
-      {/*        with&nbsp;Vercel.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-      {/*  </div>*/}
-      {/*</main>*/}
     </>
   )
 }
