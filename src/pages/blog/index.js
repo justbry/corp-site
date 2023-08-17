@@ -22,10 +22,30 @@ export default function Home() {
       </Head>
       <Box sx={{
           display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto auto auto auto 10rem',
+          gridTemplateRows: '5rem auto auto auto auto auto auto auto auto 10rem',
           alignItems: 'center'
       }} >
         <NavBar></NavBar>
+          <Box sx={{
+              padding: '5rem',
+              // backgroundColor: '#f5f5f5',
+          }}>
+              <a href="/blog/protecting-answering-services-from-sms-pumping-attacks" className={styles.post}>
+                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <Box sx={{ maxWidth: 800}}>
+                          <Image src={`/blog/protecting-answering-services-from-sms-pumping-attacks.png`} alt="text" layout="responsive" width={0} height={0}/>
+                      </Box>
+                      <Box sx={{
+                          marginTop: '-70px',
+                          width: '65%',
+                          backgroundColor: '#ffffff'
+                      }}>
+                          <Typography variant="h1">Unmasking the Threat of SMS Pumping Attacks</Typography>
+                          <Typography sx={{ paddingTop: '1rem' }}>Learn how SMS pumping attacks can impact your answering service.</Typography>
+                      </Box>
+                  </Box>
+              </a>
+          </Box>
           <Box sx={{
               padding: '5rem',
               // backgroundColor: '#f5f5f5',
