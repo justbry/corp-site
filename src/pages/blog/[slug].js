@@ -93,21 +93,39 @@ export default function PostPage({ content, matterData }) {
         )
     }
 
+    // function LeadMagnet(props) {
+    //     return (
+    //         <div className=" flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
+    //             <div className=" flex align-center grow text-center text-white text-md leading-7">
+    //                 What is one thing you can do today to improve your business's security?
+    //             </div>
+    //             <a href="/discover-your-top-cybersecurity-priority">
+    //                 <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
+    //                     Find Out Now
+    //                 </div>
+    //             </a>
+    //         </div>
+    //
+    //     )
+    // }
+
     function LeadMagnet(props) {
         return (
             <div className=" flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
                 <div className=" flex align-center grow text-center text-white text-md leading-7">
-                    What is one thing you can do today to improve your business's security?
+                    Book a free 30-minute consultation on how you can secure your answering service.
                 </div>
-                <a href="/discover-your-top-cybersecurity-priority">
+                <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">
                     <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
-                        Find Out Now
+                        Book Now
                     </div>
                 </a>
             </div>
 
         )
     }
+
+
 
     return (
         <Box>
