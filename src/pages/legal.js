@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {Link, Typography} from "@mui/material";
 import Footer from "@/components/footer";
+import * as React from "react";
 
 
 export default function Home() {
@@ -24,19 +25,11 @@ export default function Home() {
       }} >
         <NavBar></NavBar>
           <Box sx={{ backgroundColor: '#0c5394' }} >
-          <Box sx={{
-              paddingTop: "2rem",
-              paddingBottom: "2rem",
-              marginLeft: 'auto',
-              marginRight: 'auto',
-              maxWidth: '1300px',
-              display: "flex",
-              flexDirection: 'column',
-              textAlign: 'center',
-              color: '#ffffff'
-          }}>
-              <Typography variant="h1">Legal</Typography>
-          </Box>
+              <div className="bg-rh-blue-500">
+                  <div className="max-w-800px mx-auto text-center text-white text-5xl p-12">
+                      Legal
+                  </div>
+              </div>
           </Box>
           {/* Blog 1 */}
           <Box sx={{
