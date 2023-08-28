@@ -2,6 +2,8 @@ import '@/styles/globals.css'
 import {ThemeProvider, createTheme} from "@mui/material";
 import Script from 'next/script'
 import { datadogRum } from '@datadog/browser-rum'
+import { useEffect } from 'react';
+
 
 
 const theme = createTheme({
@@ -80,6 +82,26 @@ datadogRum.init({
 datadogRum.startSessionReplayRecording();
 
 export default function App({ Component, pageProps }) {
+
+  // Add hubspot token to DD
+  useEffect(() => {
+    const cookies = document.cookie;
+    const cookieParts = cookies.split(';');
+    let hubspotutk = null;
+    for (const cookiePart of cookieParts) {
+      const [key, value] = cookiePart.trim().split('=');
+      if (key === 'hubspotutk') {
+        hubspotutk = value;
+        break;
+      }
+    }
+    if (hubspotutk) {
+      datadogRum.setUser({
+        hubspotutk: hubspotutk,
+      })
+    }
+  }, []);
+
   return (
       <>
         <Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=AW-10967841404"/>
