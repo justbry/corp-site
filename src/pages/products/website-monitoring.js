@@ -33,25 +33,27 @@ export default function Home() {
         {/*  Contact section */}
         <LandingPageHeader
             title="Website Monitoring"
-            subtitle="Relay Hawk identifies when your websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure."
+            subtitle="Relay Hawk identifies when your websites go offline, SSL certificates will expire and determines if your SSL configurations are insecure."
         />
           {/*  value props */}
           <LandingPageSection color="blue" >
-              <p className="text-xl font-normal text-white">Relay Hawk monitors your websites and notifies you when they go offline, before your customers send you a message. Relay Hawk can monitor all of your websites including your company website used for marketing and your customer portal. </p>
-              <p className="text-xl font-normal text-white">Relay Hawk supports turn-key integrations so you can start monitoring your site in less than five minutes.</p>
+              <p className="text-xl font-normal text-white">Relay Hawk monitors your websites and notifies you when they go offline before your customers send you a message. Relay Hawk monitors your websites, including your company website used for marketing and your customer portal.</p>
+              <p className="text-xl font-normal text-white">Relay Hawk supports turn-key integrations, so you can start monitoring your site in less than five minutes.</p>
               <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
           </LandingPageSection>
           <LandingPageSection >
               <p className="text-2xl text-rh-neutral-900">SSL expiration monitoring</p>
-              <p className="text-xl font-normal text-rh-neutral-900">Your business may manage multiple domains or subdomains and keeping up with when each SSL certificate needs to be renewed is a manual process. Your sales prospects and customers will receive a warning in their browser if they visit a site with an expired certificate. Relay Hawk can monitor your websites and notify you before your SSL certificates will expire. </p>
+              <p className="text-xl font-normal text-rh-neutral-900">Your business may manage multiple domains or subdomains, and your IT team must manually renew each SSL certificate. Your sales prospects and customers will receive a warning in their browser if they visit a site with an expired certificate. Relay Hawk can monitor your websites, notify you before your SSL certificates will expire, and make recommendations on automating this process.</p>
           </LandingPageSection>
           <LandingPageSection color="blue" >
               <p className="text-2xl text-white">Insecure TLS/SSL configurations</p>
-              <p className="text-xl font-normal text-white">Relay Hawks website monitoring tool can identify security misconfigutations with the way your HTTPS website is configured. Relay Hawk runs checks to identify SSL issues including</p>
+              <p className="text-xl font-normal text-white">Relay Hawks website monitoring tool can identify security misconfigurations with how your business has configured your HTTPS website. Relay Hawk runs checks to identify SSL issues like the following,</p>
               <ul className="text-lg list-disc list-inside leading-loose">
-                  <li>Are you running an outdated SSL version like SSLv3</li>
-                  <li>Are you running insecure cipher suites like RC4</li>
+                  <li>Is your website running an outdated SSL version like SSLv3?</li>
+                  <li>Is your website exploitable with a known TLS attack (e.g. Heartbleed, POODLE)?</li>
+                  <li>Is your website running insecure cipher suites (e.g. RC4)?</li>
               </ul>
+              <p className="text-xl font-normal text-white">Don’t fret if all of the previous security jargon is unfamiliar. Relay Hawk provides clear recommendations for you and your IT team so you can resolve the vulnerabilities without being a security expert.</p>
           </LandingPageSection>
           <LandingPageSection>
               <p className="text-2xl text-rh-neutral-900">Businesses that trust us</p>

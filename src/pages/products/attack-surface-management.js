@@ -37,21 +37,21 @@ export default function Home() {
         />
           {/*  value props */}
           <LandingPageSection color="blue" >
-              <p className="text-xl font-normal text-white">Attackers will find any system that is exposed to the Internet and attempt to exploit it to gain a foothold in your network. With Relay Hawk's Attack Surface Management product, Relay Hawk identifies what systems are exposed to the Internet before the hackers do.</p>
-              <p className="text-xl font-normal text-white">Your internal network infrastructure may be exposed for a variety of reasons, including the following</p>
+              <p className="text-xl font-normal text-white">Attackers will find any system exposed to the Internet and attempt to exploit it to gain a foothold in your network. With Relay Hawk's Attack Surface Management product, Relay Hawk identifies what systems are exposed to the Internet before the hackers do.</p>
+              <p className="text-xl font-normal text-white">Your company may have exposed internal network infrastructure for a variety of reasons, including the following:</p>
               <ul className="text-lg list-disc list-inside leading-loose">
-                  <li>Troubleshooting an issues with your remote employees</li>
+                  <li>Troubleshooting issues with your remote employees</li>
                   <li>Performing a system update and the firewall states are lost</li>
-                  <li>Misconfiguring a firewall exposing a service that you expect to not be open to the Internet</li>
-                  <li>Exposing a service that you think you need to expose, but should be behind a VPN</li>
+                  <li>Misconfiguring a firewall exposing a service that you expect not to be open to the Internet</li>
+                  <li>Exposing a service that you think you need to expose but should be behind a VPN</li>
               </ul>
-              <p className="text-xl font-normal text-white">If your business manages a cloud environment like AWS, GCP, or Azure, your attack surface is different than traditional IT infrastructure. Monitoring a static list of IP addresses is not possible and you must keep track of a variety of different publicly available services including</p>
+              <p className="text-xl font-normal text-white">If your business manages a cloud environment like AWS, GCP, or Azure, your attack surface differs from traditional IT infrastructure. Monitoring a static list of IP addresses is not possible, and you must keep track of a variety of different publicly available services including,</p>
               <ul className="text-lg list-disc list-inside leading loose">
                   <li>API Gateways</li>
                   <li>Load Balancers</li>
                   <li>Dynamic IP Addresses</li>
               </ul>
-              <p className="text-xl font-normal text-white">With Relay Hawk's Attack Surface Management product, you can ensure that your business only exposes the services to the Internet that should be open to the Internet.</p>
+              <p className="text-xl font-normal text-white">With Relay Hawk's Attack Surface Management product, you can ensure that your business only exposes the services that should be open to the Internet.</p>
               <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
           </LandingPageSection>
           <LandingPageSection>
