@@ -14,6 +14,8 @@ import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import * as React from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
+import EmailFormSubmission from "@/components/email-form-submission";
+import EmailFormSubmissiononDark from "@/components/email-form-submission-on-dark";
 
 
 export default function Home() {
@@ -84,56 +86,57 @@ export default function Home() {
                   <Typography sx={{ color: '#ffffff', textAlign:"center" }}>Relay Hawk helps secure your business without the business employing a full-time security engineer or spending thousands of dollars consulting with a cyber security expert. Request more information to stop security breaches before they happen.</Typography>
                 </Box>
                   {/*<Box sx={{ maxWidth: "80rem"}}>*/}
-              <Box
-                  component="form"
-                  id="newsletter-form"
-                  sx={{
-                      '& .MuiTextField-root': { m: 1, width: '25ch' },
-                      "& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline": {
-                          borderColor: "#ffffff"
-                      },
-                      alignItems: 'center',
-                      display: 'flex',
-                      flexDirection: 'row'
-                  }}
-                  noValidate
-                  autoComplete="off"
-                  color="white"
-                  onSubmit={handleClick}
-              >
-                  {/*<Typography variant="h2" sx={{ color: '#ffffff', textAlign:"center" }}>*/}
-                  {/*    <strong>Sign Up</strong>*/}
-                  {/*</Typography>*/}
-                      <TextField
-                          // required
-                          id="email"
-                          label="Email"
-                          InputLabelProps={{
-                              style: {
-                                  color: '#ffffff',
-                                  borderColor: '#ffffff'
-                              }
-                          }}
-                          InputProps={{
-                              style: {
-                                  color: "#ffffff",
-                                  borderColor: '#ffffff',
+              <EmailFormSubmissiononDark />
+              {/*<Box*/}
+              {/*    component="form"*/}
+              {/*    id="newsletter-form"*/}
+              {/*    sx={{*/}
+              {/*        '& .MuiTextField-root': { m: 1, width: '25ch' },*/}
+              {/*        "& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline": {*/}
+              {/*            borderColor: "#ffffff"*/}
+              {/*        },*/}
+              {/*        alignItems: 'center',*/}
+              {/*        display: 'flex',*/}
+              {/*        flexDirection: 'row'*/}
+              {/*    }}*/}
+              {/*    noValidate*/}
+              {/*    autoComplete="off"*/}
+              {/*    color="white"*/}
+              {/*    onSubmit={handleClick}*/}
+              {/*>*/}
+              {/*    /!*<Typography variant="h2" sx={{ color: '#ffffff', textAlign:"center" }}>*!/*/}
+              {/*    /!*    <strong>Sign Up</strong>*!/*/}
+              {/*    /!*</Typography>*!/*/}
+              {/*        <TextField*/}
+              {/*            // required*/}
+              {/*            id="email"*/}
+              {/*            label="Email"*/}
+              {/*            InputLabelProps={{*/}
+              {/*                style: {*/}
+              {/*                    color: '#ffffff',*/}
+              {/*                    borderColor: '#ffffff'*/}
+              {/*                }*/}
+              {/*            }}*/}
+              {/*            InputProps={{*/}
+              {/*                style: {*/}
+              {/*                    color: "#ffffff",*/}
+              {/*                    borderColor: '#ffffff',*/}
 
-                              },
-                              // endAdornment: (
-                              //     <InputAdornment position="end">
-                              //         <Button color="white" variant="contained" >Sign Up</Button>
-                              //     </InputAdornment>
-                              // )
+              {/*                },*/}
+              {/*                // endAdornment: (*/}
+              {/*                //     <InputAdornment position="end">*/}
+              {/*                //         <Button color="white" variant="contained" >Sign Up</Button>*/}
+              {/*                //     </InputAdornment>*/}
+              {/*                // )*/}
 
-                          }}
+              {/*            }}*/}
 
-                      />
-                      <Button color="white" variant="contained" size="large" type="submit">
-                          Request more information
-                      </Button>
-                  {/*<Button color="white" variant="contained">Sign Up</Button>*/}
-              </Box>
+              {/*        />*/}
+              {/*        <Button color="white" variant="contained" size="large" type="submit">*/}
+              {/*            Request more information*/}
+              {/*        </Button>*/}
+              {/*    /!*<Button color="white" variant="contained">Sign Up</Button>*!/*/}
+              {/*</Box>*/}
 
           </Box>
           <Box sx={{ backgroundColor: '#ffffff', display: "flex", flexDirection: "column", alignItems: "center", paddingTop: '3rem', paddingBottom: '3rem' }}>
