@@ -18,16 +18,13 @@ export default function Home() {
         {/*<meta name="viewport" content="width=device-width, initial-scale=1" />*/}
         {/*<link rel="icon" href="/favicon.ico" />*/}
       </Head>
-      <Box sx={{
-          display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto 10rem',
-          alignItems: 'center'
-      }} >
+      <div>
         <NavBar></NavBar>
+          <div>
         <Box sx={{
             padding: '3rem',
         }}>
-            <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
+            <div className="max-w-screen-md mx-auto flex flex-wrap justify-center items-center text-center">
                 <Box>
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
                 </Box>
@@ -43,7 +40,8 @@ export default function Home() {
                         </Box>
                     </Box>
                 </Box>
-            </Box>
+            </div>
+            {/*</Box>*/}
         </Box>
           {/* Second Value Prop */}
           <Box sx={{
@@ -51,7 +49,7 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5',
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
+              <div className="max-w-screen-md mx-auto flex flex-wrap justify-center items-center text-center">
                   <Box>
                       <Image src="/no-security-expertise-is-required.png" alt="No security expertise is required" height="313" width="400" style={{ paddingRight: '20px'}}/>
                   </Box>
@@ -60,14 +58,15 @@ export default function Home() {
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Improve security without compromising your agents' ability to provide outstanding customer service</Typography>
                       <Button href="https://meetings.hubspot.com/justin-massey/cybersecurity-risk-assessment" variant="contained" >Schedule a free risk assessment</Button>
                   </Box>
-              </Box>
+              </div>
           </Box>
           {/* Third Value Prop */}
           <Box sx={{
               display: 'flex',
               padding: '5rem'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
+              <div className="max-w-screen-md mx-auto flex flex-wrap justify-center items-center text-center">
+              {/*<Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>*/}
                   <Box>
                       <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored" height="313" width="400"/>
                   </Box>
@@ -76,10 +75,7 @@ export default function Home() {
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Stay one step ahead of potential threats with continuous monitoring and proactive alerts</Typography>
                       <Button href="https://app.relayhawk.com/signup" variant="contained" >Sign up</Button>
                   </Box>
-                  {/*<Box>*/}
-                  {/*    <Image src="/your-systems-are-continuously-monitored.png" alt="Your systems are continuously monitored.e" height="313" width="400"/>*/}
-                  {/*</Box>*/}
-              </Box>
+              </div>
           </Box>
           {/* Fourth Value Prop */}
           <Box sx={{
@@ -87,7 +83,8 @@ export default function Home() {
               padding: '5rem',
               backgroundColor: '#f5f5f5'
           }}>
-              <Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>
+              <div className="max-w-screen-md mx-auto flex flex-wrap justify-center items-center text-center">
+              {/*<Box sx={{ maxWidth: '1200px', display: 'flex', margin: 'auto', flexWrap: 'wrap', textAlign: 'center', justifyContent: 'center' }}>*/}
                   <Box>
                       <Image src="/collaborate-with-your-entire-team.png" alt="Collaborate with your entire team" height="313" width="400"/>
                   </Box>
@@ -96,10 +93,11 @@ export default function Home() {
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the answering service industry, Relay Hawk’s founder understands your unique needs</Typography>
                       <Button href="/secure-your-business" variant="contained" >Request more information</Button>
                   </Box>
-              </Box>
+              </div>
           </Box>
+          </div>
           <Footer />
-      </Box>
+      </div>
       {/*<main className={styles.main}>*/}
       {/*  <div className={styles.description}>*/}
       {/*    <p>*/}
