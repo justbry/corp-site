@@ -17,8 +17,8 @@ export default function EmailFormSubmission(props) {
         )
     } else {
         return (
-            <Box className=" flex flex-row justify-center items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
-                <div className="relative w-[300px]">
+            <div className="flex flex-col w-full md:flex-row justify-center gap-2" onSubmit={handleSubmit(onSubmit)}>
+                <div className="relative md:w-[300px] md:min-w-[300px]">
                     <label htmlFor="email"
                            className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
                         E-mail
@@ -51,11 +51,11 @@ export default function EmailFormSubmission(props) {
                         text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600
                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
                         focus-visible:outline-rh-blue-500
-                        h-48px
+                        h-48px w-full md:w-[150px]
                         ">
                     Learn More
                 </button>
-            </Box>
+            </div>
         )
     }
 }
