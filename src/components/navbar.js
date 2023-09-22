@@ -8,7 +8,7 @@ import {
     ExclamationTriangleIcon,
     GlobeAltIcon,
 } from '@heroicons/react/24/outline'
-import { ChevronDownIcon, PhoneIcon, PlayCircleIcon } from '@heroicons/react/20/solid'
+import { ChevronDownIcon, PhoneIcon, InformationCircleIcon } from '@heroicons/react/20/solid'
 
 const products = [
     { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
@@ -16,8 +16,8 @@ const products = [
     { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
 ]
 const callsToAction = [
-    { name: 'Watch demo', href: '#', icon: PlayCircleIcon },
-    { name: 'Contact sales', href: '#', icon: PhoneIcon },
+    { name: 'Schedule a call', href: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro', icon: PhoneIcon },
+    { name: 'Request information', href: '/secure-your-business', icon: InformationCircleIcon },
 ]
 
 function classNames(...classes) {
