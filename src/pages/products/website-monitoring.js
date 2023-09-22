@@ -33,10 +33,11 @@ export default function Home() {
         {/*  Contact section */}
         <LandingPageHeader
             title="Website Monitoring"
-            subtitle="Relay Hawk identifies when your websites go offline, SSL certificates will expire and determines if your SSL configurations are insecure."
+            subtitle="Relay Hawk monitors your websites availability, SSL certificates, and SSL configurations."
         />
           {/*  value props */}
           <LandingPageSection color="blue" >
+              <p className="text-2xl text-rh-white">Website availability monitoring</p>
               <p className="text-xl font-normal text-white">Relay Hawk monitors your websites and notifies you when they go offline before your customers send you a message. Relay Hawk monitors your websites, including your company website used for marketing and your customer portal.</p>
               <p className="text-xl font-normal text-white">Relay Hawk supports turn-key integrations, so you can start monitoring your site in less than five minutes.</p>
               <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
