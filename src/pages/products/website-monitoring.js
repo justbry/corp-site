@@ -33,7 +33,7 @@ export default function Home() {
         {/*  Contact section */}
         <LandingPageHeader
             title="Website Monitoring"
-            subtitle="Relay Hawk monitors your websites availability, SSL certificates, and SSL configurations."
+            subtitle="Relay Hawk monitors your website's availability, SSL certificates, and SSL configurations."
         />
           {/*  value props */}
           <LandingPageSection color="blue" >
