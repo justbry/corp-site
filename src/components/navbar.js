@@ -98,7 +98,7 @@ function FullNavBar(){
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     return (
         <div className="w-full sticky top-0 bg-white z-50 px-16px py-8px">
-            <div className="large:pt-2 mx-auto max-w-screen-md h-64px flex items-center justify-between">
+            <div className="large:pt-2 mx-auto max-w-7xl h-64px flex items-center justify-between">
                 <div className="flex lg:flex-1">
                     <a href="/" className="-m-1.5 p-1.5">
                         <span className="sr-only">Relay Hawk</span>
