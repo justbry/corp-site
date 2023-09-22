@@ -30,6 +30,7 @@ export default function LegalLayout({matterData, children}) {
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
                 <link rel="canonical" href={`https://www.relayhawk.com${matterData.url}`} />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
@@ -44,7 +45,7 @@ export default function LegalLayout({matterData, children}) {
                 <meta name="twitter:description" content={matterData.description} />
                 <meta name="twitter:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
             </Head>
-            <div className="grid grid-rows-[5rem,auto,auto,200px] items-center">
+            <div className="w-full">
                 <NavBar></NavBar>
                 <div className="bg-rh-blue-500">
                     <div className="max-w-800px mx-auto text-center text-white text-5xl p-12">

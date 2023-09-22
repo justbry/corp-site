@@ -22,13 +22,10 @@ export default function Home() {
       <Head>
           <title>{PageTitle}</title>
           <link rel="canonical" href={url} />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
           <MetaCards title={MetaTitle} description={MetaDescription} url={url} image={MetaImage} />
       </Head>
-      <Box sx={{
-          display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto auto 10rem',
-          alignItems: 'center'
-      }} >
+      <div className="w-full">
         <NavBar></NavBar>
         {/*  Contact section */}
         <LandingPageHeader
@@ -80,7 +77,7 @@ export default function Home() {
 
 
           <Footer />
-      </Box>
+      </div>
     </>
   )
 }

@@ -111,6 +111,7 @@ export default function BlogLayout({matterData, children}) {
             <Head>
                 <title>{matterData.title} | Relay Hawk</title>
                 <link rel="canonical" href={`https://www.relayhawk.com${matterData.url}`} />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="stylesheet" href="https://use.typekit.net/zab2xie.css" />
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
@@ -125,11 +126,12 @@ export default function BlogLayout({matterData, children}) {
                 <meta name="twitter:description" content={matterData.description} />
                 <meta name="twitter:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
             </Head>
-            <Box sx={{
-                display: 'grid',
-                gridTemplateRows: '5rem auto auto 200px',
-                alignItems: 'center'
-            }} >
+            <div className="w-full">
+            {/*<Box sx={{*/}
+            {/*    display: 'grid',*/}
+            {/*    gridTemplateRows: '5rem auto auto 200px',*/}
+            {/*    alignItems: 'center'*/}
+            {/*}} >*/}
                 <NavBar></NavBar>
                 <div className=" px-8px">
                     <Box sx={{
@@ -269,7 +271,7 @@ export default function BlogLayout({matterData, children}) {
                     <Box sx={{ backgroundColor: '#F2F5F7',  height: "150px", width:"100%"}}></Box>
                 </Box>
                 <Footer />
-            </Box>
+            </div>
         </>
     )
 }
