@@ -14,11 +14,14 @@ import {
     FingerPrintIcon,
     SquaresPlusIcon,
     XMarkIcon,
+    MagnifyingGlassIcon,
+    ExclamationTriangleIcon,
 } from '@heroicons/react/24/outline'
 import { ChevronDownIcon, PhoneIcon, PlayCircleIcon } from '@heroicons/react/20/solid'
 
 const products = [
-    { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do', href: '/products/attack-surface-management', icon: ChartPieIcon },
+    { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
+    { name: 'Continuous Vulnerability Assessments', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/continuous-vulnerability-assessments', icon: ExclamationTriangleIcon },
 ]
 const callsToAction = [
     { name: 'Watch demo', href: '#', icon: PlayCircleIcon },
@@ -61,7 +64,7 @@ function FullNavBar(){
                                                 className="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm leading-6 hover:bg-gray-50"
                                             >
                                                 <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
-                                                    <item.icon className="h-6 w-6 text-gray-600 group-hover:text-indigo-600" aria-hidden="true" />
+                                                    <item.icon className="h-6 w-6 text-gray-600 group-hover:text-rh-blue-500" aria-hidden="true" />
                                                 </div>
                                                 <div className="flex-auto">
                                                     <a href={item.href} className="block font-semibold text-gray-900">

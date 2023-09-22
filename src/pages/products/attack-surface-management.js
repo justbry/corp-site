@@ -1,60 +1,29 @@
 import Head from 'next/head'
 import Image from 'next/image'
-import styles from '@/styles/Home.module.css'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {Button, TextField, Typography} from "@mui/material";
-import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
 import * as React from "react";
-import CheckIcon from '@mui/icons-material/Check';
 import Link from "@mui/material/Link";
-import {useForm} from "react-hook-form";
-import EmailFormSubmission from "@/components/email-form-submission";
 import LandingPageHeader from "@/components/landing-page-header";
 import LandingPageSection from "@/components/landing-page-section";
+import MetaCards from "@/components/meta-cards";
 
-function ValueProp(props){
-    return (
-        <Box>
-            <Typography sx={{ fontSize: 24, fontWeight: 400 }}>{props.name}</Typography>
-            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#ECF8FE' }}>{props.description}</Typography>*/}
-            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#F2F5F7' }}>{props.description}</Typography>
-            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#CFD9E3' }}>{props.description}</Typography>*/}
-        </Box>
-    )
-}
-
-function CheckItem({children}){
-    return (
-        <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', color: '#2B333B'  }}>
-            <CheckIcon color={"primary"}></CheckIcon>
-            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#161A1D'  }}>{children}</Typography>
-        </Box>
-    )
-}
 
 export default function Home() {
+    const PageTitle = "Attack Surface Management | Relay Hawk"
+    const url = "https://www.relayhawk.com/products/attack-surface-management"
+    const MetaTitle = "Attack Surface Management by Relay Hawk"
+    const MetaDescription = "Learn how you can identify your attack surface with Relay Hawk."
+    const MetaImage = ""
   return (
     <>
-      <Head>
-        <title>Attack Surface Management | Relay Hawk</title>
-          <link rel="canonical" href="https://www.relayhawk.com/products/attack-surface-management" />
-          <meta name="title" property="og:title" content="Attack Surface Management by Relay Hawk" />
-          <meta name="description" property="og:description" content="Learn how you can identify your attack surface with Relay Hawk." />
-          <meta name="url" property="og:url" content="https://www.relayhawk.com/products/attack-surface-management" />
-          {/* todo: image*/}
-          {/*<meta name="image" propergty="og:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />*/}
-          <meta name="type" property="og:website" content="website" />
-
-          {/* twitter information */}
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:site" content="@relay_hawk" />
-          <meta name="twitter:title" content="Attack Surface Management by Relay Hawk" />
-          <meta name="twitter:description" content="Learn how you can identify your attack surface with Relay Hawk." />
-          {/* todo: image*/}
-          {/*<meta name="twitter:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />*/}
-      </Head>
+        <Head>
+            <title>{PageTitle}</title>
+            <link rel="canonical" href={url} />
+            <MetaCards title={MetaTitle} description={MetaDescription} url={url} image={MetaImage} />
+        </Head>
       <Box sx={{
           display: 'grid',
           gridTemplateRows: '5rem auto auto auto 10rem',
