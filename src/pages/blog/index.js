@@ -11,6 +11,142 @@ import * as React from "react";
 
 
 export default function Home() {
+    const posts = [
+        {
+            id: 1,
+            title: 'Unmasking the Threat of SMS Pumping Attacks',
+            href: '/blog/protecting-answering-services-from-sms-pumping-attacks',
+            description:
+                'Learn how SMS pumping attacks can impact your answering service.',
+            imageUrl:
+                '/blog/protecting-answering-services-from-sms-pumping-attacks.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 2,
+            title: 'ATSI and Relay Hawk Announce a Partnership',
+            href: '/blog/atsi-and-relay-hawk-partnership-announcement',
+            description:
+                'Learn how ATSI and Relay Hawk\'s partnership provides comprehensive security solutions tailored to the unique needs of answering services.',
+            imageUrl:
+                '/blog/atsi-and-relay-hawk-partnership-announcement.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 3,
+            title: 'Disclosing Security Vulnerabilities to Answering Service Vendors',
+            description:
+                'Learn how Relay Hawk discloses software vulnerabilities in TAS vendors\' software.',
+            href: '/blog/disclosing-security-vulnerabilities-to-answering-service-vendors',
+            imageUrl:
+                '/blog/disclosing-security-vulnerabilities-to-answering-service-vendors.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 4,
+            title: 'Navigating Cybersecurity Challenges in Answering Services: Insights from ATSI 2023',
+            description:
+                'Discover valuable insights into navigating cybersecurity challenges within the answering service industry, as discussed during the 2023 annual ATSI conference.',
+            href: '/blog/cybersecurity-insights-from-atsi-2023',
+            imageUrl:
+                '/blog/cybersecurity-insights-from-atsi-2023.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 5,
+            title: 'Protect Your Call Center from this Targeted Phishing Email',
+            description:
+                'Learn how to protect your call center employees from this phishing campaign.',
+            href: '/blog/phishing-email-targeted-at-call-centers',
+            imageUrl:
+                '/blog/protect-your-call-center-from-this-targeted-phishing-email.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 6,
+            title: 'A Guide to Creating and Managing Passwords',
+            description:
+                'Learn the best ways to create and manage your passwords.',
+            href: '/blog/a-guide-to-creating-and-managing-passwords',
+            imageUrl:
+                '/blog/a-guide-to-creating-and-managing-passwords.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+        {
+            id: 7,
+            title: 'Why would a hacker target my business?',
+            description:
+                'Learn why a hacker would target a small business rather than a large enterprise.',
+            href: '/blog/why-would-a-hacker-target-my-business',
+            imageUrl:
+                '/blog/why-would-a-hacker-target-my-business.png',
+            date: 'Mar 16, 2020',
+            datetime: '2020-03-16',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+            },
+        },
+    ]
+
   return (
     <>
       <Head>
@@ -21,297 +157,70 @@ export default function Home() {
         {/*<meta name="viewport" content="width=device-width, initial-scale=1" />*/}
         {/*<link rel="icon" href="/favicon.ico" />*/}
       </Head>
-      <div className="w-full">
-        <NavBar></NavBar>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/protecting-answering-services-from-sms-pumping-attacks" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/protecting-answering-services-from-sms-pumping-attacks.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">Unmasking the Threat of SMS Pumping Attacks</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn how SMS pumping attacks can impact your answering service.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/atsi-and-relay-hawk-partnership-announcement" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/atsi-and-relay-hawk-partnership-announcement.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">ATSI and Relay Hawk Announce a Partnership</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn how ATSI and Relay Hawk's partnership provides comprehensive security solutions tailored to the unique needs of answering services.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/disclosing-security-vulnerabilities-to-answering-service-vendors" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/disclosing-security-vulnerabilities-to-answering-service-vendors.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">Disclosing Security Vulnerabilities to Answering Service Vendors</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn how Relay Hawk discloses software vulnerabilities in TAS vendors' software.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/cybersecurity-insights-from-atsi-2023" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/cybersecurity-insights-from-atsi-2023.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">Navigating Cybersecurity Challenges in Answering Services: Insights from ATSI 2023</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Discover valuable insights into navigating cybersecurity challenges within the answering service industry, as discussed during the 2023 annual ATSI conference.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/zero-trust-architecture-will-replace-vpns-in-tas-software" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/the-future-of-tas-software-does-not-include-vpns.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">The Future of TAS Software Does Not Include VPNs</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn about how you can prepare for the day that will not include VPNs.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/phishing-email-targeted-at-call-centers" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/protect-your-call-center-from-this-targeted-phishing-email.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">Protect Your Call Center from this Targeted Phishing Email</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn how to protect your call center employees from this phishing campaign.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          {/* Blog 2 */}
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/a-guide-to-creating-and-managing-passwords" className={styles.post}>
-                  <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                      <Box sx={{ maxWidth: 800}}>
-                          <Image src={`/blog/a-guide-to-creating-and-managing-passwords.png`} alt="text" layout="responsive" width={0} height={0}/>
-                      </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1">A Guide to Creating and Managing Passwords</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn the best ways to create and manage your passwords.</Typography>
-                      </Box>
-                  </Box>
-              </a>
-          </Box>
-          {/* Blog 1 */}
-          <Box sx={{
-              padding: '5rem',
-              // backgroundColor: '#f5f5f5',
-          }}>
-              <a href="/blog/why-would-a-hacker-target-my-business" className={styles.post}>
-              <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>
-                  <Box sx={{ maxWidth: 800}}>
-                      <Image src={`/blog/why-would-a-hacker-target-my-business.png`} alt="text" layout="responsive" width={0} height={0}/>
-                  </Box>
-                      <Box sx={{
-                          marginTop: '-70px',
-                          width: '65%',
-                          backgroundColor: '#ffffff'
-                      }}>
-                          <Typography variant="h1"> Why would a hacker target my business?</Typography>
-                          <Typography sx={{ paddingTop: '1rem' }}>Learn why a hacker would target a small business rather than a large enterprise.</Typography>
-                      </Box>
-              </Box>
-              </a>
-          </Box>
-          {/* Blog 2 */}
-          {/*<Box sx={{*/}
-          {/*    display: 'flex',*/}
-          {/*    padding: '5rem',*/}
-          {/*    // backgroundColor: '#f5f5f5',*/}
-          {/*}}>*/}
-          {/*    <Box sx={{ maxWidth: '1200px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto' }}>*/}
-          {/*        <Box>*/}
-          {/*            <Image src="/blog/why-would-a-hacker-target-my-business.png" alt="Why would a hacker target my business?" height="609" width="1200" style={{ paddingRight: '20px'}}/>*/}
-          {/*        </Box>*/}
-          {/*        <Box sx={{*/}
-          {/*            marginTop: '-70px',*/}
-          {/*            width: '65%',*/}
-          {/*            backgroundColor: '#ffffff'*/}
-          {/*        }}>*/}
-          {/*            <Typography variant="h1" >Why would a hacker target my business?</Typography>*/}
-          {/*            <Typography sx={{ paddingTop: '1rem' }}>Learn why a hacker would target a small business rather than a large enterprise.</Typography>*/}
-          {/*        </Box>*/}
-          {/*    </Box>*/}
-          {/*</Box>*/}
+      <div>
+          <NavBar />
+      <div className="bg-white py-64px">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <div className="mx-auto max-w-2xl text-center">
+                  <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">The Relay</h2>
+                  <p className="mt-2 text-lg leading-8 text-gray-600">
+                      Learn how to secure your business.
+                  </p>
+              </div>
+              <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+                  {posts.map((post) => (
+                      <article key={post.id} className="flex flex-col items-start justify-between">
+                          <div className="relative w-full">
+                              <img
+                                  src={post.imageUrl}
+                                  alt=""
+                                  className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                              />
+                              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                          </div>
+                          <div className="max-w-xl">
+                              <div className="mt-8 flex items-center gap-x-4 text-xs">
+                                  <time dateTime={post.datetime} className="text-gray-500">
+                                      {post.date}
+                                  </time>
+                                  <a
+                                      href={post.category.href}
+                                      className="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100"
+                                  >
+                                      {post.category.title}
+                                  </a>
+                              </div>
+                              <div className="group relative">
+                                  <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
+                                      <a href={post.href}>
+                                          <span className="absolute inset-0" />
+                                          {post.title}
+                                      </a>
+                                  </h3>
+                                  <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{post.description}</p>
+                              </div>
+                              <div className="relative mt-8 flex items-center gap-x-4">
+                                  <img src={post.author.imageUrl} alt="" className="h-10 w-10 rounded-full bg-gray-100" />
+                                  <div className="text-sm leading-6">
+                                      <p className="font-semibold text-gray-900">
+                                          <a href={post.author.href}>
+                                              <span className="absolute inset-0" />
+                                              {post.author.name}
+                                          </a>
+                                      </p>
+                                      <p className="text-gray-600">{post.author.role}</p>
+                                  </div>
+                              </div>
+                          </div>
+                      </article>
+                  ))}
+              </div>
+          </div>
+      </div>
 
           <Footer />
       </div>
-      {/*<main className={styles.main}>*/}
-      {/*  <div className={styles.description}>*/}
-      {/*    <p>*/}
-      {/*      Get started by editing&nbsp;*/}
-      {/*      <code className={styles.code}>src/pages/index.js</code>*/}
-      {/*    </p>*/}
-      {/*    <div>*/}
-      {/*      <a*/}
-      {/*        href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*        target="_blank"*/}
-      {/*        rel="noopener noreferrer"*/}
-      {/*      >*/}
-      {/*        By{' '}*/}
-      {/*        <Image*/}
-      {/*          src="/vercel.svg"*/}
-      {/*          alt="Vercel Logo"*/}
-      {/*          className={styles.vercelLogo}*/}
-      {/*          width={100}*/}
-      {/*          height={24}*/}
-      {/*          priority*/}
-      {/*        />*/}
-      {/*      </a>*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
 
-      {/*  <div className={styles.center}>*/}
-      {/*    <Image*/}
-      {/*      className={styles.logo}*/}
-      {/*      src="/next.svg"*/}
-      {/*      alt="Next.js Logo"*/}
-      {/*      width={180}*/}
-      {/*      height={37}*/}
-      {/*      priority*/}
-      {/*    />*/}
-      {/*    <div className={styles.thirteen}>*/}
-      {/*      <Image*/}
-      {/*        src="/thirteen.svg"*/}
-      {/*        alt="13"*/}
-      {/*        width={40}*/}
-      {/*        height={31}*/}
-      {/*        priority*/}
-      {/*      />*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-
-      {/*  <div className={styles.grid}>*/}
-      {/*    <a*/}
-      {/*      href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Docs <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Find in-depth information about Next.js features and&nbsp;API.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Learn <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Learn about Next.js in an interactive course with&nbsp;quizzes!*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Templates <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Discover and deploy boilerplate example Next.js&nbsp;projects.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-
-      {/*    <a*/}
-      {/*      href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"*/}
-      {/*      className={styles.card}*/}
-      {/*      target="_blank"*/}
-      {/*      rel="noopener noreferrer"*/}
-      {/*    >*/}
-      {/*      <h2 className={inter.className}>*/}
-      {/*        Deploy <span>-&gt;</span>*/}
-      {/*      </h2>*/}
-      {/*      <p className={inter.className}>*/}
-      {/*        Instantly deploy your Next.js site to a shareable URL*/}
-      {/*        with&nbsp;Vercel.*/}
-      {/*      </p>*/}
-      {/*    </a>*/}
-      {/*  </div>*/}
-      {/*</main>*/}
     </>
   )
 }
