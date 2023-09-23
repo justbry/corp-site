@@ -28,16 +28,7 @@ export default function Home() {
             <h2 className='text-2xl font-semibold text-rh-blue-800'>Cybersecurity pricing for your answering service</h2>
         </div>
           <div className="flex">
-          {/*<Box sx={{*/}
-          {/*    display: 'flex',*/}
-          {/*    paddingTop: '3rem',*/}
-          {/*    paddingBottom: '5rem',*/}
-          {/*    alignItems: 'center',*/}
-          {/*    marginLeft: 'auto',*/}
-          {/*    marginRight: 'auto',*/}
-          {/*}}>*/}
-              <div className="flex flex-col items-left justify-center bg-rh-blue-500 w-[500px] rounded-lg text-white p-8 gap-y-16px">
-              {/*<Chip label="Recommended" color="white" />*/}
+              <div className="flex flex-col items-left justify-center bg-rh-blue-500 rounded-lg text-white p-8 gap-y-16px">
                   <h3 className='text-lg font-semibold text-rh-neutral-200'>TAS Security Starter Package</h3>
                   <p className='text-sm text-rh-neutral-300'>For answering services and call centers without security experts on staff.</p>
                   <p><span className='text-4xl font-bold tracking-tight text-rh-neutral-100'>$500</span><span className='text-rh-neutral-200'>/month</span></p>
