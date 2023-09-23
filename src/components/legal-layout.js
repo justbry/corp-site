@@ -52,7 +52,7 @@ export default function LegalLayout({matterData, children}) {
                         {matterData.title}
                     </div>
                 </div>
-                <div className="max-w-[800px] mx-auto flex flex-col items-center pb-32">
+                <div className="max-w-[800px] mx-auto flex flex-col items-center pb-8px px-8px">
                     { children }
                 </div>
                 <Footer />
