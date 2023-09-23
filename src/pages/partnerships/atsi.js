@@ -178,6 +178,7 @@ export default function Home() {
       <Head>
         <title>Association of Teleservices International, Inc. (ATSI) Conference 2023 | Relay Hawk</title>
           <link rel="canonical" href="https://www.relayhawk.com/partnerships/atsi" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="title" property="og:title" content="ATSI and Relay Hawk's Partnership" />
           <meta name="description" property="og:description" content="ATSI and Relay Hawk have partnered to provide a cybersecurity product tailored for answering services." />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/partnerships/atsi" />
@@ -191,11 +192,7 @@ export default function Home() {
           <meta name="twitter:description" content="ATSI and Relay Hawk have partnered to provide a cybersecurity product tailored for answering services." />
           <meta name="twitter:image" content="https://www.relayhawk.com/images/atsi_relayhawk_partnership.png" />
       </Head>
-      <Box sx={{
-          display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto auto 10rem',
-          alignItems: 'center'
-      }} >
+      <div className="w-full">
         <NavBar></NavBar>
         {/*  Contact section */}
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}} >
@@ -276,7 +273,7 @@ export default function Home() {
           <SectionProtect />
 
           <Footer />
-      </Box>
+      </div>
     </>
   )
 }
