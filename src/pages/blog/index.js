@@ -1,12 +1,6 @@
 import Head from 'next/head'
-import Image from 'next/image'
-import styles from '@/styles/Blog.module.css'
-import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Button, Typography} from "@mui/material";
-import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
-import BlogImage from "public/blog/why-would-a-hacker-target-my-business.png"
 import * as React from "react";
 
 
@@ -20,15 +14,15 @@ export default function Home() {
                 'Learn how SMS pumping attacks can impact your answering service.',
             imageUrl:
                 '/blog/protecting-answering-services-from-sms-pumping-attacks.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Aug 17, 2023',
+            datetime: '2023-08-17',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -39,15 +33,15 @@ export default function Home() {
                 'Learn how ATSI and Relay Hawk\'s partnership provides comprehensive security solutions tailored to the unique needs of answering services.',
             imageUrl:
                 '/blog/atsi-and-relay-hawk-partnership-announcement.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Aug 1, 2023',
+            datetime: '2023-08-01',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -58,15 +52,15 @@ export default function Home() {
             href: '/blog/disclosing-security-vulnerabilities-to-answering-service-vendors',
             imageUrl:
                 '/blog/disclosing-security-vulnerabilities-to-answering-service-vendors.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Jul 18, 2023',
+            datetime: '2023-07-18',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -77,15 +71,15 @@ export default function Home() {
             href: '/blog/cybersecurity-insights-from-atsi-2023',
             imageUrl:
                 '/blog/cybersecurity-insights-from-atsi-2023.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Jun 28, 2023',
+            datetime: '2023-06-28',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -96,15 +90,15 @@ export default function Home() {
             href: '/blog/phishing-email-targeted-at-call-centers',
             imageUrl:
                 '/blog/protect-your-call-center-from-this-targeted-phishing-email.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Apr 12, 2023',
+            datetime: '2023-04-12',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -115,15 +109,15 @@ export default function Home() {
             href: '/blog/a-guide-to-creating-and-managing-passwords',
             imageUrl:
                 '/blog/a-guide-to-creating-and-managing-passwords.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Mar 27, 2023',
+            datetime: '2023-03-27',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
         {
@@ -134,15 +128,15 @@ export default function Home() {
             href: '/blog/why-would-a-hacker-target-my-business',
             imageUrl:
                 '/blog/why-would-a-hacker-target-my-business.png',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
+            date: 'Nov 8, 2022',
+            datetime: '2022-11-08',
             category: { },
             author: {
                 name: 'Justin Massey',
                 role: 'Founder',
                 href: '#',
                 imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+                    '/images/justinmassey.jpg',
             },
         },
     ]
@@ -171,12 +165,14 @@ export default function Home() {
                   {posts.map((post) => (
                       <article key={post.id} className="flex flex-col items-start justify-between">
                           <div className="relative w-full">
-                              <img
-                                  src={post.imageUrl}
-                                  alt=""
-                                  className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                              />
-                              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                              <a href={post.href}>
+                                  <img
+                                      src={post.imageUrl}
+                                      alt=""
+                                      className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                                  />
+                                  <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                              </a>
                           </div>
                           <div className="max-w-xl">
                               <div className="mt-8 flex items-center gap-x-4 text-xs">
@@ -203,10 +199,10 @@ export default function Home() {
                                   <img src={post.author.imageUrl} alt="" className="h-10 w-10 rounded-full bg-gray-100" />
                                   <div className="text-sm leading-6">
                                       <p className="font-semibold text-gray-900">
-                                          <a href={post.author.href}>
+                                          {/*<a href={post.author.href}>*/}
                                               <span className="absolute inset-0" />
                                               {post.author.name}
-                                          </a>
+                                          {/*</a>*/}
                                       </p>
                                       <p className="text-gray-600">{post.author.role}</p>
                                   </div>
