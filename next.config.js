@@ -56,6 +56,11 @@ module.exports = {
         destination: '/events/atsi-2023',
         permanent: false,
       },
+      {
+        source: '/gltsa',
+        destination: '/events/gltsa-2023',
+        permanent: false,
+      },
     ]
   },
 };
