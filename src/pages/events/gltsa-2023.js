@@ -12,38 +12,6 @@ import RHButton from "@/components/button"
 import {useForm} from "react-hook-form";
 import Link from 'next/link';
 
-// function LetsTalk(){
-//     return (
-//         <Box className=" flex flex-col justify-start items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
-//             <div className="relative w-[100%]">
-//                 <label htmlFor="email"
-//                        className="absolute -top-2 left-2 inline-block bg-rh-neutral-900 px-1 text-xs font-medium text-white">E-mail</label>
-//                 <input type="text" name="email" id="email"
-//                        className="block w-full rounded-md border-0 py-1.5 text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-sm sm:leading-6 bg-rh-neutral-900"
-//                        placeholder="user@contoso.com"
-//                        {...register("email", {
-//                            required: true,
-//                            pattern: {
-//                                value: /\S+@\S+\.\S+/,
-//                                message: "This does not look like a valid email address."
-//                            }
-//                        })}
-//                 />
-//                 {errors.email &&
-//                     <div className=" text-rh-red-200">
-//                         {errors.email.message}
-//                     </div>
-//                 }
-//             </div>
-//             <Button
-//                 type="submit"
-//             >
-//                 Let's Talk
-//             </Button>
-//         </Box>
-//     )
-// }
-
 function LetsTalk(props) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
@@ -210,7 +178,7 @@ export default function Home() {
                             Want more information?<br />Book a meeting now.
                         </button>
                     </Link>
-                    <Link href="https://buy.stripe.com/14kbLi4bhc903mg4gjprefilled_promo_code=GLTSA2023">
+                    <Link href="https://buy.stripe.com/14kbLi4bhc903mg4gj?prefilled_promo_code=GLTSA2023">
                         <button
                             // className=" bg-rh-green-600 shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_1px_3px_hsla(0,0%,0%,0.2)]"
                             className="rounded-md bg-rh-blue-500
