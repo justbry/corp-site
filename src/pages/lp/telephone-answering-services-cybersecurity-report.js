@@ -17,11 +17,6 @@ function LetsTalk(props) {
 
     const onSubmit = async (data) => {
         try {
-            // Add your form submission logic here
-            // Example: You can send the form data to HubSpot
-            // await sendFormToHubSpot(data);
-
-            // Set submitted to true
             setSubmitted(true);
         } catch (error) {
             console.error(error);
@@ -72,64 +67,6 @@ function LetsTalk(props) {
     }
 }
 
-// function LetsTalk(props) {
-//     const [submitted, setSubmitted] = React.useState(false);
-//     const { register, handleSubmit, formState: { errors }, reset } = useForm();
-//
-//     function onSubmit() {
-//         setSubmitted(true)
-//     }
-//     if (submitted) {
-//         return (
-//             <div className="text-rh-neutral-900 text-center">
-//                 Thank you for requesting the report! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
-//             </div>
-//         )
-//     } else {
-//         return (
-//             <Box className=" flex flex-row justify-center items-start gap-2 w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
-//                 <div className="relative w-[300px]">
-//                     <label htmlFor="email"
-//                            className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
-//                         E-mail
-//                     </label>
-//                     <input type="text" name="email" id="email"
-//                            className="block w-full rounded-md border-0 py-12px text-rh-neutral-900 h-48px
-//                            sm:text-sm
-//                            sm:leading-6 bg-white
-//                            shadow-sm
-//                            ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400
-//                            placeholder:text-rh-neutral-400"
-//                            placeholder="your.name@answeringservice.com"
-//                            {...register("email", {
-//                                    required: true,
-//                                    pattern: {
-//                                        value: /\S+@\S+\.\S+/,
-//                                        message: "This does not look like a valid email address."
-//                                    }
-//                                }
-//                            )}
-//                     />
-//                     {errors.email &&
-//                         <div className=" text-rh-red-200">
-//                             {errors.email.message}
-//                         </div>
-//                     }
-//                 </div>
-//                 <button type="submit"
-//                         className="rounded-md bg-rh-blue-500 px-16px py-12px
-//                         text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600
-//                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-//                         focus-visible:outline-rh-blue-500
-//                         h-48px
-//                         ">
-//                     Request the Report
-//                 </button>
-//             </Box>
-//         )
-//     }
-// }
-
 function ValueProp(props){
     return (
         <Box>
@@ -165,7 +102,7 @@ export default function Home() {
           <meta name="description" property="og:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />
           <meta name="url" property="og:url" content="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />
           {/* todo: add image*/}
-          {/*<meta name="image" propergty="og:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />*/}
+          <meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
@@ -174,7 +111,7 @@ export default function Home() {
           <meta name="twitter:title" content="2023 Answering Service Cybersecurity Report by Relay Hawk" />
           <meta name="twitter:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />
           {/* todo: add image*/}
-          <meta name="twitter:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />
+          <meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
       </Head>
       <div>
         <NavBar></NavBar>
@@ -185,7 +122,6 @@ export default function Home() {
             <div className="flex flex-col items-center pt-128px pb-128px max-w-screen-lg gap-32px px-12px">
                 <h1 className="text-5xl font-bold tracking-tight text-rh-neutral-900 sm:text-5xl text-center">Relay Hawk's 2023 Answering Service Cybersecurity Report</h1>
                 <p className="text-2xl leading-8 text-rh-neutral-800 text-center">See how your answering service compares to the rest of the industry.</p>
-                {/*<Typography variant="h2" textAlign="center">See how your answering service compares to the rest of the industry.</Typography>*/}
                 <LetsTalk />
             </div>
             {/*</Box>*/}
@@ -204,18 +140,9 @@ export default function Home() {
                           ))}
                       </dl>
                   </div>
-                  {/*<Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>*/}
-                  {/*<Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>*/}
-                  {/*    <Typography sx={{ fontSize: 30, fontWeight: 400 }}>We're here to help you with:</Typography>*/}
-                  {/*    <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />*/}
-                  {/*    <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />*/}
-                  {/*    <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />*/}
-                  {/*    <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />*/}
-                  {/*</Box>*/}
-                  {/*<Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>*/}
+
               </Box>
           </Box>
-          {/*  partner section */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                   maxWidth: '800px', gap: '24px'}}>
