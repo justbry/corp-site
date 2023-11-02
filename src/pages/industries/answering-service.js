@@ -108,11 +108,6 @@ export default function Home() {
           <meta name="twitter:description" content="Read how Relay Hawk secures answering services" />
           <meta name="twitter:image" content="https://www.relayhawk.com/images/industry-answering-service.png" />
       </Head>
-      <Box sx={{
-          display: 'grid',
-          gridTemplateRows: '5rem auto auto auto auto auto 10rem',
-          alignItems: 'center'
-      }} >
         <NavBar></NavBar>
         {/*  Contact section */}
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
@@ -208,7 +203,6 @@ export default function Home() {
 
 
           <Footer />
-      </Box>
     </>
   )
 }
