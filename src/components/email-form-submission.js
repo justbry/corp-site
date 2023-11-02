@@ -1,8 +1,7 @@
 import * as React from "react";
 import {useForm} from "react-hook-form";
-import Box from "@mui/material/Box";
 
-export default function EmailFormSubmission(props) {
+export default function EmailFormSubmission({ children = "Learn More" }) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
@@ -53,7 +52,7 @@ export default function EmailFormSubmission(props) {
                         focus-visible:outline-rh-blue-500
                         h-48px w-full md:w-[150px]
                         ">
-                    Learn More
+                    {children}
                 </button>
             </div>
         )
