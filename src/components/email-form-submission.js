@@ -1,8 +1,7 @@
 import * as React from "react";
 import {useForm} from "react-hook-form";
-import Box from "@mui/material/Box";
 
-export default function EmailFormSubmission(props) {
+export default function EmailFormSubmission({ children = "Learn More" }) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
@@ -17,7 +16,9 @@ export default function EmailFormSubmission(props) {
         )
     } else {
         return (
-            <div className="flex flex-col w-full md:flex-row justify-center gap-16px" onSubmit={handleSubmit(onSubmit)}>
+            <div>
+            <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="flex flex-col w-full md:flex-row justify-center gap-16px">
                 <div className="relative md:w-[300px] md:min-w-[300px]">
                     <label htmlFor="email"
                            className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
@@ -53,8 +54,10 @@ export default function EmailFormSubmission(props) {
                         focus-visible:outline-rh-blue-500
                         h-48px w-full md:w-[150px]
                         ">
-                    Learn More
+                    {children}
                 </button>
+            </div>
+            </form>
             </div>
         )
     }
