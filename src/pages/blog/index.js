@@ -7,6 +7,25 @@ import * as React from "react";
 export default function Home() {
     const posts = [
         {
+            id: 8,
+            title: 'Relay Hawk Joins TinySeed’s Fall 2023 Accelerator Program',
+            href: '/blog/tiny-seed-fall-2023-accelerator-program',
+            description:
+                'Learn about Relay Hawk\'s acceptance to the TinySeed Accelerator Program.',
+            imageUrl:
+                '/blog/tiny-seed-fall-2023-accelerator-program.png',
+            date: 'Nov 6, 2023',
+            datetime: '2023-11-06',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    '/images/justinmassey.jpg',
+            },
+        },
+        {
             id: 1,
             title: 'Unmasking the Threat of SMS Pumping Attacks',
             href: '/blog/protecting-answering-services-from-sms-pumping-attacks',
