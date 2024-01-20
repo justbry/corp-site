@@ -120,26 +120,29 @@ export default function Home() {
               </div>
             </section>
           </div>
-          <Recommendations
-              recommendations={response.recommendations}
-          />
-          <div className="max-w-[1200px] flex flex-col gap-24px w-full">
-                  <CheckCardDetail
-                      CheckType="SPF"
-                      ResultObject={response.SPF}
-                      Button="Read more about SPF on our blog"
+            <div className="p-8 sm:p-9 md:p-7 xl:p-9 w-full flex flex-col justify-center items-center gap-32px">
+                  <Recommendations
+                      recommendations={response.recommendations}
                   />
-                  <CheckCardDetail
-                      CheckType="DKIM"
-                      ResultObject={response.DKIM}
-                      Button="Read more about DKIM on our blog"
-                  />
-                  <CheckCardDetail
-                      CheckType="DMARC"
-                      ResultObject={response.DMARC}
-                      Button="Read more about DMARC on our blog"
-                  />
-          </div>
+                <div className="max-w-[1200px] flex flex-col gap-24px w-full">
+                    <CheckCardDetail
+                        CheckType="SPF"
+                        ResultObject={response.SPF}
+                        Button="Read more about SPF on our blog"
+                    />
+                    <CheckCardDetail
+                        CheckType="DKIM"
+                        ResultObject={response.DKIM}
+                        Button="Read more about DKIM on our blog"
+                    />
+                    <CheckCardDetail
+                        CheckType="DMARC"
+                        ResultObject={response.DMARC}
+                        Button="Read more about DMARC on our blog"
+                    />
+                </div>
+            </div>
+
         </div>
           <div className="w-full flex items-center justify-center">
               <div className="max-w-[1200px] w-full">
