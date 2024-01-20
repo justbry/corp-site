@@ -1,14 +1,14 @@
 import React from "react";
 import StatusIcon from "@/pages/tools/components/StatusIcon";
+import CheckCardDetailContent from "@/pages/tools/components/CheckCardDetailContent";
 
-const CheckCardHighLevel = ({
+const CheckCardDetail = ({
                         Button,
-                        Status,
+                        ResultObject,
                         CheckType,
-                        titleHref,
                         btnHref,
                     }) => {
-    const bgColorClass = Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
+    const bgColorClass = ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
 
     return (
         <>
@@ -17,18 +17,15 @@ const CheckCardHighLevel = ({
                 <div className={`w-[250px] ${bgColorClass} justify-center items-center gap-2.5 inline-flex `}>
                     <div className="justify-center items-center gap-2.5 inline-flex">
                         <div className="justify-center items-center flex text-white h-[100px]">
-                            <StatusIcon Status={Status} />
-
+                            <StatusIcon Status={ResultObject.result} />
                         </div>
                     </div>
                 </div>
                 <div className="p-8 sm:p-9 md:p-7 xl:p-9">
-                    <h3 className="text-xl font-semibold">
+                    <h3 className="text-xl font-semibold text-color-900">
                         {CheckType}
                     </h3>
-                    <p className="mb-7 text-base leading-relaxed text-body-color dark:text-dark-6">
-                        Your email {Status}ed the {CheckType} checks.
-                    </p>
+                    <CheckCardDetailContent CheckType={CheckType} ResultObject={ResultObject} />
 
                     {Button && (
                         <a
@@ -45,4 +42,4 @@ const CheckCardHighLevel = ({
     );
 };
 
-export default CheckCardHighLevel;
+export default CheckCardDetail;

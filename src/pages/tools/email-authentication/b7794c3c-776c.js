@@ -126,17 +126,17 @@ export default function Home() {
           <div className="max-w-[1200px] flex flex-col gap-24px w-full">
                   <CheckCardDetail
                       CheckType="SPF"
-                      Status={response.SPF.result}
+                      ResultObject={response.SPF}
                       Button="Read more about SPF on our blog"
                   />
                   <CheckCardDetail
                       CheckType="DKIM"
-                      Status={response.DKIM.result}
+                      ResultObject={response.DKIM}
                       Button="Read more about DKIM on our blog"
                   />
                   <CheckCardDetail
                       CheckType="DMARC"
-                      Status={response.DMARC.result}
+                      ResultObject={response.DMARC}
                       Button="Read more about DMARC on our blog"
                   />
           </div>

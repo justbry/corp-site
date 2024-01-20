@@ -5,7 +5,6 @@ const CheckCardHighLevel = ({
                         Button,
                         Status,
                         CheckType,
-                        titleHref,
                         btnHref,
                     }) => {
     const bgColorClass = Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
