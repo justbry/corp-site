@@ -49,10 +49,29 @@ const AccordionItem = ({ header, text }) => {
 };
 
 export default function Home() {
-  const recommendations = [
-      "one",
-      "two",
-      ]
+    const response = {
+        "status": "complete",
+        "SPF": {
+            "result": "pass",
+            "source_ip": "1.2.3.4",
+            "reason": null,
+        },
+        "DKIM": {
+            "result": "fail",
+            "selector": "s1",
+            "reason": null,
+        },
+        "DMARC": {
+            "result": "pass",
+            "policy": "none",
+            "reason": null,
+        },
+        "recommendations": [
+            "one",
+            "two",
+            "three"
+        ]
+    }
 
   return (
     <>
@@ -84,17 +103,17 @@ export default function Home() {
                 <div className="grid gap-24px sm:grid-cols-1 lg:grid-cols-3 ">
                   <CheckCardHighLevel
                       CheckType="SPF"
-                      Status="pass"
+                      Status={response.SPF.result}
                       Button="View Details"
                   />
                   <CheckCardHighLevel
                       CheckType="DKIM"
-                      Status="pass"
+                      Status={response.DKIM.result}
                       Button="View Details"
                   />
                   <CheckCardHighLevel
                       CheckType="DMARC"
-                      Status="pass"
+                      Status={response.DMARC.result}
                       Button="View Details"
                   />
                 </div>
@@ -102,22 +121,22 @@ export default function Home() {
             </section>
           </div>
           <Recommendations
-              recommendations={recommendations}
+              recommendations={response.recommendations}
           />
           <div className="max-w-[1200px] flex flex-col gap-24px w-full">
                   <CheckCardDetail
                       CheckType="SPF"
-                      Status="pass"
+                      Status={response.SPF.result}
                       Button="Read more about SPF on our blog"
                   />
                   <CheckCardDetail
                       CheckType="DKIM"
-                      Status="pass"
+                      Status={response.DKIM.result}
                       Button="Read more about DKIM on our blog"
                   />
                   <CheckCardDetail
                       CheckType="DMARC"
-                      Status="pass"
+                      Status={response.DMARC.result}
                       Button="Read more about DMARC on our blog"
                   />
           </div>
