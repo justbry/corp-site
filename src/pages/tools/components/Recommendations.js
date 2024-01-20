@@ -23,4 +23,8 @@ const Recommendations = ({
     );
 };
 
+Recommendations.defaultProps = {
+    recommendations: [], // Provide a default empty array
+};
+
 export default Recommendations;
