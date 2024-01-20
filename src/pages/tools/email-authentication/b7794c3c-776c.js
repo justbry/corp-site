@@ -96,7 +96,7 @@ export default function Home() {
       <div>
         <NavBar></NavBar>
         {/* center all content */}
-        <div className="w-full flex items-center justify-center flex-col py-64px gap-32px">
+        <div className="p-8 sm:p-9 md:p-7 xl:p-9 w-full flex items-center justify-center flex-col py-64px gap-32px">
           <div className="max-w-[1000px] flex-col items-center justify-center items-start gap-24px inline-flex mx-auto">
             <section className="bg-gray-2 dark:bg-dark">
               <div className="container">
@@ -120,7 +120,6 @@ export default function Home() {
               </div>
             </section>
           </div>
-            <div className="p-8 sm:p-9 md:p-7 xl:p-9 w-full flex flex-col justify-center items-center gap-32px">
                   <Recommendations
                       recommendations={response.recommendations}
                   />
@@ -141,8 +140,6 @@ export default function Home() {
                         Button="Read more about DMARC on our blog"
                     />
                 </div>
-            </div>
-
         </div>
           <div className="w-full flex items-center justify-center">
               <div className="max-w-[1200px] w-full">

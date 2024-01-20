@@ -30,7 +30,7 @@ const CheckCardHighLevel = ({
                     {Button && (
                         <a
                             href={btnHref ? btnHref : "#"}
-                            className="inline-block rounded-full border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:border-primary hover:bg-primary hover:text-white dark:border-dark-3 dark:text-dark-6"
+                            className="inline-block rounded-md border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6"
                         >
                             {Button}
                         </a>

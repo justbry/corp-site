@@ -26,15 +26,21 @@ const CheckCardDetail = ({
                         {CheckType}
                     </h3>
                     <CheckCardDetailContent CheckType={CheckType} ResultObject={ResultObject} />
+                    <div className="py-8px">
 
-                    {Button && (
-                        <a
-                            href={btnHref ? btnHref : "#"}
-                            className="inline-block rounded-full border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:border-primary hover:bg-primary hover:text-white dark:border-dark-3 dark:text-dark-6"
-                        >
-                            {Button}
-                        </a>
-                    )}
+                        {Button && (
+                            <a
+                                href={btnHref ? btnHref : "#"}
+                                className="inline-block rounded-md border border-gray-3 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6
+                                            px-2 py-2 // Base
+                                            sm:px-4 sm:py-2  // Small screens (e.g., smartphones)
+                                            lg:px-5 lg:py-3  // Large screens (e.g., laptops/desktops)
+                                            "
+                            >
+                                {Button}
+                            </a>
+                        )}
+                    </div>
                 </div>
             </div>
             {/*  */}
