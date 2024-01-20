@@ -38,11 +38,11 @@ function SeeResults(props) {
         );
     } else {
         return (
-            <form name="2023TASCyberSecurityReport" className="flex flex-row justify-center items-start gap-2 w-full" onSubmit={handleSubmit(onSubmit)}>
+            <form name="2023TASCyberSecurityReport" className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full" onSubmit={handleSubmit(onSubmit)}>
                 <CopyInputField />
                 <button
                     type="submit"
-                    className="rounded-md bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
+                    className="rounded-md w-full sm:w-[200px] bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
                 >
                     See Results
                 </button>
@@ -88,7 +88,7 @@ class CopyInputField extends React.Component {
 
     render() {
         return (
-            <div className="relative  w-1/2 max-w-[300px]">
+            <div className="relative w-full sm:w-[200px] sm:w-1/2 sm:max-w-[300px]">
                     <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
                         Send an email to this address
                     </label>
@@ -140,9 +140,8 @@ export default function Home() {
       </Head>
       <div>
         <NavBar></NavBar>
-        {/*  Contact section */}
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-            <div className="flex flex-col items-center pt-128px pb-128px max-w-screen-lg gap-32px px-12px">
+            <div className="flex flex-col items-center pb-[110px] pt-32px md:pt-[150px] lg:pt-[180px] max-w-screen-lg gap-32px px-12px">
                 <h1 className="text-5xl font-bold tracking-tight text-rh-blue-900 sm:text-5xl text-center">Identify email authentication issues in under two minutes</h1>
                 <h2 className="text-2xl leading-8 text-rh-blue-800 text-center">Detect email authentication issues with SPF, DKIM, and DMARC and determine whether you pass or fail three simple checks.</h2>
                 <SeeResults />
