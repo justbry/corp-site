@@ -9,13 +9,6 @@ const CheckCardDetail = ({
                         CheckType,
                         btnHref,
                     }) => {
-    ResultObject.defaultProps = {
-            "result": "pass",
-            "source_ip": "1.2.3.4",
-            "reason": null,
-            "selector": "s1",
-            "policy": "none",
-    };
     const bgColorClass = ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
 
     return (
@@ -54,6 +47,16 @@ const CheckCardDetail = ({
             {/*  */}
         </>
     );
+};
+
+CheckCardDetail.defaultProps = {
+    ResultObject: {
+        "result": "pass",
+        "source_ip": "1.2.3.4",
+        "reason": null,
+        "selector": "s1",
+        "policy": "none",
+    }
 };
 
 export default CheckCardDetail;
