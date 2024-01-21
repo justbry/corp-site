@@ -43,7 +43,6 @@ const CheckCardHighLevel = ({
 
                     {Button && (
                         <button
-                            // href={`#${anchorId}`}
                             className="inline-block rounded-md border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6 anchor-link"
                             onClick={handleButtonClick}
                         >
@@ -56,5 +55,9 @@ const CheckCardHighLevel = ({
         </>
     );
 };
+
+CheckCardHighLevel.defaultProps = {
+    CheckType: "",
+}
 
 export default CheckCardHighLevel;
