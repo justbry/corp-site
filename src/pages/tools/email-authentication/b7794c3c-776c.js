@@ -1,16 +1,7 @@
 import Head from 'next/head'
-import Image from 'next/image'
-import styles from '@/styles/Home.module.css'
-import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Button, TextField, Typography} from "@mui/material";
-import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
 import * as React from "react";
-import CheckIcon from '@mui/icons-material/Check';
-import FileCopyIcon from '@mui/icons-material/FileCopy';
-import Link from "@mui/material/Link";
-import {useForm} from "react-hook-form";
 import CheckCardHighLevel from "@/pages/tools/components/CheckCardHighLevel";
 import Recommendations from "@/pages/tools/components/Recommendations";
 import CheckCardDetail from "@/pages/tools/components/CheckCardDetail";

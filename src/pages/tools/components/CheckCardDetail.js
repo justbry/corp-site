@@ -10,11 +10,12 @@ const CheckCardDetail = ({
                         btnHref,
                     }) => {
     const bgColorClass = ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
+    const anchorId = `check-card-${CheckType.toLowerCase()}`;
 
     return (
         <>
             {/* todo: figure out why shadow isn't working*/}
-            <div className="w-full overflow-hidden rounded-lg bg-rh-neutral-200 shadow-1 flex flex-row">
+            <div id={anchorId} className="w-full overflow-hidden rounded-lg bg-rh-neutral-200 shadow-1 flex flex-row">
                 <div className={`w-[250px] ${bgColorClass} justify-center items-center gap-2.5 inline-flex `}>
                     <div className="justify-center items-center gap-2.5 inline-flex">
                         <div className="justify-center items-center flex text-white h-[100px]">
@@ -56,7 +57,8 @@ CheckCardDetail.defaultProps = {
         "reason": null,
         "selector": "s1",
         "policy": "none",
-    }
+    },
+    CheckType: "",
 };
 
 export default CheckCardDetail;

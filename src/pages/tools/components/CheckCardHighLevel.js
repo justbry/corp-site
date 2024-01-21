@@ -1,13 +1,27 @@
-import React from "react";
+import React, { useEffect } from "react";
 import StatusIcon from "@/pages/tools/components/StatusIcon";
 
 const CheckCardHighLevel = ({
                         Button,
                         Status,
                         CheckType,
-                        btnHref,
                     }) => {
     const bgColorClass = Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
+    const anchorId = `check-card-${CheckType.toLowerCase()}`;
+
+    const handleButtonClick = () => {
+        const targetElement = document.getElementById(anchorId);
+        if (targetElement) {
+            const offset = 80; // Adjust for the height of your sticky navigation bar
+
+            // Scroll to the target element with an offset
+            window.scrollTo({
+                top: targetElement.offsetTop - offset,
+                behavior: 'smooth', // Optional: Add smooth scrolling effect
+            });
+        }
+    };
+
 
     return (
         <>
@@ -28,12 +42,13 @@ const CheckCardHighLevel = ({
                     </p>
 
                     {Button && (
-                        <a
-                            href={btnHref ? btnHref : "#"}
-                            className="inline-block rounded-md border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6"
+                        <button
+                            // href={`#${anchorId}`}
+                            className="inline-block rounded-md border border-gray-3 px-7 py-2 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6 anchor-link"
+                            onClick={handleButtonClick}
                         >
                             {Button}
-                        </a>
+                        </button>
                     )}
                 </div>
             </div>

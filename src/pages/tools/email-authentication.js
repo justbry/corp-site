@@ -6,11 +6,12 @@ import NavBar from "@/components/navbar";
 import {Button, TextField, Typography} from "@mui/material";
 import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
-import * as React from "react";
+import React, { useRef } from 'react'
 import CheckIcon from '@mui/icons-material/Check';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
 import Link from "@mui/material/Link";
-import {useForm} from "react-hook-form";
+import {useForm} from "react-hook-form";;
+
 
 function SeeResults(props) {
     const [submitted, setSubmitted] = React.useState(false);
@@ -38,15 +39,15 @@ function SeeResults(props) {
         );
     } else {
         return (
-            <form name="2023TASCyberSecurityReport" className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full" onSubmit={handleSubmit(onSubmit)}>
+            <div className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full">
                 <CopyInputField />
                 <button
-                    type="submit"
                     className="rounded-md w-full sm:w-[200px] bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
+                    onClick={() => handleSubmit(onSubmit)()}
                 >
                     See Results
                 </button>
-            </form>
+            </div>
         );
     }
 }
@@ -71,46 +72,57 @@ function CheckItem({children}){
     )
 }
 
-class CopyInputField extends React.Component {
-    constructor(props) {
-        super(props);
-        this.inputField = React.createRef();
-    }
+const CopyInputField = () => {
+    const inputField = useRef(null);
 
-    copyPlaceholderTextToClipboard() {
-        if (this.inputField.current) {
-            this.inputField.current.select();
-            document.execCommand('copy');
-            window.getSelection().removeAllRanges();
-            alert('Email copied to clipboard');
+    const copyPlaceholderTextToClipboard = () => {
+        if (inputField.current) {
+            const textToCopy = inputField.current.value;
+
+            // Create a temporary input element, set its value to the text to copy, and select it
+            const tempInput = document.createElement('input');
+            document.body.appendChild(tempInput);
+            tempInput.value = textToCopy;
+            tempInput.select();
+
+            try {
+                // Execute the copy command
+                document.execCommand('copy');
+                alert('Email copied to clipboard');
+            } catch (err) {
+                console.error('Error copying text to clipboard:', err);
+                alert('Failed to copy email to clipboard');
+            } finally {
+                // Clean up and remove the temporary input element
+                document.body.removeChild(tempInput);
+            }
         }
-    }
+    };
 
-    render() {
-        return (
-            <div className="relative w-full sm:w-[200px] sm:w-1/2 sm:max-w-[300px]">
-                    <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
-                        Send an email to this address
-                    </label>
-                <input
-                    type="text"
-                    name="email"
-                    id="email"
-                    className="block w-full rounded-md border-0 py-3 text-rh-neutral-900 placeholder:text-rh-blue-500 h-12 sm:text-sm sm:leading-6 bg-white shadow-sm ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 placeholder:text-rh-neutral-400"
-                    placeholder="b7794c3c-776c@test.relayhawk.com"
-                    ref={this.inputField}
-                    readOnly
-                />
-                <span
-                    className="absolute right-0 top-0 h-full flex items-center pr-2 cursor-pointer text-rh-blue-500 hover:text-blue-600" // Apply text-rh-blue-500 color here
-                    onClick={() => this.copyPlaceholderTextToClipboard()}
-                >
-                    <FileCopyIcon />
-                </span>
-            </div>
-        );
-    }
-}
+    return (
+        <div className="relative w-full sm:max-w-[300px]">
+            <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
+                Send an email to this address
+            </label>
+            <input
+                type="text"
+                name="email-authentication-address"
+                id="email-authentication-address"
+                className="block w-full rounded-md border-0 py-3 pr-10 text-rh-neutral-900 placeholder:text-rh-blue-500 h-12 sm:text-sm sm:leading-6 bg-white shadow-sm ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 placeholder:text-rh-neutral-400"
+                // value="b7794c3c-776c@test.relayhawk.com"
+                value="b7794c3c-776c@test.relayhawk.com"
+                ref={inputField}
+                readOnly
+            />
+            <span
+                className="absolute right-0 top-0 h-full flex items-center pr-2 cursor-pointer text-rh-blue-500 hover:text-blue-600"
+                onClick={copyPlaceholderTextToClipboard}
+            >
+                <FileCopyIcon />
+            </span>
+        </div>
+    );
+};
 
 export default function Home() {
     const stats = [
