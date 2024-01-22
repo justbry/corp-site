@@ -42,7 +42,7 @@ const AccordionItem = ({ header, text }) => {
 
 export default function Home() {
     const router = useRouter();
-    const { email } = router.query;
+    const { email: emailPrefix } = router.query;
     const [response, setResponse] = useState({
         "status": "complete",
         "SPF": {
@@ -73,7 +73,7 @@ export default function Home() {
         let retryTimer;
 
         const fetchData = () => {
-            fetch(`https://7qjokuwqg2.execute-api.us-east-1.amazonaws.com/dev/${email}`)
+            fetch(`https://7qjokuwqg2.execute-api.us-east-1.amazonaws.com/dev/${emailPrefix}`)
                 .then((r) => {
                     if (!r.ok) {
                         throw new Error('Network response was not ok');
@@ -92,7 +92,7 @@ export default function Home() {
                 });
         };
 
-        if (email) {
+        if (emailPrefix) {
             fetchData();
         }
 
@@ -101,31 +101,7 @@ export default function Home() {
             // Clear the retry timer if the component unmounts
             clearTimeout(retryTimer);
         };
-    }, [email]); // Watch for changes in 'email'
-
-    // const response = {
-    //     "status": "complete",
-    //     "SPF": {
-    //         "result": "pass",
-    //         "source_ip": "1.2.3.4",
-    //         "reason": null,
-    //     },
-    //     "DKIM": {
-    //         "result": "fail",
-    //         "selector": "s1",
-    //         "reason": null,
-    //     },
-    //     "DMARC": {
-    //         "result": "pass",
-    //         "policy": "none",
-    //         "reason": null,
-    //     },
-    //     "recommendations": [
-    //         "one",
-    //         "two",
-    //         "three"
-    //     ]
-    // }
+    }, [emailPrefix]); // Watch for changes in 'email'
 
   return (
     <>
@@ -159,16 +135,19 @@ export default function Home() {
                       CheckType="SPF"
                       Status={response.SPF.result}
                       Button="View Details"
+                      EmailPrefix={emailPrefix}
                   />
                   <CheckCardHighLevel
                       CheckType="DKIM"
                       Status={response.DKIM.result}
                       Button="View Details"
+                      EmailPrefix={emailPrefix}
                   />
                   <CheckCardHighLevel
                       CheckType="DMARC"
                       Status={response.DMARC.result}
                       Button="View Details"
+                      EmailPrefix={emailPrefix}
                   />
                 </div>
               </div>

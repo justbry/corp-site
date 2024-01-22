@@ -5,6 +5,7 @@ const CheckCardHighLevel = ({
                         Button,
                         Status,
                         CheckType,
+                        EmailPrefix,
                     }) => {
     const bgColorClass = Status === "loading" ? "bg-rh-blue-500" : Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
@@ -38,7 +39,10 @@ const CheckCardHighLevel = ({
                         {CheckType}
                     </h3>
                     <p className="mb-7 text-base leading-relaxed text-body-color dark:text-dark-6">
-                        Your email {Status}ed the {CheckType} check.
+                        {Status === "loading"
+                            ? `${EmailPrefix}@ismyemailauthenticated.com is waiting to receive an email.`
+                            : `Your email ${Status}ed the ${CheckType} check.`
+                        }
                     </p>
 
                     {Button && (
