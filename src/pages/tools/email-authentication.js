@@ -172,41 +172,6 @@ export default function Home() {
                 <SeeResults />
             </div>
         </Box>
-          {/*  value props */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
-              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
-                      maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
-                  <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                      <dl className="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
-                          {stats.map((stat) => (
-                              <div key={stat.id} className="mx-auto flex max-w-xs flex-col gap-y-4">
-                                  <dt className="text-base leading-7 text-rh-neutral-200">{stat.name}</dt>
-                                  <dd className="order-first text-3xl font-semibold tracking-tight text-white sm:text-5xl">{stat.value}</dd>
-                              </div>
-                          ))}
-                      </dl>
-                  </div>
-
-              </Box>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
-                  maxWidth: '800px', gap: '24px'}}>
-
-                  <h1 className="mt-2 text-3xl font-bold tracking-tight text-rh-neutral-900 sm:text-4xl">Learn about TAS specific cybersecurity challenges</h1>
-                  <p className="mt-6 text-xl leading-8">
-                      Our latest report, "2023 Answering Service Cybersecurity Report" is a comprehensive look at the state of cybersecurity in the answering service industry. As cybersecurity threats continue to evolve, it's important for answering services to stay ahead of the curve. This report will help you understand how your answering service compares to others in the industry and what you can do to improve your security posture.
-                  </p>
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '32px'}}>
-                      <CheckItem>You'll learn how other answering services are being compromised</CheckItem>
-                      <CheckItem>You'll learn some simple steps on how to secure your answering service</CheckItem>
-                      <CheckItem>You'll learn what you should do to prepare for the future of cybersecurity</CheckItem>
-                  </Box>
-              </Box>
-          </Box>
-
-
-
           <Footer />
       </div>
     </>
