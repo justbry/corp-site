@@ -9,7 +9,7 @@ const CheckCardDetail = ({
                         CheckType,
                         btnHref,
                     }) => {
-    const bgColorClass = ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
+    const bgColorClass = ResultObject.result === "loading" ? "bg-rh-blue-500" : ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
 
     return (

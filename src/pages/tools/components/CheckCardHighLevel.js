@@ -6,7 +6,7 @@ const CheckCardHighLevel = ({
                         Status,
                         CheckType,
                     }) => {
-    const bgColorClass = Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
+    const bgColorClass = Status === "loading" ? "bg-rh-blue-500" : Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
 
     const handleButtonClick = () => {
