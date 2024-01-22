@@ -105,21 +105,21 @@ export default function Home() {
     <>
       <Head>
         <title>Detect Email Authentication Issues | Relay Hawk</title>
-          <link rel="canonical" href="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />
-          <meta name="title" property="og:title" content="Detect Email Authentication Issues" />
+          <link rel="canonical" href={`https://www.relayhawk.com/tools/email-authentication/${emailPrefix}`} />
+          <meta name="title" property="og:title" content="Email Authentication Results" />
           <meta name="description" property="og:description" content="Don't end up in junk mail. Identify email authentication issues in under two minutes." />
-          <meta name="url" property="og:url" content="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />
+          <meta name="url" property="og:url" content={`https://www.relayhawk.com/tools/email-authentication/${emailPrefix}`} />
           {/* todo: add image*/}
-          <meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
+          {/*<meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
-          <meta name="twitter:title" content="2023 Answering Service Cybersecurity Report by Relay Hawk" />
-          <meta name="twitter:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />
+          <meta name="twitter:title" content="Detect Email Authentication Issues" />
+          <meta name="twitter:description" content="Don't end up in junk mail. Identify email authentication issues in under two minutes." />
           {/* todo: add image*/}
-          <meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
+          {/*<meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
       </Head>
       <div>
         <NavBar></NavBar>
