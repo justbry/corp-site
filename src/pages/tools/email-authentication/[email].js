@@ -5,7 +5,8 @@ import * as React from "react";
 import CheckCardHighLevel from "@/pages/tools/components/CheckCardHighLevel";
 import Recommendations from "@/pages/tools/components/Recommendations";
 import CheckCardDetail from "@/pages/tools/components/CheckCardDetail";
-import {useState} from "react";
+import {useState, useEffect} from "react";
+import {useRouter} from "next/router";
 
 
 const AccordionItem = ({ header, text }) => {
@@ -40,7 +41,9 @@ const AccordionItem = ({ header, text }) => {
 };
 
 export default function Home() {
-    const response = {
+    const router = useRouter();
+    const { email } = router.query;
+    const [response, setResponse] = useState({
         "status": "complete",
         "SPF": {
             "result": "pass",
@@ -62,7 +65,50 @@ export default function Home() {
             "two",
             "three"
         ]
-    }
+    });
+
+    useEffect(() => {
+        if (email) {
+            // Make the API call when 'email' is available
+            fetch(`https://7qjokuwqg2.execute-api.us-east-1.amazonaws.com/dev/${email}`)
+                .then((r) => {
+                    if (!r.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return r.json();
+                })
+                .then((responseData) => {
+                    setResponse(responseData); // Store the fetched data in 'data'
+                })
+                .catch((error) => {
+                    console.error('There was a problem with the API request:', error);
+                });
+        }
+    }, [email]); // Watch for changes in 'email'
+
+    // const response = {
+    //     "status": "complete",
+    //     "SPF": {
+    //         "result": "pass",
+    //         "source_ip": "1.2.3.4",
+    //         "reason": null,
+    //     },
+    //     "DKIM": {
+    //         "result": "fail",
+    //         "selector": "s1",
+    //         "reason": null,
+    //     },
+    //     "DMARC": {
+    //         "result": "pass",
+    //         "policy": "none",
+    //         "reason": null,
+    //     },
+    //     "recommendations": [
+    //         "one",
+    //         "two",
+    //         "three"
+    //     ]
+    // }
 
   return (
     <>

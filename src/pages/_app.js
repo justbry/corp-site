@@ -3,7 +3,7 @@ import {ThemeProvider, createTheme} from "@mui/material";
 import Script from 'next/script'
 import { datadogRum } from '@datadog/browser-rum'
 import { useEffect } from 'react';
-
+import { useRouter } from 'next/router';
 
 
 const theme = createTheme({
@@ -82,6 +82,7 @@ datadogRum.init({
 datadogRum.startSessionReplayRecording();
 
 export default function App({ Component, pageProps }) {
+  const router = useRouter(); // Initialize the router
 
   // Add hubspot token to DD
   useEffect(() => {
