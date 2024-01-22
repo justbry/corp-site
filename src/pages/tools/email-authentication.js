@@ -3,20 +3,36 @@ import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
 import {Typography} from "@mui/material";
 import Footer from "@/components/footer";
-import React, {useRef} from 'react'
+import React, {useRef, useState} from 'react'
 import CheckIcon from '@mui/icons-material/Check';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
 import {useForm} from "react-hook-form";
 
-;
-
 
 function SeeResults(props) {
+    function generateRandomPrefix(length) {
+        const characters = '0123456789abcdefghijklmnopqrstuvwxyz';
+        let prefix = '';
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * characters.length);
+            prefix += characters[randomIndex];
+        }
+        prefix = `${prefix.slice(0, 8)}-${prefix.slice(8)}`;
+        return prefix;
+    }
+
+    const RandomEmailPrefix = (prefix) =>  {
+        return `${prefix}@ismyemailauthenticated.com`;
+    }
+
+    const [emailPrefix, setEmailPrefix] = useState(generateRandomPrefix(12));
+    const [email, setEmail] = useState(RandomEmailPrefix(emailPrefix));
+
     const [submitted, setSubmitted] = React.useState(false);
     const { handleSubmit, formState: { errors }, reset } = useForm();
 
     const navigateToURL = function () {
-        window.location.href = '/tools/email-authentication/b7794c3c-776c';
+        window.location.href = '/tools/email-authentication/'+emailPrefix;
     }
 
     const onSubmit = async (data) => {
@@ -38,7 +54,7 @@ function SeeResults(props) {
     } else {
         return (
             <div className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full">
-                <CopyInputField />
+                <CopyInputField email={email} />
                 <button
                     className="rounded-md w-full sm:w-[200px] bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
                     onClick={() => handleSubmit(onSubmit)()}
@@ -70,25 +86,8 @@ function CheckItem({children}){
     )
 }
 
-const CopyInputField = () => {
+const CopyInputField = ({email}) => {
     const inputField = useRef(null);
-
-    function generateRandomPrefix(length) {
-        const characters = '0123456789abcdefghijklmnopqrstuvwxyz';
-        let prefix = '';
-        for (let i = 0; i < length; i++) {
-            const randomIndex = Math.floor(Math.random() * characters.length);
-            prefix += characters[randomIndex];
-        }
-        return prefix;
-    }
-
-    const RandomEmailPrefix = () =>  {
-        const prefixLength = 12; // Adjust the desired length as needed
-        const randomPrefix = generateRandomPrefix(prefixLength);
-        const emailPrefix = `${randomPrefix.slice(0, 8)}-${randomPrefix.slice(8)}`;
-        return `${emailPrefix}@ismyemailauthenticated.com`;
-    }
 
     const copyPlaceholderTextToClipboard = () => {
         if (inputField.current) {
@@ -124,8 +123,7 @@ const CopyInputField = () => {
                 name="email-authentication-address"
                 id="email-authentication-address"
                 className="block w-full rounded-md border-0 py-3 pr-10 text-rh-neutral-900 placeholder:text-rh-blue-500 h-12 sm:text-sm sm:leading-6 bg-white shadow-sm ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 placeholder:text-rh-neutral-400"
-                // value="b7794c3c-776c@test.relayhawk.com"
-                value={RandomEmailPrefix()}
+                value={email}
                 ref={inputField}
                 readOnly
             />
