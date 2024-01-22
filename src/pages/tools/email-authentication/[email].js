@@ -66,10 +66,13 @@ export default function Home() {
             "three"
         ]
     });
+    const RetryDelayInSeconds = 5;
 
     useEffect(() => {
-        if (email) {
-            // Make the API call when 'email' is available
+        let isMounted = true;
+        let retryTimer;
+
+        const fetchData = () => {
             fetch(`https://7qjokuwqg2.execute-api.us-east-1.amazonaws.com/dev/${email}`)
                 .then((r) => {
                     if (!r.ok) {
@@ -78,12 +81,26 @@ export default function Home() {
                     return r.json();
                 })
                 .then((responseData) => {
-                    setResponse(responseData); // Store the fetched data in 'data'
+                    if (isMounted) {
+                        setResponse(responseData); // Store the fetched data in 'data'
+                    }
                 })
                 .catch((error) => {
                     console.error('There was a problem with the API request:', error);
+                    // Retry the API call after the specified delay
+                    retryTimer = setTimeout(fetchData, RetryDelayInSeconds * 1000);
                 });
+        };
+
+        if (email) {
+            fetchData();
         }
+
+        return () => {
+            isMounted = false;
+            // Clear the retry timer if the component unmounts
+            clearTimeout(retryTimer);
+        };
     }, [email]); // Watch for changes in 'email'
 
     // const response = {
