@@ -46,18 +46,18 @@ export default function Home() {
     const [response, setResponse] = useState({
         "status": "complete",
         "SPF": {
-            "result": "pass",
-            "source_ip": "1.2.3.4",
+            "result": "loading",
+            "source_ip": "loading",
             "reason": null,
         },
         "DKIM": {
-            "result": "fail",
-            "selector": "s1",
+            "result": "loading",
+            "selector": "loading",
             "reason": null,
         },
         "DMARC": {
-            "result": "pass",
-            "policy": "none",
+            "result": "loading",
+            "policy": "loading",
             "reason": null,
         },
         "recommendations": [
@@ -182,7 +182,7 @@ export default function Home() {
               <div className="max-w-[1200px] w-full">
               <AccordionItem
                   header="Email Headers"
-                  text="There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything."
+                  text="Not implemented"
               />
               </div>
           </div>
