@@ -143,7 +143,7 @@ export default function Home() {
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
             <div className="flex flex-col items-center pb-[110px] pt-32px md:pt-[150px] lg:pt-[180px] max-w-screen-lg gap-32px px-12px">
                 <h1 className="text-5xl font-bold tracking-tight text-rh-blue-900 sm:text-5xl text-center">Identify email authentication issues in under two minutes</h1>
-                <h2 className="text-2xl leading-8 text-rh-blue-800 text-center">Detect email authentication issues with SPF, DKIM, and DMARC and determine whether you pass or fail three simple checks.</h2>
+                <h2 className="text-2xl leading-8 text-rh-blue-800 text-center">Detect email authentication issues with SPF, DKIM, and DMARC and determine whether you pass or fail with three simple checks.</h2>
                 <SeeResults />
             </div>
         </Box>
