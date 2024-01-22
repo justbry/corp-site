@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import StatusIcon from "@/pages/tools/components/StatusIcon";
+import checkConfig from "@/pages/tools/components/checkConfig";
+
 
 const CheckCardHighLevel = ({
                         Button,
@@ -7,8 +8,8 @@ const CheckCardHighLevel = ({
                         CheckType,
                         EmailPrefix,
                     }) => {
-    const bgColorClass = Status === "loading" ? "bg-rh-blue-500" : Status === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
+    const config = checkConfig[CheckType][Status];
 
     const handleButtonClick = () => {
         const targetElement = document.getElementById(anchorId);
@@ -27,10 +28,10 @@ const CheckCardHighLevel = ({
     return (
         <>
             <div className="overflow-hidden rounded-lg bg-rh-neutral-200 shadow-1">
-                <div className={`w-full h-[250px] ${bgColorClass} justify-center items-center gap-2.5 inline-flex`} >
+                <div className={`w-full h-[250px] ${config.bgColorClass} justify-center items-center gap-2.5 inline-flex`} >
                     <div className="justify-center items-center gap-2.5 inline-flex">
                         <div className="justify-center items-center flex text-rh-green-100 h-[100px]">
-                            <StatusIcon Status={Status} />
+                            {config.icon}
                         </div>
                     </div>
                 </div>
@@ -39,10 +40,7 @@ const CheckCardHighLevel = ({
                         {CheckType}
                     </h3>
                     <p className="mb-7 text-base leading-relaxed text-body-color dark:text-dark-6">
-                        {Status === "loading"
-                            ? `${EmailPrefix}@ismyemailauthenticated.com is waiting to receive an email.`
-                            : `Your email ${Status}ed the ${CheckType} check.`
-                        }
+                        {config.message}
                     </p>
 
                     {Button && (

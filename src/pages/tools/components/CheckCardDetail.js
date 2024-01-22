@@ -1,7 +1,6 @@
 import React from "react";
-import StatusIcon from "@/pages/tools/components/StatusIcon";
 import CheckCardDetailContent from "@/pages/tools/components/CheckCardDetailContent";
-import Recommendations from "@/pages/tools/components/Recommendations";
+import checkConfig from "@/pages/tools/components/checkConfig";
 
 const CheckCardDetail = ({
                         Button,
@@ -9,17 +8,17 @@ const CheckCardDetail = ({
                         CheckType,
                         btnHref,
                     }) => {
-    const bgColorClass = ResultObject.result === "loading" ? "bg-rh-blue-500" : ResultObject.result === "fail" ? "bg-rh-red-700" : "bg-rh-green-700";
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
+    const config = checkConfig[CheckType][ResultObject.result];
 
     return (
         <>
             {/* todo: figure out why shadow isn't working*/}
             <div id={anchorId} className="w-full overflow-hidden rounded-lg bg-rh-neutral-200 shadow-1 flex flex-row">
-                <div className={`w-[250px] ${bgColorClass} justify-center items-center gap-2.5 inline-flex `}>
+                <div className={`w-[250px] ${config.bgColorClass} justify-center items-center gap-2.5 inline-flex `}>
                     <div className="justify-center items-center gap-2.5 inline-flex">
                         <div className="justify-center items-center flex text-white h-[100px]">
-                            <StatusIcon Status={ResultObject.result} />
+                            {config.icon}
                         </div>
                     </div>
                 </div>
