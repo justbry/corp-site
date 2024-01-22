@@ -1,16 +1,14 @@
 import Head from 'next/head'
-import Image from 'next/image'
-import styles from '@/styles/Home.module.css'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Button, TextField, Typography} from "@mui/material";
-import {createTheme} from "@mui/material";
+import {Typography} from "@mui/material";
 import Footer from "@/components/footer";
-import React, { useRef } from 'react'
+import React, {useRef} from 'react'
 import CheckIcon from '@mui/icons-material/Check';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
-import Link from "@mui/material/Link";
-import {useForm} from "react-hook-form";;
+import {useForm} from "react-hook-form";
+
+;
 
 
 function SeeResults(props) {
@@ -75,6 +73,23 @@ function CheckItem({children}){
 const CopyInputField = () => {
     const inputField = useRef(null);
 
+    function generateRandomPrefix(length) {
+        const characters = '0123456789abcdefghijklmnopqrstuvwxyz';
+        let prefix = '';
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * characters.length);
+            prefix += characters[randomIndex];
+        }
+        return prefix;
+    }
+
+    const RandomEmailPrefix = () =>  {
+        const prefixLength = 12; // Adjust the desired length as needed
+        const randomPrefix = generateRandomPrefix(prefixLength);
+        const emailPrefix = `${randomPrefix.slice(0, 8)}-${randomPrefix.slice(8)}`;
+        return `${emailPrefix}@ismyemailauthenticated.com`;
+    }
+
     const copyPlaceholderTextToClipboard = () => {
         if (inputField.current) {
             const textToCopy = inputField.current.value;
@@ -110,7 +125,7 @@ const CopyInputField = () => {
                 id="email-authentication-address"
                 className="block w-full rounded-md border-0 py-3 pr-10 text-rh-neutral-900 placeholder:text-rh-blue-500 h-12 sm:text-sm sm:leading-6 bg-white shadow-sm ring-1 ring-inset ring-rh-neutral-300 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 placeholder:text-rh-neutral-400"
                 // value="b7794c3c-776c@test.relayhawk.com"
-                value="b7794c3c-776c@test.relayhawk.com"
+                value={RandomEmailPrefix()}
                 ref={inputField}
                 readOnly
             />
