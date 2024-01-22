@@ -15,7 +15,7 @@ const checkConfig = {
         loading: {
             message: "Waiting for SPF check...",
             bgColorClass: "bg-rh-blue-500",
-            icon: <StatusIcon Icon="exclamation-triangle" />
+            icon: <StatusIcon Icon="spinner" />
         },
     },
     DKIM: {
