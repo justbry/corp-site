@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import checkConfig from "@/pages/tools/components/checkConfig";
-
+import checkConfig from "@/config/emailAuthenticationCheckConfig";
+import StatusIcon from "@/pages/tools/components/StatusIcon";
 
 const CheckCardHighLevel = ({
                         Button,
@@ -9,7 +9,25 @@ const CheckCardHighLevel = ({
                         EmailPrefix,
                     }) => {
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
-    const config = checkConfig[CheckType][Status];
+
+    let config;
+    if (checkConfig[CheckType]) {
+        if (checkConfig[CheckType][Status]) {
+            config = checkConfig[CheckType][Status];
+        } else {
+            config = {
+                message: "",
+                bgColorClass: "bg-rh-blue-700",
+                icon: <StatusIcon Icon="spinner" />,
+            }
+        }
+    } else {
+        config = {
+            message: "",
+            bgColorClass: "bg-rh-blue-700",
+            icon: <StatusIcon Icon="spinner" />,
+        }
+    }
 
     const handleButtonClick = () => {
         const targetElement = document.getElementById(anchorId);

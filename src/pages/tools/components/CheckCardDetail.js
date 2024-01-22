@@ -1,6 +1,7 @@
 import React from "react";
 import CheckCardDetailContent from "@/pages/tools/components/CheckCardDetailContent";
-import checkConfig from "@/pages/tools/components/checkConfig";
+import checkConfig from "@/config/emailAuthenticationCheckConfig";
+import StatusIcon from "@/pages/tools/components/StatusIcon";
 
 const CheckCardDetail = ({
                         Button,
@@ -9,7 +10,28 @@ const CheckCardDetail = ({
                         btnHref,
                     }) => {
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
-    const config = checkConfig[CheckType][ResultObject.result];
+
+    // get the config for this check type and result
+    let config;
+    if (checkConfig[CheckType]) {
+        // Check if checkConfig[CheckType][ResultObject.result] exists
+        if (checkConfig[CheckType][ResultObject.result]) {
+            config = checkConfig[CheckType][ResultObject.result];
+        } else {
+            config = {
+                message: "",
+                bgColorClass: "bg-rh-blue-700",
+                icon: <StatusIcon Icon="spinner" />,
+            }
+            // Handle the case when ResultObject.result is not found in checkConfig[CheckType]
+        }
+    } else {
+        config = {
+            message: "",
+            bgColorClass: "bg-rh-blue-700",
+            icon: <StatusIcon Icon="spinner" />,
+        }
+    }
 
     return (
         <>
