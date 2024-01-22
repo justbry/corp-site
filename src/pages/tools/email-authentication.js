@@ -1,10 +1,8 @@
 import Head from 'next/head'
 import Box from "@mui/material/Box";
 import NavBar from "@/components/navbar";
-import {Typography} from "@mui/material";
 import Footer from "@/components/footer";
 import React, {useRef, useState} from 'react'
-import CheckIcon from '@mui/icons-material/Check';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
 import {useForm} from "react-hook-form";
 
@@ -66,25 +64,7 @@ function SeeResults(props) {
     }
 }
 
-function ValueProp(props){
-    return (
-        <Box>
-            <Typography sx={{ fontSize: 24, fontWeight: 400 }}>{props.name}</Typography>
-            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#ECF8FE' }}>{props.description}</Typography>*/}
-            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#F2F5F7' }}>{props.description}</Typography>
-            {/*<Typography sx={{ fontSize: 18, fontWeight: 400, color: '#CFD9E3' }}>{props.description}</Typography>*/}
-        </Box>
-    )
-}
 
-function CheckItem({children}){
-    return (
-        <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', color: '#2B333B'  }}>
-            <CheckIcon color={"primary"}></CheckIcon>
-            <p className="text-lg text-rh-neutral-900">{children}</p>
-        </Box>
-    )
-}
 
 const CopyInputField = ({email}) => {
     const inputField = useRef(null);
@@ -138,30 +118,25 @@ const CopyInputField = ({email}) => {
 };
 
 export default function Home() {
-    const stats = [
-        { id: 1, name: 'Telephone Answering Services Surveyed', value: '100+' },
-        { id: 2, name: 'Information Technology Systems Reviewed', value: '2,500+' },
-        { id: 3, name: 'Critical Security Issues Identified', value: '15' },
-    ]
   return (
     <>
       <Head>
         <title>Detect Email Authentication Issues | Relay Hawk</title>
-          <link rel="canonical" href="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />
+          <link rel="canonical" href="https://www.relayhawk.com/tools/email-authentication" />
           <meta name="title" property="og:title" content="Detect Email Authentication Issues" />
           <meta name="description" property="og:description" content="Don't end up in junk mail. Identify email authentication issues in under two minutes." />
-          <meta name="url" property="og:url" content="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />
+          <meta name="url" property="og:url" content="https://www.relayhawk.com/tools/email-authentication" />
           {/* todo: add image*/}
-          <meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
+          {/*<meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
           <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
-          <meta name="twitter:title" content="2023 Answering Service Cybersecurity Report by Relay Hawk" />
-          <meta name="twitter:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />
+          <meta name="twitter:title" content="Detect Email Authentication Issues" />
+          <meta name="twitter:description" content="Don't end up in junk mail. Identify email authentication issues in under two minutes." />
           {/* todo: add image*/}
-          <meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />
+          {/*<meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
       </Head>
       <div>
         <NavBar></NavBar>

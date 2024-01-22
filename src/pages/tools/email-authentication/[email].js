@@ -61,9 +61,7 @@ export default function Home() {
             "reason": null,
         },
         "recommendations": [
-            "one",
-            "two",
-            "three"
+            "loading",
         ]
     });
     const RetryDelayInSeconds = 5;
