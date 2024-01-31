@@ -7,38 +7,8 @@ import Recommendations from "@/pages/tools/components/Recommendations";
 import CheckCardDetail from "@/pages/tools/components/CheckCardDetail";
 import {useState, useEffect} from "react";
 import {useRouter} from "next/router";
+import Headers from "@/pages/tools/components/Headers";
 
-
-const AccordionItem = ({ header, text }) => {
-    const [active, setActive] = useState(false);
-
-    const handleToggle = () => {
-        event.preventDefault();
-        setActive(!active);
-    };
-
-    return (
-        <div className="mb-10 rounded-lg bg-white px-7 py-6 shadow-[0px_4px_18px_0px_rgba(0,0,0,0.07)] dark:bg-dark-2 md:px-10 md:py-8">
-            <button
-                className={`faq-btn flex w-full items-center justify-between text-left`}
-                onClick={() => handleToggle()}
-            >
-                <h4 className="mr-2 text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl lg:text-xl">
-                    {header}
-                </h4>
-                <span className="icon inline-flex h-8 w-full max-w-[32px] items-center justify-center rounded-full border-2 border-primary text-lg font-semibold text-primary">
-          {active ? "-" : "+"}
-        </span>
-            </button>
-
-            <div className={`${active ? "block" : "hidden"}`}>
-                <p className="text-relaxed pt-6 text-base text-body-color dark:text-dark-6">
-                    {text}
-                </p>
-            </div>
-        </div>
-    );
-};
 
 export default function Home() {
     const router = useRouter();
@@ -174,10 +144,10 @@ export default function Home() {
         </div>
           <div className="w-full flex items-center justify-center">
               <div className="max-w-[1200px] w-full">
-              <AccordionItem
-                  header="Email Headers"
-                  text="Not implemented"
-              />
+                  <Headers
+                      header="Email Headers"
+                      headers={response.debug.headers}
+                      />
               </div>
           </div>
 

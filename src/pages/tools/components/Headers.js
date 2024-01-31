@@ -2,7 +2,7 @@ import * as React from "react";
 import {useState} from "react";
 
 
-const Headers = ({ header, headers }) => {
+const Headers = ({ headers }) => {
     const [active, setActive] = useState(false);
 
     const handleToggle = () => {
@@ -22,7 +22,7 @@ const Headers = ({ header, headers }) => {
                 onClick={() => handleToggle()}
             >
                 <h4 className="mr-2 text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl lg:text-xl">
-                    {header}
+                    Email Headers
                 </h4>
                 <span className="icon inline-flex h-8 w-full max-w-[32px] items-center justify-center rounded-full border-2 border-primary text-lg font-semibold text-primary">
           {active ? "-" : "+"}
