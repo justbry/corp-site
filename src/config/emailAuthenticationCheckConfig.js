@@ -12,6 +12,11 @@ const checkConfig = {
             bgColorClass: "bg-rh-green-700",
             icon: <StatusIcon Icon="check-circle" />,
         },
+        softfail: {
+            message: "Your email failed the SPF check.",
+            bgColorClass: "bg-rh-red-700",
+            icon: <StatusIcon Icon="exclamation-triangle" />
+        },
         fail: {
             message: "Your email failed the SPF check.",
             bgColorClass: "bg-rh-red-700",
