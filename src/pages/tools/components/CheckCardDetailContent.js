@@ -33,9 +33,11 @@ const CheckCardDetailContent = ({ CheckType, ResultObject }) => {
                 <p className={pClass}>
                 Result: {ResultObject.result}
             </p>
-                <p className={pClass}>
-                    Policy: {ResultObject.policy}
-                </p>
+                {ResultObject.policy && ( // Check if ResultObject.policy exists
+                    <p className={pClass}>
+                        Policy: {ResultObject.policy}
+                    </p>
+                )}
             </>
         );
     }
