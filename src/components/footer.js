@@ -44,6 +44,9 @@ export default function Footer(){
             { name: 'Privacy Policy', href: '/legal/privacy-policy' },
             { name: 'Sub-Processors', href: '/legal/sub-processors' },
         ],
+        tools: [
+            { name: 'Email Authentication Checks', href: '/tools/email-authentication' },
+        ],
         social: [
             {
                 name: 'Facebook',
@@ -151,6 +154,16 @@ export default function Footer(){
                                 <h3 className="text-sm font-semibold leading-6 text-white">Partners</h3>
                                 <ul role="list" className="mt-6 space-y-4">
                                     {navigation.partners.map((item) => (
+                                        <li key={item.name}>
+                                            <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
+                                                {item.name}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <h3 className="text-sm font-semibold leading-6 text-white pt-10">Tools</h3>
+                                <ul role="list" className="mt-6 space-y-4">
+                                    {navigation.tools.map((item) => (
                                         <li key={item.name}>
                                             <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
                                                 {item.name}
