@@ -2,6 +2,11 @@ import StatusIcon from "@/pages/tools/components/StatusIcon";
 
 const checkConfig = {
     SPF: {
+        none: {
+            message: "Your domain does not have an SPF record.",
+            bgColorClass: "bg-orange-700",
+            icon: <StatusIcon Icon="exclamation-triangle" />
+        },
         pass: {
             message: "Your email passed the SPF check.",
             bgColorClass: "bg-rh-green-700",

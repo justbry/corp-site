@@ -32,7 +32,12 @@ export default function Home() {
         },
         "recommendations": [
             "loading",
-        ]
+        ],
+        "debug": {
+            "headers": [],
+            "dmarc_record": "loading",
+            "dmarc_policy": "loading",
+        }
     });
     const RetryDelayInSeconds = 5;
 

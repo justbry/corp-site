@@ -11,8 +11,8 @@ const Headers = ({ headers }) => {
     };
 
     let headersString = "";
-    for (const [key, value] of Object.entries(headers)) {
-        headersString += `${key}: ${value}\n`;
+    for (const item of headers) {
+        headersString += `${item.name}: ${item.value}\n`;
     }
 
     return (
@@ -37,5 +37,9 @@ const Headers = ({ headers }) => {
         </div>
     );
 };
+
+Headers.defaultProps = {
+    headers: [],
+}
 
 export default Headers;
