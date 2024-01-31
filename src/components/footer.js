@@ -44,6 +44,9 @@ export default function Footer(){
             { name: 'Privacy Policy', href: '/legal/privacy-policy' },
             { name: 'Sub-Processors', href: '/legal/sub-processors' },
         ],
+        tools: [
+            { name: 'Email Authentication Checks', href: '/tools/email-authentication' },
+        ],
         social: [
             {
                 name: 'Facebook',
