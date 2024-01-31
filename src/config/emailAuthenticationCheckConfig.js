@@ -4,7 +4,7 @@ const checkConfig = {
     SPF: {
         none: {
             message: "Your domain does not have an SPF record.",
-            bgColorClass: "bg-orange-700",
+            bgColorClass: "bg-rh-red-700",
             icon: <StatusIcon Icon="exclamation-triangle" />
         },
         pass: {
