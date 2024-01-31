@@ -51,14 +51,22 @@ function SeeResults(props) {
         );
     } else {
         return (
-            <div className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full">
-                <CopyInputField email={email} />
-                <button
-                    className="rounded-md w-full sm:w-[200px] bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
-                    onClick={() => handleSubmit(onSubmit)()}
-                >
-                    See Results
-                </button>
+            <div className="flex flex-col sm:flex-col  justify-center items-center gap-2 w-full">
+                <div className="text-rh-neutral-700 text-center ">
+                    Send an email from your email client or software that sends emails to the email address below.
+                </div>
+                <div className="flex flex-col sm:flex-row  justify-center items-start gap-2 w-full">
+                    <CopyInputField email={email} />
+                    <button
+                        className="rounded-md w-full sm:w-[200px] bg-rh-blue-500 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
+                        onClick={() => handleSubmit(onSubmit)()}
+                    >
+                        See Results
+                    </button>
+                </div>
+                <div className="text-rh-neutral-700 text-center text-sm">
+                    By sending an email to this address, you agree to our <a className="text-rh-blue-500 " href="/legal/privacy-policy">privacy policy</a>.
+                </div>
             </div>
         );
     }
@@ -95,9 +103,9 @@ const CopyInputField = ({email}) => {
 
     return (
         <div className="relative w-full sm:max-w-[300px]">
-            <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
-                Send an email to this address
-            </label>
+            {/*<label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">*/}
+            {/*    Send an email to this address*/}
+            {/*</label>*/}
             <input
                 type="text"
                 name="email-authentication-address"
