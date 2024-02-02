@@ -12,6 +12,7 @@ import * as React from "react";
 import { useRouter } from 'next/router'
 import Image from "next/image";
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { Transition } from '@headlessui/react'
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -130,29 +131,23 @@ export default function PostPage({ content, matterData }) {
     return (
         <Box>
             <BlogLayout matterData={matterData}>
-                <Box
-                    sx={{
-                        display: 'grid',
-                        gridTemplateAreas: isDesktop ? "toc body" : "body toc",
-                        gridTemplateColumns: isDesktop ? "1fr 2fr" : "1fr",
-                        paddingTop: '24px',
-                        columnGap: '32px',
-                    }}
-                >
-                    <Box sx={{}}>
-                        <Box sx={{ display: 'flex', columnGap: '12px' }}>
+                <div className="flex flex-row gap-32px pt-24px flex-shrink-1">
+                    {/* for some reason we have to set a max width because long code blocks will cause the div to expand*/}
+                    <div className="flex flex-col max-w-[518px]">
+                        <div className="flex gap-[12px]">
                             <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
                             <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>
                             <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook /></Link>
-                        </Box>
+                        </div>
                         <RenderMarkdown content={content} />
-                    </Box>
+                    </div>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
-                    { isDesktop ?
-                    <Box sx={{ order: -1 }}>
-                        <TOC />
-                    </Box> : <Box></Box> }
-                </Box>
+                    <Transition.Root show={isDesktop} as={Fragment}>
+                        <div className="-order-1 w-[250px] flex-shrink-0">
+                            <TOC />
+                        </div>
+                    </Transition.Root>
+                </div>
             </BlogLayout>
         </Box>
     )

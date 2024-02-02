@@ -152,10 +152,11 @@ export default function BlogLayout({matterData, children}) {
                     <Box sx={{
                         display: 'flex',
                     }}>
-                        <Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '128px', }}>
-                            <Box sx={{ maxWidth: 1200}} >
+                        <div className="max-w-[800px] flex flex-col mx-auto pb-32">
+                        {/*<Box sx={{ maxWidth: '800px', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '128px', }}>*/}
+                            <div className="max-w-[800px]">
                                 <Image src={`/blog/${matterData.image}`} alt="text" layout="responsive" width={0} height={0}/>
-                            </Box>
+                            </div>
                             <Box className={styles.post}>
                                 { children }
                             </Box>
@@ -204,7 +205,8 @@ export default function BlogLayout({matterData, children}) {
                                     </Box>
                                 </Box>
                             </Modal>
-                        </Box>
+                        {/*</Box>*/}
+                        </div>
                     </Box>
                 </div>
                 <Box>
