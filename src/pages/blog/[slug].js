@@ -19,7 +19,8 @@ const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 export default function PostPage({ content, matterData }) {
     const { asPath } = useRouter()
     const url = "https://www.relayhawk.com" + asPath
-    const isDesktop = useMediaQuery('(min-width:600px)')
+    // the md breakpoint is 768px so we use that here
+    const isDesktop = useMediaQuery('(min-width:768px)')
 
     // my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
     const toc = [];
@@ -131,9 +132,9 @@ export default function PostPage({ content, matterData }) {
     return (
         <Box>
             <BlogLayout matterData={matterData}>
-                <div className="blog-columns flex flex-row gap-32px pt-24px flex-shrink-1">
+                <div className="blog-columns grid grid-cols-1 md:grid-cols-3 gap-32px pt-24px">
                     {/* for some reason we have to set a max width because long code blocks will cause the div to expand*/}
-                    <div className="blog-content-column flex flex-col">
+                    <div className="blog-content-column col-span-2 flex flex-col ">
                         <div className="social-links flex gap-[12px]">
                             <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
                             <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>
@@ -143,7 +144,7 @@ export default function PostPage({ content, matterData }) {
                     </div>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
                     <Transition.Root show={isDesktop} as={Fragment}>
-                        <div className="blog-toc-column -order-1 w-[250px] flex-shrink-0">
+                        <div className="blog-toc-column flex-shrink-0 -order-1">
                             <TOC />
                         </div>
                     </Transition.Root>
