@@ -77,7 +77,7 @@ export default function PostPage({ content, matterData }) {
 
     function RenderMarkdown(props) {
         return(
-            <div className="prose prose-xl lg:prose-base pt-8px">
+            <div className="render-markdown-div prose prose-xl lg:prose-base pt-8px">
             <ReactMarkdown
                 children={props.content}
                 components={{
@@ -131,10 +131,10 @@ export default function PostPage({ content, matterData }) {
     return (
         <Box>
             <BlogLayout matterData={matterData}>
-                <div className="flex flex-row gap-32px pt-24px flex-shrink-1">
+                <div className="blog-columns flex flex-row gap-32px pt-24px flex-shrink-1">
                     {/* for some reason we have to set a max width because long code blocks will cause the div to expand*/}
-                    <div className="flex flex-col max-w-[518px]">
-                        <div className="flex gap-[12px]">
+                    <div className="blog-content-column flex flex-col">
+                        <div className="social-links flex gap-[12px]">
                             <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
                             <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>
                             <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook /></Link>
@@ -143,7 +143,7 @@ export default function PostPage({ content, matterData }) {
                     </div>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
                     <Transition.Root show={isDesktop} as={Fragment}>
-                        <div className="-order-1 w-[250px] flex-shrink-0">
+                        <div className="blog-toc-column -order-1 w-[250px] flex-shrink-0">
                             <TOC />
                         </div>
                     </Transition.Root>
