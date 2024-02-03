@@ -12,13 +12,15 @@ import * as React from "react";
 import { useRouter } from 'next/router'
 import Image from "next/image";
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { Transition } from '@headlessui/react'
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
 export default function PostPage({ content, matterData }) {
     const { asPath } = useRouter()
     const url = "https://www.relayhawk.com" + asPath
-    const isDesktop = useMediaQuery('(min-width:600px)')
+    // the md breakpoint is 768px so we use that here
+    const isDesktop = useMediaQuery('(min-width:768px)')
 
     // my source of inspiration for the TOC generator was written in TS here https://gist.github.com/sobelk/16fe68ff5520b2d5e2b6d406e329e0de
     const toc = [];
@@ -76,7 +78,7 @@ export default function PostPage({ content, matterData }) {
 
     function RenderMarkdown(props) {
         return(
-            <div className="prose prose-xl lg:prose-base pt-8px">
+            <div className="render-markdown-div prose prose-xl lg:prose-base pt-8px">
             <ReactMarkdown
                 children={props.content}
                 components={{
@@ -130,29 +132,23 @@ export default function PostPage({ content, matterData }) {
     return (
         <Box>
             <BlogLayout matterData={matterData}>
-                <Box
-                    sx={{
-                        display: 'grid',
-                        gridTemplateAreas: isDesktop ? "toc body" : "body toc",
-                        gridTemplateColumns: isDesktop ? "1fr 2fr" : "1fr",
-                        paddingTop: '24px',
-                        columnGap: '32px',
-                    }}
-                >
-                    <Box sx={{}}>
-                        <Box sx={{ display: 'flex', columnGap: '12px' }}>
+                <div className="blog-columns grid grid-cols-1 md:grid-cols-3 gap-32px pt-24px">
+                    {/* for some reason we have to set a max width because long code blocks will cause the div to expand*/}
+                    <div className="blog-content-column col-span-2 flex flex-col ">
+                        <div className="social-links flex gap-[12px]">
                             <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
                             <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>
                             <Link href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}><Facebook /></Link>
-                        </Box>
+                        </div>
                         <RenderMarkdown content={content} />
-                    </Box>
+                    </div>
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
-                    { isDesktop ?
-                    <Box sx={{ order: -1 }}>
-                        <TOC />
-                    </Box> : <Box></Box> }
-                </Box>
+                    <Transition.Root show={isDesktop} as={Fragment}>
+                        <div className="blog-toc-column flex-shrink-0 -order-1">
+                            <TOC />
+                        </div>
+                    </Transition.Root>
+                </div>
             </BlogLayout>
         </Box>
     )

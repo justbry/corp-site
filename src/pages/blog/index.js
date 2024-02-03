@@ -7,6 +7,25 @@ import * as React from "react";
 export default function Home() {
     const posts = [
         {
+            id: 9,
+            title: 'Don’t End up in the Junk Folder - Authenticate Your Emails With SPF, DKIM, and DMARC',
+            href: '/blog/a-guide-to-authenticate-emails-with-spf-dkim-and-dmarc',
+            description:
+                'Learn how to meet the requirements for authenticating emails or your messages could end up in your sales prospects’ or customers\' spam filters.',
+            imageUrl:
+                '/blog/hero-email-authentication.png',
+            date: 'Feb 2, 2024',
+            datetime: '2024-02-02',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    '/images/justinmassey.jpg',
+            },
+        },
+        {
             id: 8,
             title: 'Relay Hawk Joins TinySeed’s Fall 2023 Accelerator Program',
             href: '/blog/tiny-seed-fall-2023-accelerator-program',
