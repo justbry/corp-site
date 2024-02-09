@@ -131,17 +131,20 @@ export default function Home() {
                     <CheckCardDetail
                         CheckType="SPF"
                         ResultObject={response.SPF}
-                        // Button="Read more about SPF on our blog"
+                        Button="Read more about SPF on our blog"
+                        BtnHref="https://www.relayhawk.com/blog/a-guide-to-authenticate-emails-with-spf-dkim-and-dmarc#why-do-we-have-spf-"
                     />
                     <CheckCardDetail
                         CheckType="DKIM"
                         ResultObject={response.DKIM}
-                        // Button="Read more about DKIM on our blog"
+                        Button="Read more about DKIM on our blog"
+                        BtnHref="https://www.relayhawk.com/blog/a-guide-to-authenticate-emails-with-spf-dkim-and-dmarc#why-do-we-have-dkim-"
                     />
                     <CheckCardDetail
                         CheckType="DMARC"
                         ResultObject={response.DMARC}
-                        // Button="Read more about DMARC on our blog"
+                        Button="Read more about DMARC on our blog"
+                        BtnHref="https://www.relayhawk.com/blog/a-guide-to-authenticate-emails-with-spf-dkim-and-dmarc#why-do-we-have-dmarc-"
                     />
                 </div>
         </div>
