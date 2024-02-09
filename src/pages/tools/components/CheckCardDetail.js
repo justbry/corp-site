@@ -7,7 +7,7 @@ const CheckCardDetail = ({
                         Button,
                         ResultObject,
                         CheckType,
-                        btnHref,
+                        BtnHref,
                     }) => {
     const anchorId = `check-card-${CheckType.toLowerCase()}`;
 
@@ -53,7 +53,8 @@ const CheckCardDetail = ({
 
                         {Button && (
                             <a
-                                href={btnHref ? btnHref : "#"}
+                                href={BtnHref ? BtnHref : "#"}
+                                target={BtnHref ? "_blank" : "_self"}
                                 className="inline-block rounded-md border border-gray-3 text-base font-medium text-body-color transition hover:bg-rh-neutral-300 dark:border-dark-3 dark:text-dark-6
                                             px-2 py-2 // Base
                                             sm:px-4 sm:py-2  // Small screens (e.g., smartphones)
