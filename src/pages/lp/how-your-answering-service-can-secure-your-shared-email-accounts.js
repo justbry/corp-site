@@ -82,6 +82,9 @@ function ValueProp(props) {
 export default function Home() {
     
     const title = "How Your Answering Service Can Secure Shared Email Accounts";
+    const description = "Learn about the risks of using shared email accounts, find out about safer options, and learn how to easily add MFA to protect your shared accounts in our upcoming webinar."
+    const url = "https://www.relayhawk.com/lp/how-your-answering-services-can-secure-your-shared-email-accounts"
+    const imageURL = "https://www.relayhawk.com/images/how-your-answering-service-can-secure-shared-email-accounts.png"
 
     const valuePropsData = [
         { name: "Understanding the Risks of Shared Email Accounts", description: "Uncover the hidden dangers these accounts pose to your business, from increased vulnerability to security breaches to potential regulatory compliance issues. Learn why this is a risk to your business and why you should make changes." },
@@ -105,23 +108,19 @@ export default function Home() {
     <>
       <Head>
         <title>{title} | Relay Hawk</title>
-          <link rel="canonical" href="https://www.relayhawk.com/lp/how-your-answering-services-can-secure-your-shared-email-accounts" />
+          <link rel="canonical" href={url} />
           <meta name="title" property="og:title" content={title} />
-          {/* todo */}
-          {/*<meta name="description" property="og:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />*/}
-          {/*<meta name="url" property="og:url" content="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />*/}
-          {/* todo: add image*/}
-          {/*<meta name="image" property="og:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
-          {/*<meta name="type" property="og:website" content="website" />*/}
+          <meta name="description" property="og:description" content={description} />
+          <meta name="url" property="og:url" content={url} />
+          <meta name="image" property="og:image" content={imageURL} />
+          <meta name="type" property="og:website" content="website" />
 
           {/* twitter information */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
           <meta name="twitter:title" content={title} />
-          {/* todo: this */}
-          {/*<meta name="twitter:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />*/}
-          {/* todo: add image*/}
-          {/*<meta name="twitter:image" content="https://www.relayhawk.com/images/2023-answering-service-cybersecurity-report.png" />*/}
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={imageURL} />
       </Head>
       <div>
         <NavBar></NavBar>
