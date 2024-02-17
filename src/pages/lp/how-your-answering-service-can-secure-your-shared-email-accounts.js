@@ -67,9 +67,36 @@ function LetsTalk(props) {
     }
 }
 
+function ValueProp(props){
+    return (
+        <Box>
+            <Typography sx={{ fontSize: 24, fontWeight: 400 }}>{props.name}</Typography>
+            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#F2F5F7' }}>{props.description}</Typography>
+        </Box>
+    )
+}
 
 
 export default function Home() {
+
+    const valuePropsData = [
+        { name: "Understanding the Risks of Shared Email Accounts", description: "Uncover the hidden dangers these accounts pose to your business, from increased vulnerability to security breaches to potential regulatory compliance issues. Learn why this is a risk to your business and why you should make changes." },
+        { name: "Alternatives to the Way You Are Sharing Accounts Now", description: "Dive into secure and efficient account management practices. We’ll explore practical alternatives to shared email accounts, providing options that can significantly enhance your operational security and efficiency." },
+        { name: "A Secure Way You Can Implement MFA on Your Shared Email Account", description: "Despite the inherent risks, if shared email accounts are necessary for your operations, learn how to safeguard them with Multi-Factor Authentication. This will not be a generic discussion on MFA. We’ll guide you through the steps to implement MFA that will work for companies that must share the MFA codes with many employees." }
+    ];
+
+    const whyAttendList = [
+        'Gain insights into the security vulnerabilities of shared email accounts and their impact on your business.',
+        'Discover practical, secure alternatives to improve your operational practices.',
+        'Learn how to effectively implement MFA, enhancing the security of your shared accounts.'
+    ];
+
+    const whoShouldAttendReasonsList = [
+        'Enhance their security posture.',
+        'Streamline operational efficiency.',
+        'Ensure compliance with industry regulations like HIPAA and PCI.'
+    ];
+
   return (
     <>
       <Head>
@@ -102,6 +129,52 @@ export default function Home() {
                   <p className="text-2xl leading-8 text-rh-neutral-800 text-center">Register now and save your spot for our webinar on Feb 27 at 4:00 PM EST.</p>
                   <LetsTalk />
               </div>
+              <div className="flex flex-col justify-center items-center bg-cover bg-center relative w-full shadow-rh-blue-transparent" style={{backgroundImage: 'url(/images/operator-1.webp)'}}>
+                  <div className="flex flex-col items-start max-w-screen-md gap-12 text-white px-6 py-12 sm:py-16 lg:px-8">
+                      <p className="text-lg font-normal">Join us for a webinar created for telephone answering service (TAS) owners, management, and IT teams interested in best practices to secure shared email accounts like those used for dispatch, billing, and support. Discover new strategies and insights to navigate the challenges of shared email accounts, explore secure alternatives, and learn how to implement Multi-Factor Authentication (MFA) on these shared accounts without causing operational issues with your dispatchers and agents. </p>
+                      <div className="flex flex-col items-start gap-8">
+                          {/* Mapping over valuePropsData to render ValueProp components */}
+                          {valuePropsData.map((valueProp, index) => (
+                              <ValueProp key={index} name={valueProp.name} description={valueProp.description} />
+                          ))}
+                      </div>
+                  </div>
+              </div>
+              <div className="flex flex-col justify-center items-center bg-cover bg-center relative w-full" >
+                  <div className="flex flex-col items-start max-w-screen-md gap-12 text-rh-neutral-900 px-6 py-12 sm:py-16 lg:px-8">
+                      <div className="flex flex-col gap-16px">
+                          <h2 className="bold text-xl">Why attend?</h2>
+                          <div className="flex flex-col gap-8px">
+                              <div className="pl-16px">
+                                  <ul className="list-disc">
+                                      {/* Map over the eventReasonsMap and render each reason as a list item */}
+                                      {whyAttendList.map((reason, index) => (
+                                          <li key={index}>{reason}</li>
+                                      ))}
+                                  </ul>
+                              </div>
+                          </div>
+                      </div>
+                      <div className="flex flex-col gap-16px">
+                          <h2 className="bold text-xl">Who should attend?</h2>
+                          <div className="flex flex-col gap-8px">
+                              <p>Owners, management, and IT teams of Telephone Answering Services seeking to:</p>
+                              <div className="pl-16px">
+                                  <ul className="list-disc">
+                                      {/* Map over the eventReasonsMap and render each reason as a list item */}
+                                      {whoShouldAttendReasonsList.map((reason, index) => (
+                                          <li key={index}>{reason}</li>
+                                      ))}
+                                  </ul>
+                              </div>
+                          </div>
+                      </div>
+                      <div>
+                          <p>Reserve your spot now and take one step towards a more secure, efficient, and compliant TAS operation.</p>
+                      </div>
+                  </div>
+              </div>
+
           </div>
 
           <Footer />

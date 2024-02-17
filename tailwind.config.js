@@ -74,6 +74,10 @@ module.exports = {
         '5xl': ['48px', '58px'],
         '6xl': ['60px', '72px'],
         '7xl': ['72px', '86px'],
+      },
+      boxShadow: {
+      //inset 0 0 0 1000px rgba(12,83,148,.95)',
+        'rh-blue-transparent': 'inset 0 0 0 1000px rgba(12,83,148,.95)',
       }
     },
   },
