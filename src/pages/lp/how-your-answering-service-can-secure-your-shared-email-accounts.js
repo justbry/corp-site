@@ -11,9 +11,11 @@ import CheckIcon from '@mui/icons-material/Check';
 import Link from "@mui/material/Link";
 import {useForm} from "react-hook-form";
 
-function LetsTalk(props) {
+function LetsTalk({alignment = 'center'}) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
+    const alignmentStyle = alignment === 'left' ? 'justify-left' : 'justify-center';
+
 
     const onSubmit = async (data) => {
         try {
@@ -31,7 +33,7 @@ function LetsTalk(props) {
         );
     } else {
         return (
-            <form name="2023TASCyberSecurityReport" className="flex flex-row justify-center items-start gap-2 w-full" onSubmit={handleSubmit(onSubmit)}>
+            <form name="2023TASCyberSecurityReport" className={`flex flex-row ${alignmentStyle} items-start gap-2 w-full`} onSubmit={handleSubmit(onSubmit)}>
                 <div className="relative w-1/2 max-w-[300px]">
                     <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
                         E-mail
@@ -67,17 +69,19 @@ function LetsTalk(props) {
     }
 }
 
-function ValueProp(props){
+function ValueProp(props) {
     return (
-        <Box>
-            <Typography sx={{ fontSize: 24, fontWeight: 400 }}>{props.name}</Typography>
-            <Typography sx={{ fontSize: 18, fontWeight: 400, color: '#F2F5F7' }}>{props.description}</Typography>
-        </Box>
-    )
+        <div>
+            <h3 className="text-xl font-medium">{props.name}</h3>
+            <p className="text-base font-normal text-rh-neutral-200">{props.description}</p>
+        </div>
+    );
 }
 
 
 export default function Home() {
+    
+    const title = "How Your Answering Service Can Secure Shared Email Accounts";
 
     const valuePropsData = [
         { name: "Understanding the Risks of Shared Email Accounts", description: "Uncover the hidden dangers these accounts pose to your business, from increased vulnerability to security breaches to potential regulatory compliance issues. Learn why this is a risk to your business and why you should make changes." },
@@ -100,9 +104,9 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>How Your Answering Services Can Secure Your Shared Email Accounts | Relay Hawk</title>
+        <title>{title} | Relay Hawk</title>
           <link rel="canonical" href="https://www.relayhawk.com/lp/how-your-answering-services-can-secure-your-shared-email-accounts" />
-          <meta name="title" property="og:title" content="How Your Answering Services Can Secure Your Shared Email Accounts" />
+          <meta name="title" property="og:title" content={title} />
           {/* todo */}
           {/*<meta name="description" property="og:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />*/}
           {/*<meta name="url" property="og:url" content="https://www.relayhawk.com/lp/telephone-answering-services-cybersecurity-report" />*/}
@@ -113,7 +117,7 @@ export default function Home() {
           {/* twitter information */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:site" content="@relay_hawk" />
-          <meta name="twitter:title" content="How Your Answering Services Can Secure Your Shared Email Accounts" />
+          <meta name="twitter:title" content={title} />
           {/* todo: this */}
           {/*<meta name="twitter:description" content="See how your answering service's cybersecurity compares to the rest of the industry." />*/}
           {/* todo: add image*/}
@@ -125,8 +129,13 @@ export default function Home() {
         {/*  todo: i feel like the there needs to be a "webinar" tag above the h1*/}
           <div className="flex flex-col justify-center items-center">
               <div className="flex flex-col items-center pt-32 pb-32 max-w-screen-lg gap-8 px-3 sm:pt-48 sm:pb-48">
-                  <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl text-center">How Your Answering Service Can Secure Your Shared Email Accounts</h1>
-                  <p className="text-2xl leading-8 text-rh-neutral-800 text-center">Register now and save your spot for our webinar on Feb 27 at 4:00 PM EST.</p>
+                  <div className="flex flex-col items-center max-w-screen-lg gap-4px px-3">
+                  <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
+                      WEBINAR
+                  </div>
+                  <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl text-center">{title}</h1>
+                  </div>
+                      <p className="text-2xl leading-8 text-rh-neutral-800 text-center">Register now and save your spot for our webinar on Feb 27 at 4:00 PM EST.</p>
                   <LetsTalk />
               </div>
               <div className="flex flex-col justify-center items-center bg-cover bg-center relative w-full shadow-rh-blue-transparent" style={{backgroundImage: 'url(/images/operator-1.webp)'}}>
@@ -169,8 +178,9 @@ export default function Home() {
                               </div>
                           </div>
                       </div>
-                      <div>
-                          <p>Reserve your spot now and take one step towards a more secure, efficient, and compliant TAS operation.</p>
+                      <div className="flex flex-col gap-32px">
+                          <p>Register now and take one step towards a more secure, efficient, and compliant answering service.</p>
+                      <LetsTalk alignment="left"  />
                       </div>
                   </div>
               </div>
