@@ -19,7 +19,7 @@ function LetsTalk({alignment = 'center'}) {
 
     const onSubmit = async (data) => {
         try {
-            setSubmitted(true);
+            window.location.href = 'https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ';
         } catch (error) {
             console.error(error);
         }
@@ -33,7 +33,7 @@ function LetsTalk({alignment = 'center'}) {
         );
     } else {
         return (
-            <form name="2023TASCyberSecurityReport" className={`flex flex-row ${alignmentStyle} items-start gap-2 w-full`} onSubmit={handleSubmit(onSubmit)}>
+            <form name="WebinarSharedEmailAccounts" className={`WebinarSharedEmailAccounts flex flex-row ${alignmentStyle} items-start gap-2 w-full`} onSubmit={handleSubmit(onSubmit)}>
                 <div className="relative w-1/2 max-w-[300px]">
                     <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
                         E-mail
@@ -92,7 +92,7 @@ export default function Home() {
     const whyAttendList = [
         'Gain insights into the security vulnerabilities of shared email accounts and their impact on your business.',
         'Discover practical, secure alternatives to improve your operational practices.',
-        'Learn how to effectively implement MFA, enhancing the security of your shared accounts.'
+        'Learn how to implement MFA that will work for companies that must share the MFA codes with many employees.'
     ];
 
     const whoShouldAttendReasonsList = [
@@ -178,9 +178,9 @@ export default function Home() {
                               </div>
                           </div>
                       </div>
-                      <div className="flex flex-col gap-32px">
+                      <div className="flex flex-col gap-32px items-center w-full text-center">
                           <p>Register now and take one step towards a more secure, efficient, and compliant answering service.</p>
-                      <LetsTalk alignment="left"  />
+                      <LetsTalk  />
                       </div>
                   </div>
               </div>

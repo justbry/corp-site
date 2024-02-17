@@ -77,7 +77,7 @@ module.exports = {
       },
       boxShadow: {
       //inset 0 0 0 1000px rgba(12,83,148,.95)',
-        'rh-blue-transparent': 'inset 0 0 0 1000px rgba(12,83,148,.95)',
+        'rh-blue-transparent': 'inset 0 0 0 1000px rgba(12,83,148,.97)',
       }
     },
   },
