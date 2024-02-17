@@ -83,7 +83,7 @@ export default function Home() {
     
     const title = "How Your Answering Service Can Secure Shared Email Accounts";
     const description = "Learn about the risks of using shared email accounts, find out about safer options, and learn how to easily add MFA to protect your shared accounts in our upcoming webinar."
-    const url = "https://www.relayhawk.com/lp/how-your-answering-services-can-secure-your-shared-email-accounts"
+    const url = "https://www.relayhawk.com/lp/how-your-answering-service-can-secure-your-shared-email-accounts"
     const imageURL = "https://www.relayhawk.com/images/how-your-answering-service-can-secure-shared-email-accounts.png"
 
     const valuePropsData = [
