@@ -5,7 +5,7 @@ import Event from "@/pages/events/components/event";
 import Head from "@/components/Head";
 
 export default function Home() {
-    const eventName = "OnviSource Equipment Owners Association 2.0 Annual Meeting"
+    const eventName = "OEO Association 2.0 Annual Meeting"
     const year = "2024"
     const pageTitle = `${year} ${eventName}`
     const description = `Learn how Relay Hawk is securing answering services at the ${year} ${eventName}.`
