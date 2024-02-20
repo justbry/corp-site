@@ -19,6 +19,7 @@ function LetsTalk({alignment = 'center'}) {
 
     const onSubmit = async (data) => {
         try {
+            setSubmitted(true);
             window.location.href = 'https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ';
         } catch (error) {
             console.error(error);
