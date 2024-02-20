@@ -22,7 +22,6 @@ function LetsTalk({alignment = 'center'}) {
     const onSubmit = async (data) => {
         try {
             setSubmitted(true);
-            // window.location.href = registration_url;
             // we can't change the window location because we need there is a race condition with the HubSpot js to submit the form information to HubSpot
             window.open(registration_url, '_blank');
         } catch (error) {
@@ -33,7 +32,7 @@ function LetsTalk({alignment = 'center'}) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                We are redirecting you to complete the registration. If you are not redirected, <a href={registration_url}>click here</a>.
+                We are opening a new tab for you to complete the registration. If you the new tab does not open, <a href={registration_url}>click here</a>.
             </div>
         );
     } else {
