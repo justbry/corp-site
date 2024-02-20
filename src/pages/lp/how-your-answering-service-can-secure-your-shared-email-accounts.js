@@ -12,6 +12,8 @@ import Link from "@mui/material/Link";
 import {useForm} from "react-hook-form";
 
 function LetsTalk({alignment = 'center'}) {
+    const registration_url = "https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ#/registration"
+
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
     const alignmentStyle = alignment === 'left' ? 'justify-left' : 'justify-center';
@@ -20,7 +22,7 @@ function LetsTalk({alignment = 'center'}) {
     const onSubmit = async (data) => {
         try {
             setSubmitted(true);
-            window.location.href = 'https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ';
+            window.location.href = registration_url;
         } catch (error) {
             console.error(error);
         }
@@ -29,12 +31,11 @@ function LetsTalk({alignment = 'center'}) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                Thank you for registering! We will send you a calendar invite with the webinar information.
+                We are redirecting you to complete the registration. If you are not redirected, <a href={registration_url}>click here</a>.
             </div>
         );
     } else {
         return (
-            // <form name="2023TASCyberSecurityReport" className="flex flex-row justify-center items-start gap-2 w-full" onSubmit={handleSubmit(onSubmit)}>
             <form name="WebinarSharedEmailAccounts" className={`flex flex-row ${alignmentStyle} items-start gap-2 w-full`} onSubmit={handleSubmit(onSubmit)}>
                 <div className="relative w-1/2 max-w-[300px]">
                     <label htmlFor="email" className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
