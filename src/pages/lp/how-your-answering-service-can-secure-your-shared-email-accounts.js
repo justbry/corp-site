@@ -32,7 +32,7 @@ function LetsTalk({alignment = 'center'}) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                We are opening a new tab for you to complete the registration. If you the new tab does not open, <a href={registration_url}>click here</a>.
+                We are opening a new tab for you to complete the registration. If you the new tab does not open, <a href={registration_url} className="underline text-rh-blue-700">click here</a>.
             </div>
         );
     } else {
