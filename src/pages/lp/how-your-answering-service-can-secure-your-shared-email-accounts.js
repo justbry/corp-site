@@ -12,6 +12,8 @@ import Link from "@mui/material/Link";
 import {useForm} from "react-hook-form";
 
 function LetsTalk({alignment = 'center'}) {
+    const registration_url = "https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ#/registration"
+
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
     const alignmentStyle = alignment === 'left' ? 'justify-left' : 'justify-center';
@@ -19,7 +21,9 @@ function LetsTalk({alignment = 'center'}) {
 
     const onSubmit = async (data) => {
         try {
-            window.location.href = 'https://us06web.zoom.us/meeting/register/tZYoc-6srzsjGtUzPkeD2lrVo6DZM6A9eVHQ';
+            setSubmitted(true);
+            // we can't change the window location because we need there is a race condition with the HubSpot js to submit the form information to HubSpot
+            window.open(registration_url, '_blank');
         } catch (error) {
             console.error(error);
         }
@@ -28,7 +32,7 @@ function LetsTalk({alignment = 'center'}) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                Thank you for registering! We will send you a calendar invite with the webinar information.
+                We are opening a new tab for you to complete the registration. If you the new tab does not open, <a href={registration_url} className="underline text-rh-blue-700">click here</a>.
             </div>
         );
     } else {
