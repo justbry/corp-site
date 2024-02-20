@@ -22,7 +22,9 @@ function LetsTalk({alignment = 'center'}) {
     const onSubmit = async (data) => {
         try {
             setSubmitted(true);
-            window.location.href = registration_url;
+            // window.location.href = registration_url;
+            // we can't change the window location because we need there is a race condition with the HubSpot js to submit the form information to HubSpot
+            window.open(registration_url, '_blank');
         } catch (error) {
             console.error(error);
         }
