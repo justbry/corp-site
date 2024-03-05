@@ -61,6 +61,11 @@ module.exports = {
         destination: '/events/gltsa-2023',
         permanent: false,
       },
+      {
+        source: '/lp/telephone-answering-services-cybersecurity-report',
+        destination: 'https://survey.alchemer.com/s3/7736943/The-TAS-State-of-Cybersecurity-2024',
+        permanent: false,
+      },
     ]
   },
 };
