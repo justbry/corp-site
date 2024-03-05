@@ -63,7 +63,7 @@ module.exports = {
       },
       {
         source: '/lp/tas-state-of-cybersecurity',
-        destination: 'https://survey.alchemer.com/s3/7736943/The-TAS-State-of-Cybersecurity-2024',
+        destination: 'https://survey.relayhawk.com/s3/f8dbb1779445',
         permanent: false,
       },
     ]
