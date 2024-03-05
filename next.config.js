@@ -62,7 +62,7 @@ module.exports = {
         permanent: false,
       },
       {
-        source: '/lp/telephone-answering-services-cybersecurity-report',
+        source: '/lp/tas-state-of-cybersecurity',
         destination: 'https://survey.alchemer.com/s3/7736943/The-TAS-State-of-Cybersecurity-2024',
         permanent: false,
       },
