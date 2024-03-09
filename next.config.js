@@ -43,7 +43,7 @@ module.exports = {
       },
       {
         source: '/event',
-        destination: '/events/atsi-2023',
+        destination: '/events/oeo-2024',
         permanent: false,
       },
       {
