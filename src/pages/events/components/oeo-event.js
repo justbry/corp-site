@@ -7,6 +7,237 @@ import {useForm} from "react-hook-form";
 import CheckIcon from "@mui/icons-material/Check";
 import Image from "next/image";
 
+function RansomwareWorkshopTwo() {
+    return (
+        <div className="flex flex-col w-full bg-rh-blue-900 items-center">
+            <div className=" flex flex-col py-128px px-16px gap-64px max-w-[800px]">
+                <div>
+                <h2 className="mb-4 text-3xl font-semibold leading-snug text-white md:text-[40px]">
+                    <span className="pr-0.5">Ransomware workshop</span>
+                </h2>
+                <p className="mb-8 text-base leading-relaxed text-white md:pr-10">
+                    How will your company respond to a ransomware attack? OEO attendees who schedule a meeting before March 22nd will receive a free ransomware workshop if you sign up for our TAS Security Starter Package.
+                </p>
+                <a
+                    href="https://meetings.hubspot.com/justin-massey"
+                    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"
+                >
+                    Schedule a call
+                </a>
+                </div>
+            </div>
+
+        </div>
+    )
+}
+
+function RansomwareWorkshop() {
+    return (
+        <section className="bg-white py-20 dark:bg-dark lg:py-[120px]">
+            <div className="container w-full">
+                <div className="relative overflow-hidden">
+                    <div className="flex flex-wrap items-stretch">
+                        <div className="w-full lg:w-6/12">
+                            <div className="relative bg-rh-blue-900 px-6 py-[65px] dark:bg-dark-2 sm:px-10 md:px-14 lg:pl-[70px] lg:pr-0">
+                                <h2 className="mb-4 text-3xl font-semibold leading-snug text-white md:text-[40px]">
+                                    <span className="pr-0.5">Ransomware Workshop</span>
+                                </h2>
+                                <p className="mb-8 text-base leading-relaxed text-white md:pr-10">
+                                    How will your company respond to a ransomware attack? OEO attendees who schedule a meeting before March 22nd will receive a free ransomware workshop if you sign up for our TAS Security Starter Package.
+                                </p>
+                                <a
+                                    href="javascript:void(0)"
+                                    className="inline-block rounded-md border border-transparent bg-rh-blue-500 px-7 py-3 text-base font-medium text-white transition hover:bg-opacity-90"
+                                >
+                                    Explore
+                                </a>
+
+                                <div>
+                  <span className="absolute bottom-0 left-0">
+                    <svg
+                        width="33"
+                        height="33"
+                        viewBox="0 0 33 33"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                          cx="6.288"
+                          cy="25.9913"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 25.9913)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="25.9911"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 25.9911)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="25.9911"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 25.9911)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="6.288"
+                          cy="13.6944"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 13.6944)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="13.6942"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 13.6942)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="13.6942"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 13.6942)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="6.288"
+                          cy="1.3973"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 1.3973)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="1.39755"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 1.39755)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="1.39755"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 1.39755)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                    </svg>
+                  </span>
+                                    <span className="absolute right-0 top-0 z-10 lg:right-[-100px]">
+                    <svg
+                        width="33"
+                        height="33"
+                        viewBox="0 0 33 33"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                          cx="6.288"
+                          cy="25.9913"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 25.9913)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="25.9911"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 25.9911)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="25.9911"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 25.9911)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="6.288"
+                          cy="13.6944"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 13.6944)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="13.6942"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 13.6942)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="13.6942"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 13.6942)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="6.288"
+                          cy="1.3973"
+                          r="1.39737"
+                          transform="rotate(-90 6.288 1.3973)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="18.5849"
+                          cy="1.39755"
+                          r="1.39737"
+                          transform="rotate(-90 18.5849 1.39755)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                      <circle
+                          cx="30.7216"
+                          cy="1.39755"
+                          r="1.39737"
+                          transform="rotate(-90 30.7216 1.39755)"
+                          fill="white"
+                          fill-opacity="0.44"
+                      />
+                    </svg>
+                  </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="w-full lg:w-6/12">
+                            <div className="relative hidden h-full w-full overflow-hidden lg:block">
+                                <div className="absolute -left-20 top-[-10%] h-[200%] w-[120px] rotate-12 bg-dark dark:bg-dark-2"></div>
+
+                                <img
+                                    src="https://cdn.tailgrids.com/2.0/image/marketing/images/cta/image-02.jpg"
+                                    alt="image"
+                                    className="h-full w-full object-cover object-center"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 function LetsTalk(props) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
@@ -136,11 +367,13 @@ export default function Event({eventName, year}) {
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
                 {/* todo: make hero take up more space and have breakpoints */}
-                <div className=" flex flex-col items-center py-64px px-16px gap-64px max-w-[800px]">
+                <div className=" flex flex-col items-center py-128px px-16px gap-64px max-w-[800px]">
                     <div className=" flex flex-col gap-24px">
-                        <Typography variant="h1" textAlign="center">Welcome to {eventName} {year}!</Typography>
-                        <Typography variant="h2" textAlign="center">Relay Hawk can help secure your answering service</Typography>
+                        {/*<Typography variant="h1" textAlign="center">Welcome to {eventName} {year}!</Typography>*/}
+                        <Typography variant="h1" textAlign="center">One security breach compromises customer data</Typography>
+                        <Typography variant="h2" textAlign="center">Relay Hawk helps prevent cybersecurity incidents</Typography>
                     </div>
+                    <div className=" flex flex-col gap-12px items-center">
                     <Link href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">
                         <button
                             // className=" bg-rh-green-600 shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_1px_3px_hsla(0,0%,0%,0.2)]"
@@ -152,26 +385,34 @@ export default function Event({eventName, year}) {
                             shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)]
                             hover:bg-rh-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
                         >
-                            Schedule a Call
+                            Schedule a call with the founder
                         </button>
                     </Link>
+                    <Link href="/secure-your-business">
+                        <div className=" text-sm">
+                        Not ready to book a call? Request more information.
+                        </div>
+                    </Link>
+                    </div>
                 </div>
             </Box>
+            <RansomwareWorkshopTwo />
             {/*  value props */}
-            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
-                <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
-                    maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
-                    <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
-                    <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>
-                        <Typography sx={{ fontSize: 30, fontWeight: 400 }}>We're here to help you with:</Typography>
-                        <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />
-                        <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />
-                        <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
-                        <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
-                    </Box>
-                    <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
-                </Box>
-            </Box>
+            {/*<RansomwareWorkshop />*/}
+            {/*<Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>*/}
+            {/*    <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',*/}
+            {/*        maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>*/}
+            {/*        /!*<Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>Exclusive offer for OEO attendees.</Typography>*!/*/}
+            {/*        <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>*/}
+            {/*            <Typography sx={{ fontSize: 30, fontWeight: 400 }}>Exclusive offer for OEO attendees</Typography>*/}
+            {/*            <ValueProp name="Ransomware Protection" description="Prioritize changes to reduce the likelihood of a ransomware attack" />*/}
+            {/*            <ValueProp name="Remote Operators" description="Address remote configuration issues before the attackers exploit them." />*/}
+            {/*            <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />*/}
+            {/*            <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />*/}
+            {/*        </Box>*/}
+            {/*        <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>*/}
+            {/*    </Box>*/}
+            {/*</Box>*/}
             <SectionSocialProof />
             {/*  why section */}
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover'  }}>
