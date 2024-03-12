@@ -419,7 +419,7 @@ export default function Event({eventName, year}) {
                 <Box sx={{ display: 'flex', flexDirection: 'row',}}>
                     <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
                         maxWidth: '800px', gap: '48px', color: '#ffffff' }}>
-                        <Typography variant="h2" sx={{ fontWeight: '400' }}>Why Relay Hawk?</Typography>
+                        <Typography variant="h2" sx={{ fontWeight: '400' }}>Don't have a Chief Security Officer? We act as one.</Typography>
                         <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
                             <ValueProp
                                 name="We know the answering service industry."
