@@ -62,6 +62,11 @@ module.exports = {
         permanent: false,
       },
       {
+        source: '/naeo',
+        destination: '/events/naeo-2024',
+        permanent: false,
+      },
+      {
         source: '/gltsa',
         destination: '/events/gltsa-2023',
         permanent: false,
