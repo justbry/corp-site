@@ -1,7 +1,7 @@
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
 import * as React from "react";
-import Event from "@/pages/events/components/event";
+import Event from "@/pages/events/components/naeo-event";
 import Head from "@/components/Head";
 
 export default function Home() {

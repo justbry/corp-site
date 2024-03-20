@@ -1,9 +1,19 @@
 import * as React from "react";
 import {useForm} from "react-hook-form";
+import { Fragment } from "react";
 
-export default function EmailFormSubmission({ children = "Learn More" }) {
+export default function EmailFormSubmission({ children = "Learn More", submittedText }) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
+
+    const defaultSubmittedText = (
+        <Fragment>
+            Thank you for reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className="text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
+        </Fragment>
+    );
+
+    // Use the provided submittedText prop if available, otherwise use the default
+    const finalSubmittedText = submittedText || defaultSubmittedText;
 
     function onSubmit() {
         setSubmitted(true)
@@ -11,14 +21,15 @@ export default function EmailFormSubmission({ children = "Learn More" }) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
+                {/*Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
+                {finalSubmittedText}
             </div>
         )
     } else {
         return (
-            <div>
             <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="flex flex-col w-full md:flex-row justify-center gap-16px">
+                <div className=" flex flex-col gap-12px items-center">
+                    <div className="flex flex-col w-full md:flex-row justify-center gap-16px">
                 <div className="relative md:w-[300px] md:min-w-[300px]">
                     <label htmlFor="email"
                            className="absolute -top-2 left-2 inline-block bg-white px-1 text-xs font-medium text-rh-neutral-900">
@@ -57,8 +68,12 @@ export default function EmailFormSubmission({ children = "Learn More" }) {
                     {children}
                 </button>
             </div>
-            </form>
-            </div>
+                    <div className=" text-sm">
+                        By registering you agree to Relay Hawk's <a href="/legal/privacy-policy">Privacy Policy</a>.
+                    </div>
+                </div>
+                </form>
+
         )
     }
 }
