@@ -8,6 +8,8 @@ import CheckIcon from "@mui/icons-material/Check";
 import Image from "next/image";
 import EmailFormSubmission from "@/components/email-form-submission";
 
+const postSubmission = (<Fragment>Thank you your signing up for the webinar. You will receive a confirmation email with the webinar information. Would you like to sign up for all future cybersecurity webinars for answering services hosted by Relay Hawk?</Fragment>)
+
 function RansomwareWorkshopTwo() {
     return (
         <div className="flex flex-col w-full bg-rh-blue-900 items-center">
@@ -17,14 +19,17 @@ function RansomwareWorkshopTwo() {
                     <span className="pr-0.5">Ransomware webinar</span>
                 </h2>
                 <p className="mb-8 text-base leading-relaxed text-white md:pr-10">
-                    How will your company respond to a ransomware attack? On April 3, 2024, you can walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. Afterward, you will know how your business can better detect and respond to a ransomware attack.
+                    How will your company respond to a ransomware attack? On April 3 at 2 PM ET, you can walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. Afterward, you will know how your business can better detect and respond to a ransomware attack.
                 </p>
-                <a
-                    href="https://meetings.hubspot.com/justin-massey"
-                    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"
-                >
-                    Schedule a call
-                </a>
+                {/*<a*/}
+                {/*    href="https://meetings.hubspot.com/justin-massey"*/}
+                {/*    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"*/}
+                {/*>*/}
+                {/*    Schedule a call*/}
+                {/*</a>*/}
+                    <EmailFormSubmission theme="dark" align="left" submittedText={postSubmission}>
+                        Register
+                    </EmailFormSubmission>
                 </div>
             </div>
 
@@ -321,7 +326,7 @@ function SectionSocialProof(){
             <Box sx={{  display: 'flex', flexDirection: 'column', paddingTop: '72px', paddingBottom: '72px',  paddingRight: '24px',  paddingLeft: '24px',
                 maxWidth: '800px', gap: '72px'}}>
                 <div className=" flex flex-col gap-48px">
-                    <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Answering services that trust us</Typography>
+                    <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Answering services that trust Relay Hawk</Typography>
                     {/*<Typography>Here are just a few answering services that trust Relay Hawk:</Typography>*/}
                     <Box sx={{ display: 'flex', flexDirection: 'row', gap: '64px', alignItems: 'center', justifyContent: 'center', width: '100%', flexWrap: 'wrap' }}>
                         <Box sx={{width: '200px'}}>
@@ -367,7 +372,6 @@ export default function Event({eventName, year}) {
     // const postSubmission = (<Fragment>
     //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
     // </Fragment>);
-    const postSubmission = (<Fragment>Thank you your signing up for the webinar. You will receive a confirmation email with the webinar information. Would you like to sign up for all future cybersecurity webinars hosted by Relay Hawk?</Fragment>)
     return (
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
@@ -376,7 +380,7 @@ export default function Event({eventName, year}) {
                     <div className=" flex flex-col gap-24px">
                         {/*<Typography variant="h1" textAlign="center">Welcome to {eventName} {year}!</Typography>*/}
                         <Typography variant="h1" textAlign="center">How will you respond to a ransomware attack?</Typography>
-                        <Typography variant="h2" textAlign="center">Register for a webinar on April 3 to learn how you can better detect and respond to a ransomware attack.</Typography>
+                        <Typography variant="h2" textAlign="center">Register for a webinar on April 3 at 2 PM ET to learn how you can better detect and respond to a ransomware attack.</Typography>
                     </div>
                     <div className=" flex flex-col gap-12px items-center">
                         {/*<EmailFormSubmission>*/}
@@ -429,7 +433,10 @@ export default function Event({eventName, year}) {
                             />
 
                         </Box>
-                        <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+                        {/*<Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>*/}
+                        {/*<EmailFormSubmission theme="dark" align="left">*/}
+                        {/*    Register*/}
+                        {/*</EmailFormSubmission>*/}
                     </Box>
                 </Box>
             </Box>
