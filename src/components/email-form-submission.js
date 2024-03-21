@@ -1,6 +1,7 @@
 import * as React from "react";
 import {useForm} from "react-hook-form";
 import { Fragment } from "react";
+import {GoogleTagManager, sendGTMEvent} from '@next/third-parties/google'
 
 export default function EmailFormSubmission({ children = "Learn More", submittedText , theme, align }) {
     const [submitted, setSubmitted] = React.useState(false);
@@ -18,6 +19,9 @@ export default function EmailFormSubmission({ children = "Learn More", submitted
     const finalAlign = align || defaultAlign;
 
     function onSubmit() {
+        sendGTMEvent('event', 'generate_lead')
+        sendGTMEvent({ 'event': 'generate_lead'})
+        console.log('here')
         setSubmitted(true)
     }
     if (submitted) {
