@@ -4,6 +4,9 @@ import Script from 'next/script'
 import { datadogRum } from '@datadog/browser-rum'
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
+import {GoogleTagManager} from "@next/third-parties/google";
+import { sendGTMEvent } from '@next/third-parties/google'
+import * as React from "react";
 
 
 const theme = createTheme({
@@ -103,22 +106,25 @@ export default function App({ Component, pageProps }) {
     }
   }, []);
 
+
+
   return (
       <>
-        <Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=AW-10967841404"/>
-        <Script
-          id='google-analytics'
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            
-              gtag('config', 'AW-10967841404');
-            `,
-        }}
-        />
+        <GoogleTagManager gtmId="GTM-K7TJWNM" />
+        {/*<Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=AW-10967841404"/>*/}
+        {/*<Script*/}
+        {/*  id='google-analytics'*/}
+        {/*  strategy="afterInteractive"*/}
+        {/*  dangerouslySetInnerHTML={{*/}
+        {/*    __html: `*/}
+        {/*      window.dataLayer = window.dataLayer || [];*/}
+        {/*      function gtag(){dataLayer.push(arguments);}*/}
+        {/*      gtag('js', new Date());*/}
+        {/*    */}
+        {/*      gtag('config', 'AW-10967841404');*/}
+        {/*    `,*/}
+        {/*}}*/}
+        {/*/>*/}
 
         <ThemeProvider theme={theme}>
           <Component {...pageProps} />
