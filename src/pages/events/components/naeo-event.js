@@ -27,7 +27,7 @@ function RansomwareWorkshopTwo() {
                 {/*>*/}
                 {/*    Schedule a call*/}
                 {/*</a>*/}
-                    <EmailFormSubmission theme="dark" align="left" submittedText={postSubmission}>
+                    <EmailFormSubmission theme="dark" align="left" submittedText={postSubmission} formName="WebinarRansomwareNAEO">
                         Register
                     </EmailFormSubmission>
                 </div>
@@ -384,7 +384,7 @@ export default function Event({eventName, year}) {
                     </div>
                     <div className=" flex flex-col gap-12px items-center">
                         {/*<EmailFormSubmission>*/}
-                        <EmailFormSubmission submittedText={postSubmission}>
+                        <EmailFormSubmission submittedText={postSubmission} formName="WebinarRansomwareNAEO">
                             Register
                         </EmailFormSubmission>
                     </div>

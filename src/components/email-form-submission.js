@@ -3,7 +3,7 @@ import {useForm} from "react-hook-form";
 import { Fragment } from "react";
 import {GoogleTagManager, sendGTMEvent} from '@next/third-parties/google'
 
-export default function EmailFormSubmission({ children = "Learn More", submittedText , theme, align }) {
+export default function EmailFormSubmission({ children = "Learn More", submittedText , theme, align, formName }) {
     const [submitted, setSubmitted] = React.useState(false);
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
 
@@ -33,7 +33,7 @@ export default function EmailFormSubmission({ children = "Learn More", submitted
         )
     } else {
         return (
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)} className={`${formName}`}>
                 <div className={` flex flex-col gap-12px ${finalAlign === 'center' ? 'items-center' : ''}`}>
                     <div className={`flex flex-col w-full md:flex-row ${finalAlign === 'center' ? 'justify-center' : ''} gap-16px`}>
                 <div className="relative md:w-[300px] md:min-w-[300px]">
