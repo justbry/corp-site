@@ -1,10 +1,17 @@
 import * as React from "react";
 
 export default function BlogCard({post}){
+    // Check if post is undefined or null
+    if (!post) {
+        return null; // or display a loading indicator or error message
+    }
+
+    const href = post.href || '#';
+
     return (
         <article key={post.id} className="flex flex-col items-start justify-between">
             <div className="relative w-full">
-                <a href={post.href}>
+                <a href={href}>
                     <img
                         src={post.imageUrl}
                         alt=""
