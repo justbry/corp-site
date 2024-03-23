@@ -9,6 +9,7 @@ import Image from "next/image";
 import EmailFormSubmission from "@/components/email-form-submission";
 import { Formik, Field, Form, ErrorMessage } from "formik";
 import { z } from 'zod';
+import {sendGTMEvent} from '@next/third-parties/google'
 
 const postSubmission = (<Fragment>Thank you your signing up for the webinar. You will receive a confirmation email with the webinar information. Would you like to sign up for all future cybersecurity webinars for answering services hosted by Relay Hawk?</Fragment>)
 //
@@ -684,19 +685,30 @@ export default function Event({eventName, year}) {
     // const postSubmission = (<Fragment>
     //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
     // </Fragment>);
+    function onSubmit() {
+        sendGTMEvent('event', 'generate_lead')
+        sendGTMEvent({ 'event': 'generate_lead'})
+    }
     return (
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
                 {/* todo: make hero take up more space and have breakpoints */}
-                <div className=" flex flex-col items-center py-128px px-16px gap-64px max-w-[1200px]">
-                    <div className=" flex flex-row">
-                        <div className=" flex flex-col gap-24px lg:w-1/2">
-                            <Typography variant="h1" textAlign="left">How will you respond to a ransomware attack?</Typography>
-                            <Typography variant="h2" textAlign="left">Register for a webinar on April 3 at 2 PM ET to learn how you can better detect and respond to a ransomware attack.</Typography>
+                <div className=" flex flex-col items-center py-64px lg:py-128px px-16px gap-64px max-w-[1200px]">
+                    <div className=" flex flex-row items-center flex-wrap w-full ">
+                        <div className=" flex flex-col w-full max-w-[460px] mx-auto">
+                            <span className="mb-5 block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
+                              Webinar
+                            </span>
+                            <h1 className="mb-4 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
+                                How will you respond to a ransomware attack?
+                            </h1>
+                            <h2 className="mb-9 text-base text-rh-blue-900">
+                                Register for a webinar on April 3, at 2 PM ET, to walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. You will learn how to better detect and respond to a ransomware attack.
+                            </h2>
                         </div>
-                        <div className="w-full px-4 lg:w-1/2">
+                        <div className="w-full px-4 lg:w-1/2 lg:p-6px">
                             <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
-                                <h2 className="mb-8 text-2xl font-bold !leading-[1.43] text-dark dark:text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
+                                <h2 className="mb-8 text-2xl font-bold !leading-[1.43] text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
                                     Register now
                                 </h2>
                                 {/*<p className="mb-8 text-base font-medium text-white">*/}
