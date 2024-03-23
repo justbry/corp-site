@@ -10,6 +10,7 @@ import EmailFormSubmission from "@/components/email-form-submission";
 import { Formik, Field, Form, ErrorMessage } from "formik";
 import { z } from 'zod';
 import {sendGTMEvent} from '@next/third-parties/google'
+import {useRouter} from "next/router";
 
 const postSubmission = (<Fragment>Thank you your signing up for the webinar. You will receive a confirmation email with the webinar information. Would you like to sign up for all future cybersecurity webinars for answering services hosted by Relay Hawk?</Fragment>)
 //
@@ -685,15 +686,31 @@ export default function Event({eventName, year}) {
     // const postSubmission = (<Fragment>
     //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
     // </Fragment>);
-    function onSubmit() {
-        sendGTMEvent('event', 'generate_lead')
-        sendGTMEvent({ 'event': 'generate_lead'})
-    }
+    const router = useRouter();
+
+    const onSubmit = async (values, { setSubmitting }) => {
+        try {
+            // Send GTM Event
+            sendGTMEvent('event', 'generate_lead');
+
+            // Redirect to the thank you page
+            await router.push('/events/naeo-2024-thank-you');
+
+            // Reset form if needed
+            // resetForm();
+
+            // Handle any other logic after successful submission
+        } catch (error) {
+            console.error('Error submitting form:', error);
+        } finally {
+            setSubmitting(false);
+        }
+    };
     return (
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
                 {/* todo: make hero take up more space and have breakpoints */}
-                <div className=" flex flex-col items-center py-64px lg:py-128px px-16px gap-64px">
+                <div className=" flex flex-col items-center pt-32px pb-64px lg:py-128px px-16px gap-64px">
                     <div className=" flex flex-row items-center flex-wrap w-full ">
                         <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
                             <span className="mb-5 block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
@@ -723,8 +740,10 @@ export default function Event({eventName, year}) {
                                             return error.formErrors.fieldErrors;
                                         }
                                     }}
+                                    onSubmit={onSubmit}
                                 >
-                                <Form className="WebinarRansomwareNAEO">
+                                    {({ isSubmitting }) => (
+                                <Form className="WebinarRansomwareNAEO" >
                                     <div className="-mx-2 flex flex-wrap">
                                         <div className="w-full px-2">
                                             <div className="mb-4">
@@ -766,6 +785,7 @@ export default function Event({eventName, year}) {
                                         </div>
                                     </div>
                                 </Form>
+                                        )}
                                 </Formik>
                             </div>
                         </div>
