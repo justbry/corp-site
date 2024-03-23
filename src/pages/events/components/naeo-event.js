@@ -693,14 +693,14 @@ export default function Event({eventName, year}) {
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
                 {/* todo: make hero take up more space and have breakpoints */}
-                <div className=" flex flex-col items-center py-64px lg:py-128px px-16px gap-64px max-w-[1200px]">
+                <div className=" flex flex-col items-center py-64px lg:py-128px px-16px gap-64px">
                     <div className=" flex flex-row items-center flex-wrap w-full ">
-                        <div className=" flex flex-col w-full max-w-[460px] mx-auto">
+                        <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
                             <span className="mb-5 block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
                               Webinar
                             </span>
                             <h1 className="mb-4 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                                How will you respond to a ransomware attack?
+                                How will your TAS respond to a ransomware attack?
                             </h1>
                             <h2 className="mb-9 text-base text-rh-blue-900">
                                 Register for a webinar on April 3, at 2 PM ET, to walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. You will learn how to better detect and respond to a ransomware attack.
