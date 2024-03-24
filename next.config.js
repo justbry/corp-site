@@ -43,7 +43,7 @@ module.exports = {
       },
       {
         source: '/event',
-        destination: '/events/oeo-2024',
+        destination: '/events/naeo-2024',
         permanent: false,
       },
       {
@@ -59,6 +59,11 @@ module.exports = {
       {
         source: '/oeo',
         destination: '/events/oeo-2024',
+        permanent: false,
+      },
+      {
+        source: '/naeo',
+        destination: '/events/naeo-2024',
         permanent: false,
       },
       {
