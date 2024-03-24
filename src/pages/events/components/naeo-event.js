@@ -840,7 +840,7 @@ export default function Event({eventName, year}) {
             {/*  why section */}
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(4,18,37,.95)', backgroundSize: 'cover'  }}>
                 <Box sx={{ display: 'flex', flexDirection: 'row',}}>
-                    <div className="flex flex-col max-w-[800px] py-64px gap-32px">
+                    <div className="flex flex-col max-w-[800px] py-64px gap-32px px-24px">
                     {/*<Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',*/}
                     {/*    maxWidth: '800px', gap: '48px', color: '#ffffff' }}>*/}
                         <h2 className="text-3xl font-bold text-white sm:text-4xl xl:text-3xl">Don't have a Chief Security Officer? We act as one.</h2>
