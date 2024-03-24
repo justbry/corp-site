@@ -320,23 +320,28 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
 function RansomwareWorkshopTwo() {
     return (
         <div className="flex flex-col w-full bg-rh-blue-900 items-center">
-            <div className=" flex flex-col py-128px px-16px gap-64px max-w-[800px]">
-                <div>
-                <h2 className="mb-4 text-3xl font-semibold leading-snug text-white md:text-[40px]">
-                    <span className="pr-0.5">Ransomware webinar</span>
-                </h2>
-                <p className="mb-8 text-base leading-relaxed text-white md:pr-10">
-                    How will your company respond to a ransomware attack? On April 3 at 2 PM ET, you can walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. Afterward, you will know how your business can better detect and respond to a ransomware attack.
-                </p>
-                {/*<a*/}
-                {/*    href="https://meetings.hubspot.com/justin-massey"*/}
-                {/*    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"*/}
-                {/*>*/}
-                {/*    Schedule a call*/}
-                {/*</a>*/}
-                    <EmailFormSubmission theme="dark" align="left" submittedText={postSubmission} formName="WebinarRansomwareNAEO">
-                        Register
-                    </EmailFormSubmission>
+            <div className=" flex flex-col py-64px px-16px gap-64px max-w-[1200px]">
+                <div className="items-center flex flex-col gap-32px w-full">
+                    <div className="flex flex-col gap-16px w-full">
+                        <h1 className="text-3xl font-bold text-white sm:text-4xl xl:text-3xl">Where will the ransomware attack start?</h1>
+                        <h2 className="text-3xl text-base text-white">We will provide recommendations to secure the most likely sources of initial compromise.</h2>
+                    </div>
+                    <Image src="/images/amtelco_diagram.png" alt="Ambs Call Center" layout="responsive" height={0} width={0}/>
+                {/*<h2 className="mb-4 text-3xl font-semibold leading-snug text-white md:text-[40px]">*/}
+                {/*    <span className="pr-0.5">Ransomware webinar</span>*/}
+                {/*</h2>*/}
+                {/*<p className="mb-8 text-base leading-relaxed text-white md:pr-10">*/}
+                {/*    How will your company respond to a ransomware attack? On April 3 at 2 PM ET, you can walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. Afterward, you will know how your business can better detect and respond to a ransomware attack.*/}
+                {/*</p>*/}
+                {/*/!*<a*!/*/}
+                {/*/!*    href="https://meetings.hubspot.com/justin-massey"*!/*/}
+                {/*/!*    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"*!/*/}
+                {/*/!*>*!/*/}
+                {/*/!*    Schedule a call*!/*/}
+                {/*/!*</a>*!/*/}
+                {/*    <EmailFormSubmission theme="dark" align="left" submittedText={postSubmission} formName="WebinarRansomwareNAEO">*/}
+                {/*        Register*/}
+                {/*    </EmailFormSubmission>*/}
                 </div>
             </div>
 
@@ -630,12 +635,25 @@ function CheckItem({children}){
 function SectionSocialProof(){
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  backgroundColor: '#ffffff'  }}>
-            <Box sx={{  display: 'flex', flexDirection: 'column', paddingTop: '72px', paddingBottom: '72px',  paddingRight: '24px',  paddingLeft: '24px',
-                maxWidth: '800px', gap: '72px'}}>
-                <div className=" flex flex-col gap-48px">
-                    <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Answering services that trust Relay Hawk</Typography>
-                    {/*<Typography>Here are just a few answering services that trust Relay Hawk:</Typography>*/}
+            <div className="flex flex-col max-w-[800px] py-64px">
+                <div className=" flex flex-col gap-48px max-w-800">
+                    <h2 className="text-3xl font-bold text-rh-blue-900 sm:text-4xl xl:text-3xl text-center">Answering services that trust Relay Hawk</h2>
                     <Box sx={{ display: 'flex', flexDirection: 'row', gap: '64px', alignItems: 'center', justifyContent: 'center', width: '100%', flexWrap: 'wrap' }}>
+                        <Box sx={{width: '200px'}}>
+                            <Link href="https://callcenterusa.com/">
+                                <Image src="/images/customers/callcenterusa.png" alt="Call Center USA" layout="responsive" height={0} width={0}/>
+                            </Link>
+                        </Box>
+                        <Box sx={{width: '200px'}}>
+                            <Link href="https://alwaysanswer.com/">
+                                <Image src="/images/customers/alwaysanswer.webp" alt="Always Answer" layout="responsive" height={0} width={0}/>
+                            </Link>
+                        </Box>
+                        <Box sx={{width: '200px'}}>
+                            <Link href="https://www.directlineinc.com/">
+                                <Image src="/images/customers/direct_line.png" alt="Direct Line Tele Response" layout="responsive" height={0} width={0}/>
+                            </Link>
+                        </Box>
                         <Box sx={{width: '200px'}}>
                             <Link href="https://www.ambscallcenter.com/">
                                 <Image src="/images/customers/ambs.svg" alt="Ambs Call Center" layout="responsive" height={0} width={0}/>
@@ -654,7 +672,7 @@ function SectionSocialProof(){
                     </Box>
                 </div>
                 {/*<LetsTalk />*/}
-            </Box>
+            </div>
         </Box>
     )
 }
@@ -663,7 +681,7 @@ function SectionProtect(){
     return (
         <div className="flex flex-col justify-center items-center">
             <div className="flex flex-col flex-start py-48px px-24px max-w-[800px] gap-24px">
-                <h3 className="text-3xl text-rh-neutral-800">Protect your answering service</h3>
+                <h2 className="text-3xl font-bold text-rh-blue-900 sm:text-4xl xl:text-3xl">Protect your answering service</h2>
                 <p className="text-xl text-rh-neurtal-800">Relay Hawk provides a wide variety of security solutions to protect your answering service including risk assessments, vulnerability scanning, and penetration testing. Relay Hawk combines all of this into a single tool that will:</p>
                 <div className="flex flex-col gap-32px">
                     <CheckItem>Identify and prioritize security issues</CheckItem>
@@ -713,15 +731,21 @@ export default function Event({eventName, year}) {
                 <div className=" flex flex-col items-center pt-32px pb-64px lg:py-128px px-16px gap-64px">
                     <div className=" flex flex-row items-center flex-wrap w-full ">
                         <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
-                            <span className="mb-5 block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
+                            <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
                               Webinar
                             </span>
-                            <h1 className="mb-4 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
+                            <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
                                 How will your TAS respond to a ransomware attack?
                             </h1>
-                            <h2 className="mb-9 text-base text-rh-blue-900">
-                                Register for a webinar on April 3, at 2 PM ET, to walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. You will learn how to better detect and respond to a ransomware attack.
+                            <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
+                              April 3rd, 2:00pm - 3:00pm ET
+                            </span>
+                            <h2 className="mb-16px text-base text-rh-blue-900">
+                                Learn how to prepare for, detect, and respond to ransomware attacks in your Amtelco IT environment with our upcoming webinar. We'll cover practical steps for getting ready before an attack happens, spotting an attack as it starts, and what to do if your Amtelco IT system is targeted.
                             </h2>
+                            <span className="mb-32px block text-base text-rh-blue-900">
+                              Can't attend the webinar? Register and we will send you the recording.
+                            </span>
                         </div>
                         <div className="w-full px-4 lg:w-1/2 lg:p-6px">
                             <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
@@ -729,7 +753,7 @@ export default function Event({eventName, year}) {
                                     Register now
                                 </h2>
                                 {/*<p className="mb-8 text-base font-medium text-white">*/}
-                                {/*    Lorem ipsum dolor sit amet, consectetur adipiscing elit.*/}
+                                {/*    🗓️ April 3, at 2 PM Eastern Time*/}
                                 {/*</p>*/}
                                 <Formik
                                     initialValues={{ firstName: "", lastName: "", email: "" }}
@@ -775,13 +799,16 @@ export default function Event({eventName, year}) {
                                                 />
                                             </div>
                                         </div>
-                                        <div className="w-full px-2">
+                                        <div className="w-full px-2 flex flex-col gap-16px">
                                             <button
                                                 type="submit"
                                                 className="flex w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
                                             >
                                                 Register
                                             </button>
+                                            <div className="text-sm text-white text-center">
+                                            By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
+                                            </div>
                                         </div>
                                     </div>
                                 </Form>
@@ -811,11 +838,13 @@ export default function Event({eventName, year}) {
             {/*</Box>*/}
             <SectionSocialProof />
             {/*  why section */}
-            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover'  }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  background: 'url(/images/operator-2.webp)', boxShadow: 'inset 0 0 0 1000px rgba(4,18,37,.95)', backgroundSize: 'cover'  }}>
                 <Box sx={{ display: 'flex', flexDirection: 'row',}}>
-                    <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',
-                        maxWidth: '800px', gap: '48px', color: '#ffffff' }}>
-                        <Typography variant="h2" sx={{ fontWeight: '400' }}>Don't have a Chief Security Officer? We act as one.</Typography>
+                    <div className="flex flex-col max-w-[800px] py-64px gap-32px">
+                    {/*<Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',  paddingRight: '24px',  paddingLeft: '24px',*/}
+                    {/*    maxWidth: '800px', gap: '48px', color: '#ffffff' }}>*/}
+                        <h2 className="text-3xl font-bold text-white sm:text-4xl xl:text-3xl">Don't have a Chief Security Officer? We act as one.</h2>
+                        {/*<Typography variant="h2" sx={{ fontWeight: '400' }}>Don't have a Chief Security Officer? We act as one.</Typography>*/}
                         <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', color: '#ffffff' }}>
                             <ValueProp
                                 name="We know the answering service industry."
@@ -839,7 +868,7 @@ export default function Event({eventName, year}) {
                         {/*<EmailFormSubmission theme="dark" align="left">*/}
                         {/*    Register*/}
                         {/*</EmailFormSubmission>*/}
-                    </Box>
+                    </div>
                 </Box>
             </Box>
             <SectionProtect />
