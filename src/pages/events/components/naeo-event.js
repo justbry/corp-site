@@ -709,7 +709,7 @@ export default function Event({eventName, year}) {
     const onSubmit = async (values, { setSubmitting }) => {
         try {
             // Send GTM Event
-            sendGTMEvent('event', 'generate_lead');
+            sendGTMEvent({ event: 'generate_lead' })
 
             // Redirect to the thank you page
             await router.push('/events/naeo-2024-thank-you');
