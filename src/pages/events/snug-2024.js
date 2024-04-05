@@ -1,11 +1,11 @@
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
 import * as React from "react";
-import Event from "@/pages/events/components/event";
+import Event from "@/pages/events/components/snug-event";
 import Head from "@/components/Head";
 
 export default function Home() {
-    const eventName = "TeamSNUG Annual Conference"
+    const eventName = "SNUG Conference"
     const year = "2024"
     const pageTitle = `${year} ${eventName}`
     const description = `Learn how Relay Hawk is securing answering services at the ${year} ${eventName}.`
