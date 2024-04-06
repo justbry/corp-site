@@ -43,7 +43,7 @@ module.exports = {
       },
       {
         source: '/event',
-        destination: '/events/naeo-2024',
+        destination: '/events/snug-2024',
         permanent: false,
       },
       {
