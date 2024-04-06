@@ -323,10 +323,10 @@ function RansomwareWorkshopTwo() {
             <div className=" flex flex-col py-64px px-16px gap-64px max-w-[1200px]">
                 <div className="items-center flex flex-col gap-32px w-full">
                     <div className="flex flex-col gap-16px w-full">
-                        <h1 className="text-3xl font-bold text-white sm:text-4xl xl:text-3xl">Where will the ransomware attack start?</h1>
-                        <h2 className="text-3xl text-base text-white">We will provide recommendations to secure the most likely sources of initial compromise.</h2>
+                        <h1 className="text-3xl font-bold text-white sm:text-4xl xl:text-3xl">Learn how to prepare for a ransomware attack on your Startel or Pinnacle system</h1>
+                        <h2 className="text-3xl text-base text-white">We'll cover practical steps to prepare before an attack happens, how to spot an attack as it starts, and what to do if your answering service is targeted.</h2>
                     </div>
-                    {/*<Image src="/images/amtelco_diagram.png" alt="Ambs Call Center" layout="responsive" height={0} width={0}/>*/}
+                    <Image src="/images/startel_diagram.png" alt="Startel Network Diagram" layout="responsive" height={0} width={0}/>
                 {/*<h2 className="mb-4 text-3xl font-semibold leading-snug text-white md:text-[40px]">*/}
                 {/*    <span className="pr-0.5">Ransomware webinar</span>*/}
                 {/*</h2>*/}
@@ -819,7 +819,7 @@ export default function Event({eventName, year}) {
                     </div>
                 </div>
             </Box>
-            {/*<RansomwareWorkshopTwo />*/}
+            <RansomwareWorkshopTwo />
             {/*  value props */}
             {/*<RansomwareWorkshop />*/}
             {/*<Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>*/}
