@@ -241,12 +241,14 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                     <h3 className="text-xl font-semibold text-rh-blue-900 sm:text-2xl">
                         {webinarName}
                     </h3>
+                    <div className="md:h-[400px] w-full">
                     <ReactPlayer
                         url={vimeoUrl}
                         controls
                         width="100%"
                         height="100%"
                     />
+                    </div>
                     <div className="-mx-3 flex flex-wrap">
                         <div className="x-3">
                             <button className="block w-full rounded-md border border-primary bg-rh-blue-500 p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
