@@ -4,7 +4,7 @@ import * as React from "react";
 export default function Page({}) {
     const webinarName = "Ransomware Preparedness for Amtelco Customers"
     const pageTitle = webinarName
-    const description = `Watch Relay Hawk's {webinarName} webinar.`
+    const description = `Watch Relay Hawk's ${webinarName} webinar.`
     const url = "https://www.relayhawk.com/webinars/ransomware-preparedness-for-amtelco-customers"
     const vimeoUrl = "https://vimeo.com/933433636/7edbce650d"
     const hsFormId = "WebinarRansomwareAmtelcoOnDemand"
