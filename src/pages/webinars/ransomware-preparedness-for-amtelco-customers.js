@@ -3,19 +3,17 @@ import * as React from "react";
 
 export default function Page({}) {
     const webinarName = "Ransomware Preparedness for Amtelco Customers"
-    const pageTitle = `${webinarName}`
+    const pageTitle = webinarName
     const description = `Watch Relay Hawk's {webinarName} webinar.`
     const url = "https://www.relayhawk.com/webinars/ransomware-preparedness-for-amtelco-customers"
     const vimeoUrl = "https://vimeo.com/933433636/7edbce650d"
-    // const hsFormId = "WebinarRansomwareAmtelcoOnDemand"
-    const hsFormId = "TestForm"
-    // todo: update image URL
-    const imageURL = "https://www.relayhawk.com/images/naeo-annual-conference.png"
+    const hsFormId = "WebinarRansomwareAmtelcoOnDemand"
+    const imageURL = "https://www.relayhawk.com/images/webinar-ransomware-preparedness-for-amtelco-customers.png"
     return (
         <Webinar
             webinarName={webinarName}
             description={description}
-            title={pageTitle}
+            pageTitle={pageTitle}
             url={url}
             imageURL={imageURL}
             hsFormId={hsFormId}
