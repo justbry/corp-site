@@ -33,9 +33,6 @@ export default function Page({}) {
             <h2 className="mb-16px text-base text-rh-blue-900">
                 Learn how a TAS running Amtelco should respond to ransomware attacks with our upcoming webinar. We'll cover practical steps to prepare before an attack happens, how to spot an attack as it starts, and what to do if your answering service is targeted.
             </h2>
-            <span className="mb-32px block text-base text-rh-blue-900">
-                Can't attend the webinar? Register and we will send you the recording.
-            </span>
 
         </Webinar>
     )

@@ -14,7 +14,10 @@ import {useRouter} from "next/router";
 import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
-import ReactPlayer from "react-player/vimeo";
+// import ReactPlayer from "react-player/vimeo";
+import dynamic from 'next/dynamic';
+
+const ReactPlayer = dynamic(() => import('react-player/vimeo'), { ssr: false });
 
 const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
     return (
@@ -36,52 +39,6 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
         </>
     );
 };
-
-
-function VideoPlayerComponent({ url }) {
-    const [playing, setPlaying] = useState(false);
-    const [volume, setVolume] = useState(0.8);
-    const [muted, setMuted] = useState(false);
-
-    const handlePlayPause = () => {
-        setPlaying(!playing);
-    };
-
-    const handleVolumeChange = (e) => {
-        setVolume(parseFloat(e.target.value));
-    };
-
-    const toggleMute = () => {
-        setMuted(!muted);
-    };
-
-    return (
-        <div>
-            <ReactPlayer
-                url={url}
-                playing={playing}
-                volume={volume}
-                muted={muted}
-                controls={true}
-            />
-            <button onClick={handlePlayPause}>
-                {playing ? 'Pause' : 'Play'}
-            </button>
-            <input
-                type="range"
-                min={0}
-                max={1}
-                step="any"
-                value={volume}
-                onChange={handleVolumeChange}
-            />
-            <button onClick={toggleMute}>
-                {muted ? 'Unmute' : 'Mute'}
-            </button>
-        </div>
-    );
-}
-
 
 
 function SectionSocialProof(){
@@ -138,13 +95,8 @@ const eventRegistrationValidationSchema = z.object({
 });
 
 function Event({webinarName, hsFormId, vimeoUrl, children}) {
-    // const postSubmission = (<Fragment>
-    //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
-    // </Fragment>);
-    const router = useRouter();
-
     // https://tailgrids.com/components/modals
-    const [modalOpen, setModalOpen] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
 
     const trigger = useRef(null);
     const modal = useRef(null);
@@ -152,13 +104,14 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
     // close on click outside
     useEffect(() => {
         const clickHandler = ({ target }) => {
+            // todo: fix this. It will close if you click anywhere other than the video player or book a meeting link
             if (!modal.current) return;
-            if (
-                !modalOpen ||
-                modal.current.contains(target) ||
-                trigger.current.contains(target)
-            )
-                return;
+            // if (
+            //     !modalOpen ||
+            //     modal.current.contains(target) ||
+            //     trigger.current.contains(target)
+            // )
+            //     return;
             setModalOpen(false);
         };
         document.addEventListener("click", clickHandler);
@@ -198,7 +151,6 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                 <div className=" flex flex-col items-center pt-32px pb-64px lg:py-128px px-16px gap-64px">
                     <div className=" flex flex-row items-center flex-wrap w-full ">
                         <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
-                        {/*    todo: put children here */}
                             {children}
                         </div>
                         <div className="w-full px-4 lg:w-1/2 lg:p-6px">
@@ -275,7 +227,7 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
             </Box>
             <SectionSocialProof />
             <div
-                className={`fixed left-0 top-0 flex h-full min-h-screen w-full items-center justify-center bg-rh-blue-900/90 px-4 py-5 ${
+                className={`fixed left-0 z-50 top-0 flex h-full min-h-screen w-full items-center justify-center bg-rh-blue-900/90 px-4 py-5 ${
                     modalOpen ? "block" : "hidden"
                 }`}
             >
@@ -283,33 +235,22 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                     ref={modal}
                     onFocus={() => setModalOpen(true)}
                     onBlur={() => setModalOpen(false)}
-                    className="w-full max-w-[570px] rounded-[20px] bg-white px-8 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px]"
+                    // className="flex flex-col gap-32px w-full max-w-[1200px] rounded-[20px] bg-white px-8 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center"
+                    className="flex flex-col gap-8 w-full max-w-[1200px] rounded-[20px] bg-white px-4 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center overflow-hidden"
                 >
-                    <h3 className="pb-[18px] text-xl font-semibold text-rh-blue-900 sm:text-2xl">
+                    <h3 className="text-xl font-semibold text-rh-blue-900 sm:text-2xl">
                         {webinarName}
                     </h3>
-                    {/*<span*/}
-                    {/*    className={`mx-auto mb-6 inline-block h-1 w-[90px] rounded bg-primary`}*/}
-                    {/*></span>*/}
                     <ReactPlayer
                         url={vimeoUrl}
                         controls
+                        width="100%"
+                        height="100%"
                     />
-                    {/*<p className="mb-10 text-base leading-relaxed text-body-color dark:text-dark-6">*/}
-                    {/**/}
-                    {/*</p>*/}
                     <div className="-mx-3 flex flex-wrap">
-                        <div className="w-1/2 px-3">
-                            <button
-                                onClick={() => setModalOpen(false)}
-                                className="block w-full rounded-md border border-stroke p-3 text-center text-base font-medium text-dark transition hover:border-red-600 hover:bg-red-600 hover:text-white dark:text-white"
-                            >
-                                Cancel
-                            </button>
-                        </div>
-                        <div className="w-1/2 px-3">
-                            <button className="block w-full rounded-md border border-primary bg-primary p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
-                                <a href={`/#`}> View Details </a>
+                        <div className="x-3">
+                            <button className="block w-full rounded-md border border-primary bg-rh-blue-500 p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
+                                <a href='https://meetings.hubspot.com/justin-massey'>Book a meeting with the founder of Relay Hawk</a>
                             </button>
                         </div>
                     </div>
