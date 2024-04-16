@@ -16,6 +16,7 @@ import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
 // import ReactPlayer from "react-player/vimeo";
 import dynamic from 'next/dynamic';
+import {PlayCircleFilled, PlayCircleOutline, PlayArrow, PlayArrowOutlined} from "@mui/icons-material";
 
 const ReactPlayer = dynamic(() => import('react-player/vimeo'), { ssr: false });
 
@@ -156,7 +157,7 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                         <div className="w-full px-4 lg:w-1/2 lg:p-6px">
                             <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
                                 <h2 className="mb-8 text-2xl font-bold !leading-[1.43] text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
-                                    Register now
+                                    Watch the webinar now
                                 </h2>
                                 {/*<p className="mb-8 text-base font-medium text-white">*/}
                                 {/*    🗓️ April 3, at 2 PM Eastern Time*/}
@@ -208,9 +209,10 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                                                 <div className="w-full px-2 flex flex-col gap-16px">
                                                     <button
                                                         type="submit"
-                                                        className="flex w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
+                                                        className="flex gap-4px w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
                                                     >
-                                                        Register
+                                                        <PlayCircleOutline />
+                                                        Watch now
                                                     </button>
                                                     <div className="text-sm text-white text-center">
                                                         By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
