@@ -17,6 +17,11 @@ module.exports = {
   async redirects() {
     return [
       {
+        source: '/meet',
+        destination: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro',
+        permanent: false,
+      },
+      {
         source: '/webinar/phone-switch-security',
         destination: 'https://us06web.zoom.us/rec/share/QyLT5TgK6E1TGo_GWkxFcjuFx5LtZZwR8FqWpOogwWGmGSc7NS9zgLoxK5D3tx7g.nhNP8mkoLhF3qxtS?startTime=1671047872000',
         permanent: true,
