@@ -47,6 +47,7 @@ export default function Footer(){
         ],
         tools: [
             { name: 'Email Authentication Checks', href: '/tools/email-authentication' },
+            { name: 'IP Search', href: '/tools/ip-address' },
         ],
         social: [
             {
