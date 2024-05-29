@@ -5,6 +5,7 @@ import NavBar from "@/components/navbar";
 import Box from "@mui/material/Box";
 import Footer from "@/components/footer";
 import {useState, useEffect} from "react";
+import Image from 'next/image';
 
 function Finding({finding}) {
     return (
@@ -15,6 +16,13 @@ function Finding({finding}) {
                     <p key={index}>{paragraph}</p>
                 ))}
             </div>
+            <Image
+                src={`/images/2024-tas-state-of-cybersecurity/${finding.graphic}`}
+                alt={finding.title}
+                layout="responsive"
+                width={700}
+                height={400}
+            />
         </div>
     )
 }
@@ -24,21 +32,22 @@ const findings = [
         "title": "80% of answering services list a ransomware attack as a top cybersecurity fear",
         "content": [
             "Answering services were asked to select their top two fears in cybersecurity and 35 or 44 of answering services listed ransomware as one of these fears. This is unsurprising as it is widely publicized on the news and has a direct financial impact on the bottom line of a business.",
-            "[insert graphic - $46,000 median loss per breach involving ransomware or extortion ]",
+            // "[insert graphic - $46,000 median loss per breach involving ransomware or extortion ]",
             "\"62% of financially motivated incidents involved ransomware or extortion, with a median loss of $46,000 per breach.\" Verizon 2024 Data Breach Investigations Report",
             "The median loss is in line with what Relay Hawk has heard from other answering services who have experienced a ransomware attack. These costs include additional IT support and lost revenue from system downtime.",
             "Ransomware gangs do not care if you are big or small and 100% of answering service between one and 25 agents expressed that they had concerns that they could experience a cybersecurity attack."
-        ]
+        ],
+        "graphic": "1_in_4.png"
     },
     {
         "title": "1 in 4 answering services experienced a cybersecurity incident in the past three years ",
         "content": [
             "One in four answering services experienced a cybersecurity incident in the past three years and one in ten experienced a cybersecurity incident in the past year.",
             "Note: For this report, an incident is defined as any event that jeopardizes the confidentiality, integrity, or availability of a business's information systems. This can be as small as a successful phishing attack where an employee provided the attacker with credentials. Or it can be as large as a ransomware attack",
-            "Recommendation",
             "Relay Hawk recommends answering services to prepare for an incident to build muscle memory among employees, ensuring a better response to incidents. These exercises also help identify gaps in processes and areas where additional investment in security measures is needed, strengthening the overall security posture.",
 
-        ]
+        ],
+        "graphic": "1_in_4.png"
     }
 ]
 
