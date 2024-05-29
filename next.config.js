@@ -75,12 +75,7 @@ module.exports = {
         source: '/gltsa',
         destination: '/events/gltsa-2023',
         permanent: false,
-      },
-      {
-        source: '/lp/tas-state-of-cybersecurity',
-        destination: 'https://survey.relayhawk.com/s3/The-TAS-State-of-Cybersecurity-2024',
-        permanent: false,
-      },
+      }
     ]
   },
 };
