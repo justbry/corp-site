@@ -32,15 +32,15 @@ const findings = [
         "title": "80% of answering services list a ransomware attack as a top cybersecurity fear",
         "content": [
             "Answering services were asked to select their top two fears in cybersecurity, and 35 of 44 of them listed ransomware as one of these fears. This fear is unsurprising as it is widely publicized on the news and has a direct financial impact on a business's bottom line.",
-            "Verizon 2024 Data Breach Investigations Report said, \"62% of financially motivated incidents involved ransomware or extortion, with a median loss of $46,000 per breach.” Relay Hawk talks to answering services after they are breached and the median loss reported by Verizon aligns with Relay Hawk’s conversations with the victims.. These costs include cybersecurity incident responders, additional IT support, and lost revenue from system downtime."
+            "Verizon 2024 Data Breach Investigations Report said, \"62% of financially motivated incidents involved ransomware or extortion, with a median loss of $46,000 per breach.\" Relay Hawk talks to answering services after they are breached and the median loss reported by Verizon aligns with Relay Hawk’s conversations with the victims. These costs include cybersecurity incident responders, additional IT support, and lost revenue from system downtime."
         ],
         "graphic": "top-security-fears.png"
     },
     {
         "title": "1 in 4 answering services experienced a cybersecurity incident in the past three years",
         "content": [
-            "One in four answering services experienced a cybersecurity incident in the past three years, and one in ten have experienced a cybersecurity incident in the past year." +
-            "The survey defined an incident as any event jeopardizing a business's information systems' confidentiality, integrity, or availability. These events range from a successful phishing attack in which an employee provided the attacker credentials to a successful ransomware attack." +
+            "One in four answering services experienced a cybersecurity incident in the past three years, and one in ten have experienced a cybersecurity incident in the past year.",
+            "The survey defined an incident as any event jeopardizing a business's information systems' confidentiality, integrity, or availability. These events range from a successful phishing attack in which an employee provided the attacker credentials to a successful ransomware attack.",
             "Relay Hawk recommends that answering services be prepared for an incident. One way to do this is to perform attack simulations and security workshops to build muscle memory among employees, ensuring a better response to incidents. These exercises also help identify gaps in processes and areas where additional investment in security measures is needed, strengthening the overall security posture."
         ],
         "graphic": "1-in-4.png"
@@ -67,10 +67,10 @@ const findings = [
     {
         "title": "51% of answering services train employees on phishing awareness",
         "content": [
-            "More than half of the answering services train employees on phishing awareness. Educating employees on phishing tactics and techniques is important, as most cybersecurity breaches involve employees. Of the answering services training their employees, more than half do so every month." +
-            "Verizon’s Data Breach Investigation Report says, \"68% of breaches involved a non-malicious human element, like a person falling victim to a social engineering attack or making an error.\" The report also states, \"The median time to click on a malicious link after the email is opened is 21 seconds and then only another 28 seconds for the person caught in the phishing scheme to enter their data. This leads to an alarming finding: The median time for users to fall for phishing emails is less than 60 seconds.\"",
-            "Implementing phishing simulation testing is a contested topic within the cybersecurity community. Some argue it can create a culture of fear and mistrust among employees, potentially decreasing morale and productivity. Others argue it is essential for identifying vulnerabilities and improving overall security awareness.\n" +
-            "Relay Hawk recommends that you conduct phishing awareness training and prioritize money spent on email security tools. If your business performs phishing simulation testing, do not punish your employees for failing a simulation. Instead, use the opportunity to work on your cybersecurity response procedures and determine why the phishing attempt successfully bypassed your email security tools. \n"
+            "More than half of the answering services train employees on phishing awareness. Educating employees on phishing tactics and techniques is important, as most cybersecurity breaches involve employees. Of the answering services training their employees, more than half do so every month.",
+            "Verizon’s Data Breach Investigation Report says, \"68% of breaches involved a non-malicious human element, like a person falling victim to a social engineering attack or making an error.\" The report also states, \"The median time to click on a malicious link after the email is opened is 21 seconds and then only another 28 seconds for the person caught in the phishing scheme to enter their data. This leads to an alarming finding: The median time for users to fall for phishing emails is less than 60 seconds.",
+            "Implementing phishing simulation testing is a contested topic within the cybersecurity community. Some argue it can create a culture of fear and mistrust among employees, potentially decreasing morale and productivity. Others argue it is essential for identifying vulnerabilities and improving overall security awareness.",
+            "Relay Hawk recommends that you conduct phishing awareness training and prioritize money spent on email security tools. If your business performs phishing simulation testing, do not punish your employees for failing a simulation. Instead, use the opportunity to work on your cybersecurity response procedures and determine why the phishing attempt successfully bypassed your email security tools.",
         ],
         "graphic": "phishing.png"
     },
