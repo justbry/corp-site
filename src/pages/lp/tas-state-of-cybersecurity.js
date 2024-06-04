@@ -4,7 +4,7 @@ import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Box from "@mui/material/Box";
 import Footer from "@/components/footer";
-import {useState, useEffect} from "react";
+import {useState, useEffect, Fragment} from "react";
 import Image from 'next/image';
 
 function Finding({finding}) {
@@ -23,7 +23,7 @@ function Finding({finding}) {
                 width={700}
                 height={400}
             />
-            <CTA />
+            <CTA display={finding.cta} />
         </div>
     )
 }
@@ -35,7 +35,8 @@ const findings = [
             "Answering services were asked to select their top two fears in cybersecurity, and 35 of 44 of them listed ransomware as one of these fears. This fear is unsurprising as it is widely publicized on the news and has a direct financial impact on a business's bottom line.",
             "Verizon 2024 Data Breach Investigations Report said, \"62% of financially motivated incidents involved ransomware or extortion, with a median loss of $46,000 per breach.\" Relay Hawk talks to answering services after they are breached and the median loss reported by Verizon aligns with Relay Hawk’s conversations with the victims. These costs include cybersecurity incident responders, additional IT support, and lost revenue from system downtime."
         ],
-        "graphic": "top-security-fears.png"
+        "graphic": "top-security-fears.png",
+        "cta": true
     },
     {
         "title": "1 in 4 answering services experienced a cybersecurity incident in the past three years",
@@ -44,7 +45,8 @@ const findings = [
             "The survey defined an incident as any event jeopardizing a business's information systems' confidentiality, integrity, or availability. These events range from a successful phishing attack in which an employee provided the attacker credentials to a successful ransomware attack.",
             "Relay Hawk recommends that answering services be prepared for an incident. One way to do this is to perform attack simulations and security workshops to build muscle memory among employees, ensuring a better response to incidents. These exercises also help identify gaps in processes and areas where additional investment in security measures is needed, strengthening the overall security posture."
         ],
-        "graphic": "1-in-4.png"
+        "graphic": "1-in-4.png",
+        "cta": false
     },
     {
         "title": "The size of the answering service does not change the likelihood of a cybersecurity incident",
@@ -53,7 +55,8 @@ const findings = [
             "While medium-size answering services (25 to 50 agents) show a slightly higher occurrence of incidents in recent years, the difference is not significant enough to establish a clear trend or correlation. Factors other than the size of the answering service likely play a more critical role in determining the likelihood of experiencing a cybersecurity incident.",
             "\"Implementing robust cybersecurity and comprehensive compliance programs like HIPAA, ISO 27001, or SOC 2 will reduce the likelihood of a cybersecurity incident and improve customer trust,\" says Rob Van Buskirk, co-founder of VanRein Compliance."
         ],
-        "graphic": "likelihood-of-an-incident.png"
+        "graphic": "likelihood-of-an-incident.png",
+        "cta": false
     },
     {
         "title": "63% of answering services budget for cybersecurity",
@@ -63,7 +66,8 @@ const findings = [
             "Investing in cybersecurity is essential for protecting customer data and ensuring business continuity. Answering services operate 24/7. Any downtime due to a cyberattack means lost revenue and customer frustration. A cybersecurity breach can severely disrupt operations and prevent the answering service from answering calls.",
             "Given that the size of the answering service does not influence the likelihood of a cybersecurity attack, all answering services should carefully consider their cybersecurity budget."
         ],
-        "graphic": "budget.png"
+        "graphic": "budget.png",
+        "cta": true
     },
     {
         "title": "51% of answering services train employees on phishing awareness",
@@ -73,7 +77,8 @@ const findings = [
             "Implementing phishing simulation testing is a contested topic within the cybersecurity community. Some argue it can create a culture of fear and mistrust among employees, potentially decreasing morale and productivity. Others argue it is essential for identifying vulnerabilities and improving overall security awareness.",
             "Relay Hawk recommends that you conduct phishing awareness training and prioritize money spent on email security tools. If your business performs phishing simulation testing, do not punish your employees for failing a simulation. Instead, use the opportunity to work on your cybersecurity response procedures and determine why the phishing attempt successfully bypassed your email security tools.",
         ],
-        "graphic": "phishing.png"
+        "graphic": "phishing.png",
+        "cta": false
     },
     {
         "title": "50% of answering services require MFA to connect to the TAS platform",
@@ -87,7 +92,8 @@ const findings = [
             "All systems should support the user authenticating with their Identity Provider (IdP). For example, if you use Microsoft 365, every system your employees authenticate to should support authenticating with their Microsoft 365 credentials. This includes your TAS platform.",
             "Answering service customers such as hospitals are beginning to require their vendors (e.g. answering services) to allow the hospital employees to authenticate with their Microsoft 365 credentials. This requires TAS platforms to add support for these authentication methods."
         ],
-        "graphic": "mfa.png"
+        "graphic": "mfa.png",
+        "cta": false
     },
     {
         "title": "48% of answering services have at least one employee using a personal device",
@@ -98,7 +104,8 @@ const findings = [
             "However, the employee's laptop is a weak link in this chain, and if an attacker has compromised the personal computer, the attacker can monitor the agent’s activity, such as the keystrokes they use to authenticate to the remote desktop service.",
             "Companies that do not issue employee laptops should consider changing this policy or implementing RMM software on the employee’s personal device, which raises ethical and legal questions about whether a company should be able to monitor an employee’s personal device."
         ],
-        "graphic": "byod.png"
+        "graphic": "byod.png",
+        "cta": false
     },
     {
         "title": "37% of answering services utilize cloud platforms for hosting IT infrastructure",
@@ -109,16 +116,18 @@ const findings = [
             "The growing importance of cloud security is evident as Fortune Business valued the cloud security market at $33.13 billion in 2022, and they expect it to grow to $106.02 billion by 2029, at a CAGR of 18.1%. Source: https://www.fortunebusinessinsights.com/cloud-security-market-102427",
             "Answering services should provide continuing education for their IT staff, use cybersecurity products designed for the cloud, and consider contracting with a trusted cloud cybersecurity expert."
         ],
-        "graphic": "cloud.png"
+        "graphic": "cloud.png",
+        "cta": true
     },
     {
         "title": "52% of answering services have received a security questionnaire from a customer or sales prospect in the last 12 months",
         "content": [
             "52% of answering services have received a security questionnaire from a customer or sales prospect in the last 12 months, and 100% of answering services with 50 agents or more have received at least one security questionnaire in the past 12 months.",
             "Relay Hawk expects this number to increase because many recent breaches were attributed to a third-party vendor compromise. Consequently, companies require their vendors to prove they are implementing security best practices.",
-            "Verizon Data Breach and Investigation Report highlights this trend by stating, \"At the very least, organizations should hold their software vendors accountable for the security outcomes of their product, even if there is no regulatory pressure on those vendors to do better.\""
+            "Verizon's Data Breach and Investigation Report highlights this trend by stating, \"At the very least, organizations should hold their software vendors accountable for the security outcomes of their product, even if there is no regulatory pressure on those vendors to do better.\""
         ],
-        "graphic": "security-questionnaire.png"
+        "graphic": "security-questionnaire.png",
+        "cta": false
     },
     {
         "title": "36% of answering services have cyber insurance policies under $500,000",
@@ -127,35 +136,42 @@ const findings = [
             "As previously mentioned, the median incident costs $46,000. Suppose an answering service needs to prove to its customers whether the threat actor accessed Personally Identifiable Information (PII). In that case, the incident response (IR) cost can escalate well above this median number.",
             "Relay Hawk expects more answering service customers to start requiring higher policy limits. Additionally, Relay Hawk anticipates that insurance providers will need more proof that the insured has implemented security best practices before processing a cyber insurance claim."
         ],
-        "graphic": "cyber-insurance-policies.png"
+        "graphic": "cyber-insurance-policies.png",
+        "cta": false
     },
 ]
 
-function CTA() {
-    return (
-        <div>
-            <div className="mx-auto py-32px sm:py-64px">
-                <div className="bg-rh-blue-700 lg:flex lg:items-center lg:justify-between rounded px-24px py-24px">
-                <h2 className="text-2xl font-bold tracking-tight text-rh-neutral-200 sm:text-3xl">
-                    Ready to secure your TAS?
-                    <br />
-                    Book a meeting today.
-                </h2>
-                <div className="mt-10 flex items-center gap-x-6 lg:mt-0 lg:flex-shrink-0">
-                    <a
-                        href="https://hubs.ly/Q02ztgYt0"
-                        className="rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-rh-blue-700 shadow-sm hover:bg-rh-blue-100 hover:text-rh-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-600"
-                    >
-                        Book a meeting
-                    </a>
-                    {/*<a href="#" className="text-sm font-semibold leading-6 text-rh-neutral-900">*/}
-                    {/*    Learn more <span aria-hidden="true">→</span>*/}
-                    {/*</a>*/}
-                </div>
+function CTA({display}) {
+    if (display) {
+        return (
+            <div>
+                <div className="mx-auto py-32px sm:py-64px">
+                    <div className="bg-rh-blue-700 lg:flex lg:items-center lg:justify-between rounded px-24px py-24px">
+                        <h2 className="text-2xl font-bold tracking-tight text-rh-neutral-200 sm:text-3xl">
+                            Ready to secure your TAS?
+                            <br />
+                            Book a meeting today.
+                        </h2>
+                        <div className="mt-10 flex items-center gap-x-6 lg:mt-0 lg:flex-shrink-0">
+                            <a
+                                href="https://hubs.ly/Q02ztgYt0"
+                                className="rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-rh-blue-700 shadow-sm hover:bg-rh-blue-100 hover:text-rh-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-600"
+                            >
+                                Book a meeting
+                            </a>
+                            {/*<a href="#" className="text-sm font-semibold leading-6 text-rh-neutral-900">*/}
+                            {/*    Learn more <span aria-hidden="true">→</span>*/}
+                            {/*</a>*/}
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    )
+        )
+    } else {
+        return (
+            <Fragment />
+        )
+    }
 }
 
 function StateOfCyberSecurityReport() {
@@ -198,7 +214,7 @@ function StateOfCyberSecurityReport() {
                             Moving forward, answering services must prioritize the implementation of new security technologies and create a security-conscious culture. Regular training, proactive risk assessments, and adherence to industry standards will be vital in mitigating potential threats.
                         </p>
                     </div>
-                    <CTA />
+                    <CTA display={true} />
                 </div>
                 {/*<h2 className="text-2xl leading-8 text-rh-blue-800 text-center">Learn about an IP using Relay Hawk's IP address search tool.</h2>*/}
             </div>
