@@ -48,7 +48,7 @@ module.exports = {
       },
       {
         source: '/event',
-        destination: '/events/snug-2024',
+        destination: '/lp/tas-state-of-cybersecurity',
         permanent: false,
       },
       {
@@ -58,7 +58,7 @@ module.exports = {
       },
       {
         source: '/atsi',
-        destination: '/events/atsi-2023',
+        destination: '/lp/tas-state-of-cybersecurity',
         permanent: false,
       },
       {
@@ -75,12 +75,7 @@ module.exports = {
         source: '/gltsa',
         destination: '/events/gltsa-2023',
         permanent: false,
-      },
-      {
-        source: '/lp/tas-state-of-cybersecurity',
-        destination: 'https://survey.relayhawk.com/s3/The-TAS-State-of-Cybersecurity-2024',
-        permanent: false,
-      },
+      }
     ]
   },
 };
