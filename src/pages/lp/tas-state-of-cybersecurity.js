@@ -265,16 +265,16 @@ export default function Page({}) {
                         setFormSubmitted={setFormSubmitted}
                     >
                         <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
-                            Report
+                            ATSI + Relay Hawk
                         </span>
                         <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                            How does your answering service compare to other answering services?
+                            2024 TAS State of Cybersecurity Report
                         </h1>
                         {/*<span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">*/}
                         {/*    On-Demand*/}
                         {/*</span>*/}
                         <h2 className="mt-16px mb-16px text-base text-rh-blue-900">
-                            One in four answering services has been breached in the past three years. This report compares answering services against one another and also compares them by size in the industry.
+                            ATSI and Relay Hawk surveyed answering services to understand how cybersecurity impacts their businesses and the technical controls they implement. Download the report to see 10 findings from this survey.
                         </h2>
                     </Gate>
                 )}
