@@ -23,6 +23,7 @@ function Finding({finding}) {
                 width={700}
                 height={400}
             />
+            <CTA />
         </div>
     )
 }
@@ -127,23 +128,77 @@ const findings = [
             "Relay Hawk expects more answering service customers to start requiring higher policy limits. Additionally, Relay Hawk anticipates that insurance providers will need more proof that the insured has implemented security best practices before processing a cyber insurance claim."
         ],
         "graphic": "cyber-insurance-policies.png"
-    }
+    },
 ]
+
+function CTA() {
+    return (
+        <div>
+            <div className="mx-auto py-32px sm:py-64px">
+                <div className="bg-rh-blue-700 lg:flex lg:items-center lg:justify-between rounded px-24px py-24px">
+                <h2 className="text-2xl font-bold tracking-tight text-rh-neutral-200 sm:text-3xl">
+                    Ready to secure your TAS?
+                    <br />
+                    Book a meeting today.
+                </h2>
+                <div className="mt-10 flex items-center gap-x-6 lg:mt-0 lg:flex-shrink-0">
+                    <a
+                        href="https://hubs.ly/Q02ztgYt0"
+                        className="rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-rh-blue-700 shadow-sm hover:bg-rh-blue-100 hover:text-rh-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-600"
+                    >
+                        Book a meeting
+                    </a>
+                    {/*<a href="#" className="text-sm font-semibold leading-6 text-rh-neutral-900">*/}
+                    {/*    Learn more <span aria-hidden="true">→</span>*/}
+                    {/*</a>*/}
+                </div>
+                </div>
+            </div>
+        </div>
+    )
+}
 
 function StateOfCyberSecurityReport() {
     return (
         <div className="flex flex-col justify-center items-center">
-            <div className="flex flex-col items-center pb-128px">
+            <div className="flex flex-col items-center pb-64px">
                 <div className="flex flex-col items-center py-[110px] md:py-[150px] bg-rh-blue-700 w-screen">
                     <div className="flex flex-col items-center max-w-screen-lg gap-16px">
                         <h1 className="text-4xl font-bold text-white sm:text-4xl text-center">ATSI + Relay Hawk</h1>
                         <h1 className="text-5xl font-bold text-white sm:text-5xl text-center">2024 TAS State of Cybersecurity</h1>
                     </div>
                 </div>
-                <div className="flex flex-col gap-64px max-w-screen-lg py-64px">
+                <div className="flex flex-col gap-64px max-w-screen-lg py-64px px-16px">
+                    <div className="flex flex-col gap-16px">
+                        <p>
+                            Securing an answering service, meeting compliance frameworks, and satisfying customer requirements is challenging but necessary in today’s business environment. Hackers often target companies to cause maximum damage, hoping to extort ransom payments to restore systems or prevent the release of compromised information.
+                        </p>
+                        <p>
+                            The Association of Teleservice International (ATSI) and Relay Hawk surveyed 44 answering services to understand how cybersecurity impacts their businesses and the technical controls they implement.
+                        </p>
+                        <p>
+                            Our findings highlight that while most answering services prioritize security and meet customer requirements, their security posture can be improved to reduce the likelihood of successful cybersecurity attacks. Additionally, answering service customers are increasingly asking questions about cybersecurity, and we anticipate more answering service customers to submit cybersecurity questionnaires and greater scrutiny of the answering service’s responses.
+                        </p>
+                        <p>
+                            In this report, we will often reference the Verizon Data Breach Investigations Report (DBIR), a highly respected source in the industry that provides insights into cybersecurity trends and threats.
+                        </p>
+                        <p>
+                            Here are the 10 key findings from our report.
+                        </p>
+                    </div>
                     {findings.map((finding, index) => (
                         <Finding key={index} finding={finding} />
                     ))}
+                    <div className="flex flex-col gap-16px">
+                        <h2 className="text-3xl font-bold tracking-tight text-rh-blue-900 sm:text-3xl">Conclusion</h2>
+                        <p>
+                            In conclusion, the cybersecurity landscape for answering services is evolving, with increasing demands for security measures from customers and regulatory bodies (e.g. HIPAA, SOC2 Type II). Our findings highlight that while most answering services prioritize security and meet customer requirements, answering services can improve their security posture to reduce the likelihood of successful cybersecurity attacks.
+                        </p>
+                        <p>
+                            Moving forward, answering services must prioritize the implementation of new security technologies and create a security-conscious culture. Regular training, proactive risk assessments, and adherence to industry standards will be vital in mitigating potential threats.
+                        </p>
+                    </div>
+                    <CTA />
                 </div>
                 {/*<h2 className="text-2xl leading-8 text-rh-blue-800 text-center">Learn about an IP using Relay Hawk's IP address search tool.</h2>*/}
             </div>
