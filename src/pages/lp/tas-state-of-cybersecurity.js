@@ -22,6 +22,7 @@ function Finding({finding}) {
                 layout="responsive"
                 width={700}
                 height={400}
+                className="rounded"
             />
             <CTA display={finding.cta} />
         </div>
