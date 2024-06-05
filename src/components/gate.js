@@ -106,6 +106,11 @@ function Event({pageName, hsFormId, cta, setFormSubmitted, children}) {
             sendGTMEvent({ event: 'generate_lead' })
             setFormSubmitted(true)
             localStorage.setItem(hsFormId, 'true');
+            // scroll to top of page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Optional smooth scrolling animation
+            });
 
 
             // Reset form if needed
