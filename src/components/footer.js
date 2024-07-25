@@ -35,6 +35,7 @@ export default function Footer(){
         company: [
             { name: 'Pricing', href: '/pricing' },
             { name: 'Blog', href: '/blog' },
+            { name: 'Careers', href: '/careers' },
             // { name: 'Blog', href: '#' },
             // { name: 'Jobs', href: '#' },
             // { name: 'Press', href: '#' },
