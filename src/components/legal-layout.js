@@ -35,7 +35,7 @@ export default function LegalLayout({matterData, children}) {
                 <meta name="title" property="og:title" content={matterData.title} />
                 <meta name="description" property="og:description" content={matterData.description} />
                 <meta name="url" property="og:url" content={`https://www.relayhawk.com${matterData.url}`} />
-                <meta name="image" property="og:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
+                <meta name="image" property="og:image" content={`https://www.relayhawk.com/images/${matterData.image}`} />
                 <meta name="type" property="og:website" content="website" />
 
                 {/* twitter information */}
@@ -43,7 +43,7 @@ export default function LegalLayout({matterData, children}) {
                 <meta name="twitter:site" content="@relay_hawk" />
                 <meta name="twitter:title" content={matterData.title} />
                 <meta name="twitter:description" content={matterData.description} />
-                <meta name="twitter:image" content={`https://www.relayhawk.com/blog/${matterData.image}`} />
+                <meta name="twitter:image" content={`https://www.relayhawk.com/images/${matterData.image}`} />
             </Head>
             <div className="w-full">
                 <NavBar></NavBar>
