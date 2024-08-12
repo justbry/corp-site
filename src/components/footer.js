@@ -26,8 +26,9 @@ export default function Footer(){
     const navigation = {
         products: [
             { name: 'Attack Surface Management', href: '/products/attack-surface-management' },
-            { name: 'Continuous Vulnerability Assessments', href: '/products/continuous-vulnerability-assessments' },
-            { name: 'Website Monitoring', href: '/products/website-monitoring' },
+            { name: 'Penetration Testing', href: '/products/penetration-testing' },
+            // { name: 'Continuous Vulnerability Assessments', href: '/products/continuous-vulnerability-assessments' },
+            // { name: 'Website Monitoring', href: '/products/website-monitoring' },
         ],
         partners: [
             { name: 'ATSI', href: '/partnerships/atsi' },

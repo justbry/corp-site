@@ -14,8 +14,9 @@ import { ChevronDownIcon, PhoneIcon, InformationCircleIcon } from '@heroicons/re
 
 const products = [
     { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
-    { name: 'Continuous Vulnerability Assessments', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/continuous-vulnerability-assessments', icon: ExclamationTriangleIcon },
-    { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
+    // { name: 'Continuous Vulnerability Assessments', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/continuous-vulnerability-assessments', icon: ExclamationTriangleIcon },
+    { name: 'Penetration Testing', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/penetration-testing', icon: ExclamationTriangleIcon },
+    // { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
 ]
 const callsToAction = [
     { name: 'Schedule a call', href: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro', icon: PhoneIcon },
