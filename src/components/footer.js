@@ -26,14 +26,14 @@ export default function Footer(){
     const navigation = {
         products: [
             { name: 'Attack Surface Management', href: '/products/attack-surface-management' },
-            { name: 'Continuous Vulnerability Assessments', href: '/products/continuous-vulnerability-assessments' },
-            { name: 'Website Monitoring', href: '/products/website-monitoring' },
+            { name: 'Penetration Testing', href: '/products/penetration-testing' },
+            // { name: 'Continuous Vulnerability Assessments', href: '/products/continuous-vulnerability-assessments' },
+            // { name: 'Website Monitoring', href: '/products/website-monitoring' },
         ],
         partners: [
             { name: 'ATSI', href: '/partnerships/atsi' },
         ],
         company: [
-            { name: 'Pricing', href: '/pricing' },
             { name: 'Blog', href: '/blog' },
             { name: 'Careers', href: '/careers' },
             // { name: 'Blog', href: '#' },
@@ -164,16 +164,17 @@ export default function Footer(){
                                         </li>
                                     ))}
                                 </ul>
-                                <h3 className="text-sm font-semibold leading-6 text-white pt-10">Tools</h3>
-                                <ul role="list" className="mt-6 space-y-4">
-                                    {navigation.tools.map((item) => (
-                                        <li key={item.name}>
-                                            <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
-                                                {item.name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
+                                {/* removing tools for now */}
+                                {/*<h3 className="text-sm font-semibold leading-6 text-white pt-10">Tools</h3>*/}
+                                {/*<ul role="list" className="mt-6 space-y-4">*/}
+                                {/*    {navigation.tools.map((item) => (*/}
+                                {/*        <li key={item.name}>*/}
+                                {/*            <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">*/}
+                                {/*                {item.name}*/}
+                                {/*            </a>*/}
+                                {/*        </li>*/}
+                                {/*    ))}*/}
+                                {/*</ul>*/}
                             </div>
                         </div>
                         <div className="md:grid md:grid-cols-2 md:gap-8">

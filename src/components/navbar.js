@@ -14,8 +14,9 @@ import { ChevronDownIcon, PhoneIcon, InformationCircleIcon } from '@heroicons/re
 
 const products = [
     { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
-    { name: 'Continuous Vulnerability Assessments', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/continuous-vulnerability-assessments', icon: ExclamationTriangleIcon },
-    { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
+    // { name: 'Continuous Vulnerability Assessments', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/continuous-vulnerability-assessments', icon: ExclamationTriangleIcon },
+    { name: 'Penetration Testing', description: 'Determine which systems are vulnerable before hackers exploit them.', href: '/products/penetration-testing', icon: ExclamationTriangleIcon },
+    // { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
 ]
 const callsToAction = [
     { name: 'Schedule a call', href: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro', icon: PhoneIcon },
@@ -82,7 +83,6 @@ function LargeNavBar(){
                 </Popover>
                 {/*<a href="/" className="hover:underline mr-4 text-rh-blue-500">Home</a>*/}
                 <a href="/blog" className="hover:underline mr-4 text-rh-blue-500">Blog</a>
-                <a href="/pricing" className="hover:underline mr-4 text-rh-blue-500">Pricing</a>
                 <a href="https://app.relayhawk.com/login" className="hover:underline text-rh-blue-500">Sign In</a>
             </Popover.Group>
             <div className="pl-8">
@@ -167,12 +167,6 @@ function FullNavBar(){
                                         className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                                     >
                                         Blog
-                                    </a>
-                                    <a
-                                        href="/pricing"
-                                        className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                                    >
-                                        Pricing
                                     </a>
                                 </div>
                                 <div className="py-6">

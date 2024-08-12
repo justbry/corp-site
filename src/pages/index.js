@@ -8,6 +8,19 @@ import {createTheme} from "@mui/material";
 import Footer from "@/components/footer";
 
 
+function CTAs() {
+    return (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Box sx={{ padding: '5px' }}>
+                <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="outlined" size="large">Schedule a call</Button>
+            </Box>
+            <Box sx={{ padding: '5px' }}>
+                <Button href="/secure-your-business" variant="contained" size="large">Request more information</Button>
+            </Box>
+        </Box>
+    )
+}
+
 export default function Home() {
   return (
     <>
@@ -30,16 +43,9 @@ export default function Home() {
                     <Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>
                 </Box>
                 <Box sx={{ paddingTop: '30px' }}>
-                    <Typography variant="h1">Cybersecurity for your answering service</Typography>
+                    <Typography variant="h1">Cybersecurity for your call center</Typography>
                     <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Reduce the risk of cybersecurity attacks on your business with Relay Hawk</Typography>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
-                        <Box sx={{ padding: '5px' }}>
-                            <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="outlined" size="large">Schedule a call</Button>
-                        </Box>
-                        <Box sx={{ padding: '5px' }}>
-                            <Button href="/secure-your-business" variant="contained" size="large">Request more information</Button>
-                        </Box>
-                    </Box>
+                    <CTAs />
                 </Box>
             </div>
             {/*</Box>*/}
@@ -57,7 +63,7 @@ export default function Home() {
                   <Box>
                       <Typography variant="h1" >Balance security and exceptional customer experience</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Improve security without compromising your agents' ability to provide outstanding customer service</Typography>
-                      <Button href="https://meetings.hubspot.com/justin-massey/cybersecurity-risk-assessment" variant="contained" >Schedule a free risk assessment</Button>
+                      <CTAs />
                   </Box>
               </div>
           </Box>
@@ -74,7 +80,7 @@ export default function Home() {
                   <Box>
                       <Typography variant="h1" >Identify security vulnerabilities proactively</Typography>
                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >Stay one step ahead of potential threats with continuous monitoring and proactive alerts</Typography>
-                      <Button href="https://app.relayhawk.com/signup" variant="contained" >Sign up</Button>
+                      <CTAs />
                   </Box>
               </div>
           </Box>
@@ -91,8 +97,8 @@ export default function Home() {
                   </Box>
                   <Box>
                       <Typography variant="h1" >Built by an industry insider</Typography>
-                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the answering service industry, Relay Hawk’s founder understands your unique needs</Typography>
-                      <Button href="/secure-your-business" variant="contained" >Request more information</Button>
+                      <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the call center industry, Relay Hawk’s founder understands your unique needs</Typography>
+                      <CTAs />
                   </Box>
               </div>
           </Box>
