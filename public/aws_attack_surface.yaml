@@ -9,7 +9,7 @@
   answer:
 - id: 13
   type: component
-  component: example
+  component: awsintro
   recommendation:
   variables:
     name: 14.answer
@@ -49,12 +49,12 @@
     - Need to add an account number here.
   eliminating_options: []
   note: If you have multiple AWS accounts, pick one you would like to run this assessment on.
-- id: 13
-  type: interstitial
+- id: 15
+  type: component
+  component: awssetup
   recommendation:
-  question: "Follow these instructions to set up your AWS account. https://docs.google.com/document/d/1JzZo71b7Klg9V6iKw-ClgN3QA4ZE42KT7WaCZxchphY/edit#heading=h.htp9lm906omb"
-  options: []
-  eliminating_options: []
+  options: [ ]
+  eliminating_options: [ ]
   note:
   answer:
 - id: 3

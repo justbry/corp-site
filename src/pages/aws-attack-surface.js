@@ -16,6 +16,8 @@ import {
 } from 'react-google-recaptcha-v3';
 import yaml from 'js-yaml';
 import Head from "next/head";
+import AWSIntro from "@/components/lead-magnet/aws-intro";
+import AWSSetup from "@/components/lead-magnet/aws-setup";
 
 
 
@@ -226,17 +228,10 @@ function TextAnswer(props){
     )
 }
 
-function ExampleComponent(props) {
-    return (
-        <div>
-            <h1>Hi {props.name}!</h1>  {/* `name` is passed as a prop from the variables */}
-        </div>
-    );
-}
-
 // Component map
 const componentMap = {
-  example: ExampleComponent,
+    awsintro: AWSIntro,
+    awssetup: AWSSetup,
 };
 
 
@@ -726,6 +721,32 @@ function Results(props) {
         }
     }
 
+    const HubSpotMeetingsEmbed = () => {
+      useEffect(() => {
+        // Create a script element
+        const script = document.createElement('script');
+        script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
+        script.type = "text/javascript";
+        script.async = true;
+
+        // Append the script to the document body
+        document.body.appendChild(script);
+
+        // Cleanup the script on component unmount
+        return () => {
+          document.body.removeChild(script);
+        };
+      }, []);
+
+      // todo: populate firstname and email with the HTTP params
+      // const hubspotUrl = `https://meetings.hubspot.com/justin-massey/aws-security-review?embed=true&firstname=${encodeURIComponent(firstName)}&email=${encodeURIComponent(email)}`;
+
+
+      return (
+        <div className="meetings-iframe-container" data-src="https://meetings.hubspot.com/justin-massey/aws-security-review?embed=true"></div>
+      );
+    };
+
     function ScorecardLevel(props) {
         if (props.secure_as_peers===true) {
             return (
@@ -774,6 +795,7 @@ function Results(props) {
                 <div>
                     <p>Relay Hawk is analyzing your attack surface now.</p>
                     <p>Schedule a meeting to review what an attacker can see from the outside.</p>
+                    <HubSpotMeetingsEmbed />
                 </div>
 
                 {/*<Scorecard {...props} />*/}
