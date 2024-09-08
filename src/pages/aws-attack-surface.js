@@ -69,15 +69,12 @@ function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQ
         // first we see if there is any value in the `recommendation`. If it is `false` then we know there is no false
         if (updatedQuestions[questionIndex]["recommendation"]) {
             if (q_answer.some(answer => updatedQuestions[questionIndex]["eliminating_options"].includes(answer))) {
-                console.log("found eliminating option")
                 updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: false}
             } else {
-                console.log("not eliminating. recommending this")
                 updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: true}
             }
         }
         else {
-            console.log('no recommendation')
         }
         
         setQuestions(updatedQuestions); // update the state with the new array
@@ -175,7 +172,6 @@ function SingleAnswer(props){
             </button>
         )
     }
-    console.log(props.note)
     return (
         // <div className="single-answer bg-white">
         //     <NavBar />
@@ -229,6 +225,20 @@ function TextAnswer(props){
         </div>
     )
 }
+
+function ExampleComponent(props) {
+    return (
+        <div>
+            <h1>Hi {props.name}!</h1>  {/* `name` is passed as a prop from the variables */}
+        </div>
+    );
+}
+
+// Component map
+const componentMap = {
+  example: ExampleComponent,
+};
+
 
 function MultiAnswer(props) {
     // we need to maintain the state of all answers selected which will be passed to nextQuestion to store in the `questions` object
@@ -421,7 +431,6 @@ function LandingPage(props){
                     submission_id: data["submission_id"],
                     submission_time: data["submission_time"],
                 }));
-                console.log(props.user)
             })
             .catch(error => {
                 console.error(error);
@@ -591,7 +600,6 @@ function RequestAssistance(props){
         setClicked(true);
         handleReCaptchaVerify()
             .then(recaptchaToken=> {
-                console.log(recaptchaToken)
                 HandleContactSubmission( {
                     form: "lead-magnet-request-assistance",
                     email: props.user.email,
@@ -649,7 +657,6 @@ function Results(props) {
     const { data: matterData, content } = matter(question.recommendation);
 
     function send_to_rh() {
-        console.log(props.user)
         fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
             method: "POST",
             headers: {
@@ -664,8 +671,6 @@ function Results(props) {
         })
             .then(response => response.json())
             .then(data => {
-                console.log('response from results')
-                console.log(data)
                 //    todo: set response id in user object
             })
             .catch(error => {
@@ -713,7 +718,6 @@ function Results(props) {
     }
 
     function ScorecardHeader(props){
-        console.log(props.secure_as_peers)
         if (secure_as_peers===true) {
             return (<div className=" rectangle h-12px bg-rh-blue-300 rounded-t" />)
         }
@@ -877,7 +881,6 @@ function Results(props) {
 }
 
 function calculate_percentage(props){
-    console.log(props.questions)
     const num_of_questions = props.questions.length + 1
     const question_number = props.questionIndex + 1
     const percentage = (question_number/num_of_questions) * 100
@@ -949,6 +952,51 @@ function RenderQuestion(props){
             </Fragment>
         )
     }
+    else if (props.questionObj.type === 'component') {
+        const DynamicComponent = componentMap[props.questionObj.component];
+
+        const getVariableValue = (reference) => {
+            const [id, field] = reference.split('.'); // E.g., "14.answer" => ["14", "answer"]
+            const referencedQuestion = props.questions.find(q => q.id === parseInt(id, 10));
+            return referencedQuestion ? referencedQuestion[field] : null;
+        };
+
+        const gatherVariablesAsProps = (variables) => {
+            const variableProps = {};
+            Object.keys(variables).forEach(variable => {
+                const reference = variables[variable];
+                variableProps[variable] = getVariableValue(reference);
+            });
+            return variableProps;
+        };
+
+        // todo: figure out something better to do
+        if (!DynamicComponent) {
+            return <div>Component not found.</div>;
+        }
+
+        const variableProps = props.questionObj.variables ? gatherVariablesAsProps(props.questionObj.variables) : {};
+
+
+        // Render the component with props
+        return (
+            <Fragment>
+                <BackAndProgress/>
+                <div
+                    className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch md:text-xl">
+                    <DynamicComponent {...variableProps} {...props} />
+                    <NextButton
+                        questionIndex={props.questionIndex}
+                        setQuestionIndex={props.setQuestionIndex}
+                        setPhase={props.setPhase}
+                        questions={props.questions}
+                        setQuestions={props.setQuestions}
+                        q_answer={null}
+                    />
+                </div>
+            </Fragment>
+    );
+    }
     else if (props.questionObj.type === 'text') {
         return (
             <Fragment>
@@ -1007,7 +1055,6 @@ function Rank(props){
                     recommended: true
                 }
             }
-            console.log(question_id)
             return question;
         });
         props.setQuestions(updatedQuestions)
@@ -1097,7 +1144,6 @@ export default function RiskAssessment() {
                 const response = await fetch('aws_attack_surface.yaml');
                 const text = await response.text();
                 const data = yaml.load(text);
-                console.log(data)
                 setQuestions(data);
             } catch (error) {
                 console.log(error);

@@ -8,9 +8,11 @@
   note:
   answer:
 - id: 13
-  type: interstitial
+  type: component
+  component: example
   recommendation:
-  question: "Hi {name}, I have reviewed hundreds of AWS accounts and many companies do not have the basics covered. With Relay Hawk, that will no longer be the case. There is only one step for you. Grant Relay Hawk read-only access to your AWS account with an IAM role. Afterwards, Relay Hawk will review your systems and create a report for you to review. Ready to get started?"
+  variables:
+    name: 14.answer
   options: []
   eliminating_options: []
   note:
