@@ -224,7 +224,7 @@ function TextAnswer(props){
                 setPhase={props.setPhase}
                 questions={props.questions}
                 setQuestions={props.setQuestions}
-                q_answer={setTextResponse}
+                q_answer={textResponse}
             />
         </div>
     )
