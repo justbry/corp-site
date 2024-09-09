@@ -382,10 +382,10 @@ function Loading(props) {
     return (
             <div className="flex flex-col items-start p-24px gap-16px w-full bg-rh-neutral-200 w-full grow">
                 <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded w-full self-stretch" >
-                    <div className=" text-lg md:text-2xl">All of your work is done! Now sit back and let us crunch on some data! This should take less than 15 seconds.</div>
+                    <div className=" prose-xl">All of your work is done! Now sit back and let us crunch on some data! This should take less than 15 seconds.</div>
                     <ul className=" list-disc pl-16px">
                         {listItems.map(item => (
-                            <li className=" text-lg md:text-2xl" key={item}>{item}</li>
+                            <li className=" prose-xl" key={item}>{item}</li>
                         ))}
                     </ul>
                 </div>
@@ -566,7 +566,7 @@ function RequestMoreInfo(props){
     return (
         <div className=" text-center">
             {clicked ? (
-                <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
+                <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/aws-security-review" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
             ) : (
                 <div
                     className="text-center underline"
@@ -795,9 +795,9 @@ function Results(props) {
     else return (
         <div className=" w-full">
             <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
-                <div>
-                    <p>Relay Hawk is analyzing your attack surface now.</p>
-                    <p>Schedule a meeting to review what an attacker can see from the outside.</p>
+                <div className=" prose-xl">
+                    <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
+                    <p>Schedule a meeting to review what we discovered.</p>
                     <HubSpotMeetingsEmbed />
                 </div>
 
@@ -883,13 +883,13 @@ function Results(props) {
                         <Image src="/images/customers/ascc.webp" width="270" height="67" />
                     </div>
                 </div>
-                <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
+                <a className=" grow" href="https://meetings.hubspot.com/justin-massey/aws-security-review" target="_blank" rel="noopener noreferrer">
 
                 <button
                     className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
                     data-dd-action-name="lead-magnet-click-cta"
                 >
-                    Schedule a 15-minute demo
+                    Schedule a call to review your AWS security issues.
                 </button>
                 </a>
 
