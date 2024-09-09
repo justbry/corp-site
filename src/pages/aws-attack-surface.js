@@ -449,7 +449,7 @@ function LandingPage(props){
                         AWS is complicated.
                     </p>
                     <p className="  border-[#2b333bff] text-2xl md:text-4xl leading-[122%]  font-objektiv mk1 text-rh-neutral-900">
-                        Understanding whether you're vulnerable to attack doesn't have to be.
+                        Understanding whether you're vulnerable to attack shouldn't be.
                     </p>
                 </div>
                 <div
@@ -460,7 +460,7 @@ function LandingPage(props){
                         Review your AWS attack surface in under 5 minutes.
                     </p>
                     <p className="font-objektiv text-white">
-                    Many AWS accounts have systems exposed to the internet that shouldn't be. Hackers target these vulnerabilities to break into your systems. Relay Hawk identifies your attack surface and alerts you of changes before the hackers strike.
+                    Many AWS accounts have systems exposed to the internet that shouldn't be. Hackers target these vulnerabilities to break into your systems. Relay Hawk proactively alerts you of new attack paths before the hackers exploit them.
                     </p>
                     <Box className=" flex flex-col justify-start items-start gap-2 mt-8px md:gap-16px w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="relative w-[100%]">

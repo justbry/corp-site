@@ -6,18 +6,19 @@ const OrderedList1 = () => {
   return (
     <div className="w-full">
       <ol className="space-y-3 prose">
-          <ListItem count={1}>Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#"> AWS Roles</a>. Click “Create role” </ListItem>
-          <ListItem count={2}>
+          <ListItem count={1}>Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#"> AWS Roles</a>. Click “Create role”. </ListItem>
+          <ListItem count={2}>Select "AWS account" as the trusted entity type.</ListItem>
+          <ListItem count={3}>
               <div className=" flex flex-col">
-                  On the "Select trusted entity" page, configure the following settings, then click next.
+                  Configure the following settings, then click next.
                   <ul>
-                      <li>Trusted Entity type: AWS account</li>
+                      <li>AWS Account: Another AWS account</li>
                       <li>Account Number: 381491970187</li>
                   </ul>
               </div>
           </ListItem>
-          <ListItem count={3}>On the "Add permissions" page, select the "SecurityAudit" policy, then click next.</ListItem>
-          <ListItem count={4}>On the "Name, review, and create" page, set the role name to RelayHawkReadOnly. Then click "Create role."</ListItem>
+          <ListItem count={4}>On the "Add permissions" page, select the "SecurityAudit" policy, then click next.</ListItem>
+          <ListItem count={5}>On the "Name, review, and create" page, set the role name to RelayHawkReadOnly. Then click "Create role."</ListItem>
       </ol>
     </div>
   );
@@ -38,7 +39,7 @@ const ListItem = ({count, children}) => {
 
 function AWSSetup(props) {
     return (
-        <div className=" flex flex-col gap-8px">
+        <div className=" flex flex-col gap-8px prose w-full center items-center">
             To run a security analysis on your AWS account, you must grant Relay Hawk read-only access. To do this, you need to create a new AWS role for Relay Hawk to assume.
             <OrderedList1 />
         </div>
