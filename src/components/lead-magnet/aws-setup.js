@@ -6,7 +6,7 @@ const OrderedList1 = () => {
   return (
     <div className="w-full">
       <ol className="space-y-3 prose">
-          <ListItem count={1}>Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#"> AWS Roles</a>. Click “Create role”. </ListItem>
+          <ListItem count={1}>Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles" target="_blank"> AWS Roles</a>. Click “Create role”. </ListItem>
           <ListItem count={2}>Select "AWS account" as the trusted entity type.</ListItem>
           <ListItem count={3}>
               <div className=" flex flex-col">
@@ -39,10 +39,12 @@ const ListItem = ({count, children}) => {
 
 function AWSSetup(props) {
     return (
-        <div className=" flex flex-col gap-8px prose w-full center items-center">
+        <div className=" flex flex-col w-full items-center justify-center pb-8px">
+        <div className=" flex flex-col gap-8px prose w-full center">
             To run a security analysis on your AWS account, you must grant Relay Hawk read-only access. To do this, you need to create a new AWS role for Relay Hawk to assume.
             <OrderedList1 />
         </div>
+            </div>
     );
 }
 

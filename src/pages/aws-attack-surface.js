@@ -156,7 +156,7 @@ function IntroPage(props){
 
 function Note(props){
     return (
-        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch text-md md:text-xl">
+        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch">
             {props.note}
         </div>
     )
@@ -167,7 +167,7 @@ function SingleAnswer(props){
         return (
             // note: I added the `lg:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
             <button type="button"
-                    className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 lg:hover:bg-rh-neutral-200 self-stretch text-left"
+                    className="rounded-md bg-white p-16px text-lg font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 lg:hover:bg-rh-neutral-200 self-stretch text-left"
                     onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
             >
                 {children}
@@ -178,7 +178,7 @@ function SingleAnswer(props){
         // <div className="single-answer bg-white">
         //     <NavBar />
             <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
-                <div className=" text-lg md:text-2xl">{props.question}</div>
+                <div className=" text-xl">{props.question}</div>
                 <div className="flex flex-col items-start gap-8px self-stretch">
                     {props.answers.map((answer, index) => (
                         <Button key={answer}>{answer}</Button>
@@ -202,7 +202,7 @@ function TextAnswer(props){
 
     return (
         <div className="flex flex-col items-start p-24px grow gap-16px">
-            <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch md:text-xl">
+            <div className="flex flex-col gap-16px items-start p-32px bg-white rounded self-stretch text-xl">
                 {props.question}
                 <input type="text" name="textResponse" id="textResponse"
                        className="rounded-md w-[100%] px-3.5 py-2.5 "
@@ -444,23 +444,22 @@ function LandingPage(props){
 
     return (
             <Fragment>
-                <div className=" flex flex-col justify-start items-start gap-2.5 w-[100%] p-6 box-border">
-                    <p className="  border-[#2b333bff] text-4xl md:text-6xl leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
-                        AWS is complicated.
+                <div>
+                    <div className=" h-[700px] flex flex-col">
+                <div className=" flex flex-col justify-start items-start gap-16px w-[70%] p-6 box-border grow items-center justify-center ">
+                    <p className="  border-[#2b333bff] text-4xl leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
+                        AWS security issues identified in under 5 minutes
                     </p>
-                    <p className="  border-[#2b333bff] text-2xl md:text-4xl leading-[122%]  font-objektiv mk1 text-rh-neutral-900">
-                        Understanding whether you're vulnerable to attack shouldn't be.
+                    <p className="  border-[#2b333bff] text-2xl leading-[122%]  font-objektiv mk1 text-rh-neutral-900">
+                        AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be.
                     </p>
                 </div>
                 <div
                     className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-rh-neutral-900">
                     {/*<div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-[rgba(35,31,32,1)]">*/}
                 <div className=" flex flex-col justify-start items-start gap-16px w-[100%] h-[100%] p-6 box-border">
-                    <p className="  border-[#ffffffff] text-lg md:text-3xl  leading-[122%]  font-objektiv mk1  font-[500] text-white">
-                        Review your AWS attack surface in under 5 minutes.
-                    </p>
                     <p className="font-objektiv text-white">
-                    Many AWS accounts have systems exposed to the internet that shouldn't be. Hackers target these vulnerabilities to break into your systems. Relay Hawk proactively alerts you of new attack paths before the hackers exploit them.
+                    Relay Hawk analyzes AWS infrastructure and detects issues in minutes. To get started, enter the email address where you would like the security report sent.
                     </p>
                     <Box className=" flex flex-col justify-start items-start gap-2 mt-8px md:gap-16px w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="relative w-[100%]">
@@ -493,6 +492,8 @@ function LandingPage(props){
                     </Box>
                 </div>
             </div>
+                    </div>
+
             <div className=" flex flex-col justify-start items-start gap-6 w-[100%] p-6 box-border grow">
                 <p className="  border-[#393f49ff] text-2xl  leading-[125%]  font-objektiv mk1  font-[500]">
                     Relay Hawk can help you...
@@ -530,6 +531,7 @@ function LandingPage(props){
                     </div>
                 </div>
             </div>
+                    </div>
             </Fragment>
     )
 }

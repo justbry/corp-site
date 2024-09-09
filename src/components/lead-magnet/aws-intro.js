@@ -5,7 +5,7 @@ import React from "react";
 
 function AWSIntro(props) {
     return (
-        <div className=" w-full items-center">
+        <div className=" w-full items-center pb-32px">
         <div className=" flex flex-col gap-16px items-center center align-middle">
             <div className=" prose">
                 <p>Hi {props.name},</p>  {/* `name` is passed as a prop from the variables in the yaml file */}
@@ -17,7 +17,7 @@ function AWSIntro(props) {
                     And you likely aren’t reviewing your infrastructure every time you make changes.
                 </p>
                 <p>
-                    Relay Hawk takes the complexity out of this. All Relay Hawk needs is read-only permission to your
+                    Relay Hawk takes the complexity out of this. All Relay Hawk needs are read-only permissions to your
                     AWS account. If you have any questions throughout this process, please email me at
                     justin@relayhawk.com.
                 </p>

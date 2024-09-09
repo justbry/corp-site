@@ -48,7 +48,7 @@
   options:
     - Need to add an account number here.
   eliminating_options: []
-  note: If you have multiple AWS accounts, pick one you would like to run this assessment on.
+  note: If you have multiple AWS accounts, pick one you would like to run this assessment on. You can find your account number by logging into AWS and clicking your username in the top right.
 - id: 15
   type: component
   component: awssetup
