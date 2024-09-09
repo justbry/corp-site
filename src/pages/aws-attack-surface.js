@@ -18,6 +18,7 @@ import yaml from 'js-yaml';
 import Head from "next/head";
 import AWSIntro from "@/components/lead-magnet/aws-intro";
 import AWSSetup from "@/components/lead-magnet/aws-setup";
+import MetaCards from "@/components/meta-cards";
 
 
 
@@ -1212,6 +1213,12 @@ export default function RiskAssessment() {
         )
     }
 
+    const PageTitle = "Identify AWS security issues in under 5 minutes | Relay Hawk"
+    const url = "https://www.relayhawk.com/aws-attack-surface"
+    const MetaTitle = "Identify AWS security issues in under 5 minutes"
+    const MetaDescription = "AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be."
+    const MetaImage = "https://www.relayhawk.com/images/aws-security-issues.png"
+
     return (
         <GoogleReCaptchaProvider
             reCaptchaKey="6Ld2aJUlAAAAAJ9WEBc2bWWFG6UACwJgFKQGZHUC"
@@ -1223,24 +1230,13 @@ export default function RiskAssessment() {
             }}
         >
             <Head>
-                <title>Discover the Top Cybersecurity Priority to Protect Your Business</title>
-                <link rel="canonical" href="https://www.relayhawk.com/discover-your-top-cybersecurity-priority" />
-                <meta name="title" property="og:title" content="Discover the Top Cybersecurity Priority to Protect Your Business" />
-                <meta name="description" property="og:description" content="In under 5 minutes, you can receive a personalized cybersecurity recommendation." />
-                <meta name="url" property="og:url" content="https://www.relayhawk.com/discover-your-top-cybersecurity-priority" />
-                <meta name="image" property="og:image" content="https://www.relayhawk.com/images/discover-the-top-cybersecurity-priority.png" />
-                <meta name="type" property="og:website" content="website" />
-
-                {/* twitter information */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:site" content="@relay_hawk" />
-                <meta name="twitter:title" content="Discover the Top Cybersecurity Priority to Protect Your Business" />
-                <meta name="twitter:description" content="In under 5 minutes, you can receive a personalized cybersecurity recommendation." />
-                <meta name="twitter:image" content="https://www.relayhawk.com/images/discover-the-top-cybersecurity-priority.png" />
+                <title>{PageTitle}</title>
+                <link rel="canonical" href={url}/>
+                <MetaCards title={MetaTitle} description={MetaDescription} url={url} image={MetaImage} />
             </Head>
             {isDesktop ? (
                 <Desktop>
-                    <NavBar />
+                <NavBar />
                     <RenderContent
                         phase={phase}
                         setPhase={setPhase}
