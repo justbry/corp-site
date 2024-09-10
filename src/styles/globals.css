@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+   next adds a <div id="__next"> below the html and body tag that will not allow you to have h-full in lower divs.
+     we solve that by adding this css
+*/
+#__next {
+  height: 100%;
+}
+
 /*h1 {*/
 /*    font-weight: bold;*/
 /*    color: #0c5394;*/

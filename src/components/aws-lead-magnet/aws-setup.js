@@ -5,8 +5,8 @@ import React from "react";
 const OrderedList1 = () => {
   return (
     <div className="w-full">
-      <ol className="space-y-3 prose">
-          <ListItem count={1}>Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles" target="_blank"> AWS Roles</a>. Click “Create role”. </ListItem>
+      <ol className="flex flex-col space-y-3 prose pl-0">
+          <ListItem count={1} classname=" whitespace-nowrap">Inside your AWS account, go to the&nbsp;<a className=" text-rh-blue-500" href="https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles" target="_blank"> AWS Roles</a>. Click “Create role”. </ListItem>
           <ListItem count={2}>Select "AWS account" as the trusted entity type.</ListItem>
           <ListItem count={3}>
               <div className=" flex flex-col">
@@ -25,13 +25,15 @@ const OrderedList1 = () => {
 };
 
 
-const ListItem = ({count, children}) => {
-    return (
-        <li className="text-body-color dark:text-dark-6 flex text-base">
-      <span className="bg-rh-blue-500 mr-2.5 flex h-[26px] w-full max-w-[26px] items-center justify-center rounded-full text-base text-white">
+const ListItem = ({ count, children }) => {
+  return (
+    <li className="text-body-color dark:text-dark-6 flex text-base items-start">
+      <span className="bg-rh-blue-500 mr-2.5 flex h-[26px] w-[26px] items-center justify-center rounded-full text-base text-white">
         {count}
       </span>
-      {children}
+      <div className="flex-1"> {/* Use div instead of span to allow wrapping */}
+        {children}
+      </div>
     </li>
   );
 };

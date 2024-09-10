@@ -16,9 +16,12 @@ import {
 } from 'react-google-recaptcha-v3';
 import yaml from 'js-yaml';
 import Head from "next/head";
-import AWSIntro from "@/components/lead-magnet/aws-intro";
-import AWSSetup from "@/components/lead-magnet/aws-setup";
+import AWSIntro from "@/components/aws-lead-magnet/aws-intro";
+import AWSSetup from "@/components/aws-lead-magnet/aws-setup";
 import MetaCards from "@/components/meta-cards";
+import BaseLayout from "@/components/BaseLayout";
+import Hero from "@/components/aws-lead-magnet/Hero";
+import ValueProps from "@/components/aws-lead-magnet/ValueProps";
 
 
 
@@ -394,19 +397,6 @@ function Loading(props) {
 }
 
 function LandingPage(props){
-    const { register, handleSubmit, formState: { errors }, reset } = useForm();
-
-    const { executeRecaptcha } = useGoogleReCaptcha();
-
-    const handleReCaptchaVerify = useCallback(async () => {
-        if (!executeRecaptcha) {
-            console.log('Execute recaptcha not yet available');
-            return;
-        }
-
-        const token = await executeRecaptcha('UserStartLeadMagnet');
-        return token
-    }, [executeRecaptcha]);
 
     function send_to_rh(email, recaptchaToken) {
         fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/start", {
@@ -433,106 +423,12 @@ function LandingPage(props){
             });
     }
 
-    function onSubmit(data){
-        // changing phase before submitting recaptcha so the HTTP requests are made async.
-        props.setPhase("questionnaire");
-        handleReCaptchaVerify()
-            .then(recaptchaToken=> {
-                send_to_rh(data["email"], recaptchaToken)
-            })
-    }
 
 
     return (
             <Fragment>
-                <div>
-                    <div className=" h-[700px] flex flex-col">
-                <div className=" flex flex-col justify-start items-start gap-16px w-[70%] p-6 box-border grow items-center justify-center ">
-                    <p className="  border-[#2b333bff] text-4xl leading-[122%]  font-objektiv mk1  font-[800] text-rh-neutral-900">
-                        AWS security issues identified in under 5 minutes
-                    </p>
-                    <p className="  border-[#2b333bff] text-2xl leading-[122%]  font-objektiv mk1 text-rh-neutral-900">
-                        AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be.
-                    </p>
-                </div>
-                <div
-                    className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-rh-neutral-900">
-                    {/*<div className=" flex flex-row justify-start items-start gap-2.5 w-[100%] box-border  bg-[rgba(35,31,32,1)]">*/}
-                <div className=" flex flex-col justify-start items-start gap-16px w-[100%] h-[100%] p-6 box-border">
-                    <p className="font-objektiv text-white">
-                    Relay Hawk analyzes AWS infrastructure and detects issues in minutes. To get started, enter the email address where you would like the security report sent.
-                    </p>
-                    <Box className=" flex flex-col justify-start items-start gap-2 mt-8px md:gap-16px w-[100%] box-border" component="form" onSubmit={handleSubmit(onSubmit)}>
-                        <div className="relative w-[100%]">
-                            <label htmlFor="email"
-                                   className="absolute -top-2 md:-top-3 left-2 inline-block bg-rh-neutral-900 px-1 text-xs md:text-base font-medium text-white">E-mail</label>
-                            <input type="email" inputMode="email" name="email" id="email"
-                                   className="block w-full rounded-md border-0 py-1.5 md:py-16px text-rh-neutral-100 shadow-sm ring-1 ring-inset ring-rh-neutral-300 placeholder:text-rh-neutral-400 focus:ring-2 focus:ring-inset focus:ring-rh-blue-400 sm:text-xl sm:leading-6 bg-rh-neutral-900"
-                                   placeholder="user@contoso.com"
-                                   {...register("email", {
-                                       required: true,
-                                       pattern: {
-                                           value: /\S+@\S+\.\S+/,
-                                           message: "This does not look like a valid email address."
-                                       }
-                                   })}
-                            />
-                            {errors.email &&
-                                <div className=" text-rh-red-200">
-                                    {errors.email.message}
-                                </div>
-                            }
-                        </div>
-                        <Button
-                            type="submit"
-                            data-dd-action-name="lead-magnet-start"
-                        >
-                            Get Started
-                        </Button>
-                        {/*<NextButton view={props.view} setView={props.setView}  text="Get Started" />*/}
-                    </Box>
-                </div>
-            </div>
-                    </div>
-
-            <div className=" flex flex-col justify-start items-start gap-6 w-[100%] p-6 box-border grow">
-                <p className="  border-[#393f49ff] text-2xl  leading-[125%]  font-objektiv mk1  font-[500]">
-                    Relay Hawk can help you...
-                </p>
-                <div className=" flex flex-col justify-center items-start gap-4 md:gap-32px w-[100%] box-border">
-                    <div className=" flex flex-row justify-start items-center gap-4 w-[100%] box-border ">
-                        <img
-                            src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A296?alt=media&token=b483c637-46b9-4ca7-b321-1ebd535533ea"
-                            alt="Not Found"
-                            className=" w-48px md:w-64px h-[100%]"
-                        />
-                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
-                            Protect your company from ransomware
-                        </p>
-                    </div>
-                    <div className=" flex flex-row justify-start items-center gap-4 w-[100%] box-border">
-                        <img
-                            src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A301?alt=media&token=95cac9c1-62c9-4146-b712-b10f5f09da62"
-                            alt="Not Found"
-                            className=" w-48px md:w-64px h-[100%]"
-                        />
-                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
-                            Secure your AWS infrastructure
-                        </p>
-                    </div>
-                    <div className=" flex flex-row justify-start items-center gap-4 w-[100%] box-border">
-                        <img
-                            src="https://firebasestorage.googleapis.com/v0/b/unify-v3-copy.appspot.com/o/l1hjfv5cx7-43%3A310?alt=media&token=1b2ad903-0099-4de5-b332-a24357c16b37"
-                            alt="Not Found"
-                            className=" w-48px md:w-64px h-[100%]"
-                        />
-                        <p className="  border-[#393f49ff] text-base md:text-2xl  leading-[150%]  font-objektiv mk1  font-[400]">
-                            Meet SOC2 Type II and ISO 27001 requirements
-                        </p>
-                    </div>
-                </div>
-            </div>
-                    </div>
+                <Hero {...props} />
+                <ValueProps />
             </Fragment>
     )
 }
@@ -654,31 +550,7 @@ function Results(props) {
 
     const { data: matterData, content } = matter(question.recommendation);
 
-    function send_to_rh() {
-        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                submission_id: props.user.submission_id,
-                submission_time: props.user.submission_time,
-                email: props.user.email,
-                results: props.questions
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                //    todo: set response id in user object
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    }
-    if (!props.resultsSent) {
-        props.setResultsSent(true)
-        send_to_rh()
-    }
+
 
 
     const customRenderers = {
@@ -1213,66 +1085,37 @@ export default function RiskAssessment() {
         )
     }
 
-    const PageTitle = "Identify AWS security issues in under 5 minutes | Relay Hawk"
+    const title = "Identify AWS security issues in under 5 minutes"
     const url = "https://www.relayhawk.com/aws-attack-surface"
-    const MetaTitle = "Identify AWS security issues in under 5 minutes"
-    const MetaDescription = "AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be."
-    const MetaImage = "https://www.relayhawk.com/images/aws-security-issues.png"
+    const description = "AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be."
+    const image = "https://www.relayhawk.com/images/aws-security-issues.png"
 
     return (
-        <GoogleReCaptchaProvider
-            reCaptchaKey="6Ld2aJUlAAAAAJ9WEBc2bWWFG6UACwJgFKQGZHUC"
-            scriptProps={{
-                async: false, // optional, default to false,
-                defer: false, // optional, default to false
-                appendTo: 'head', // optional, default to "head", can be "head" or "body",
-                nonce: undefined // optional, default undefined
-            }}
-        >
-            <Head>
-                <title>{PageTitle}</title>
-                <link rel="canonical" href={url}/>
-                <MetaCards title={MetaTitle} description={MetaDescription} url={url} image={MetaImage} />
-            </Head>
-            {isDesktop ? (
-                <Desktop>
-                <NavBar />
-                    <RenderContent
-                        phase={phase}
-                        setPhase={setPhase}
-                        user={user}
-                        setUser={setUser}
-                        questionObj={questionObj}
-                        questionIndex={questionIndex}
-                        setQuestionIndex={setQuestionIndex}
-                        questions={questions}
-                        setQuestions={setQuestions}
-                        resultsSent={resultsSent}
-                        setResultsSent={setResultsSent}
-                        isDesktop={isDesktop}
-                    />
-                    <Footer />
-                </Desktop>
-            ) : (
-                <Mobile>
-                    <NavBar />
-                    <RenderContent
-                        phase={phase}
-                        setPhase={setPhase}
-                        user={user}
-                        setUser={setUser}
-                        questionObj={questionObj}
-                        questionIndex={questionIndex}
-                        setQuestionIndex={setQuestionIndex}
-                        questions={questions}
-                        setQuestions={setQuestions}
-                        resultsSent={resultsSent}
-                        setResultsSent={setResultsSent}
-                        isDesktop={isDesktop}
-                    />
-                    <Footer />
-                </Mobile>
-            )}
-        </GoogleReCaptchaProvider>
+        <BaseLayout url={url} description={description} title={title} image={image}>
+            <GoogleReCaptchaProvider
+                reCaptchaKey="6Ld2aJUlAAAAAJ9WEBc2bWWFG6UACwJgFKQGZHUC"
+                scriptProps={{
+                    async: false, // optional, default to false,
+                    defer: false, // optional, default to false
+                    appendTo: 'head', // optional, default to "head", can be "head" or "body",
+                    nonce: undefined // optional, default undefined
+                }}
+            >
+                <RenderContent
+                    phase={phase}
+                    setPhase={setPhase}
+                    user={user}
+                    setUser={setUser}
+                    questionObj={questionObj}
+                    questionIndex={questionIndex}
+                    setQuestionIndex={setQuestionIndex}
+                    questions={questions}
+                    setQuestions={setQuestions}
+                    resultsSent={resultsSent}
+                    setResultsSent={setResultsSent}
+                    isDesktop={isDesktop}
+                />
+            </GoogleReCaptchaProvider>
+        </BaseLayout>
     )
-}
+};
