@@ -1,6 +1,4 @@
 import React, {createElement, useEffect, useState, Fragment, useCallback } from "react"
-import Box from "@mui/material/Box";
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoWhite from "@/components/logo-horizontal-white.svg";
 import QuoteRight from "@/components/quote-right.svg";
 import QuoteLeft from "@/components/quote-left.svg";
@@ -15,14 +13,17 @@ import {
     useGoogleReCaptcha
 } from 'react-google-recaptcha-v3';
 import yaml from 'js-yaml';
-import Head from "next/head";
 import AWSIntro from "@/components/aws-lead-magnet/aws-intro";
 import AWSSetup from "@/components/aws-lead-magnet/aws-setup";
-import MetaCards from "@/components/meta-cards";
 import BaseLayout from "@/components/BaseLayout";
 import Hero from "@/components/aws-lead-magnet/Hero";
 import ValueProps from "@/components/aws-lead-magnet/ValueProps";
 import {Container} from "@/components/aws-lead-magnet/Container";
+import TextAnswer from "@/components/aws-lead-magnet/TextAnswer";
+import BackButton from "@/components/aws-lead-magnet/BackButton";
+import NextButton from "@/components/aws-lead-magnet/NextButton";
+import SingleAnswer from "@/components/aws-lead-magnet/SingleAnswer";
+import Interstitial from "@/components/aws-lead-magnet/Interstitial";
 
 
 
@@ -56,315 +57,11 @@ function HandleContactSubmission(props) {
         });
 }
 
-function Footer(props){
-    return (
-        <div className=" bg-rh-blue-900 flex flex-col p-24px text-white text-xs md:text-base gap-[12px] w-full">
-            <div>Copyright 2024 Relay Hawk, Inc.</div>
-            <div><a className=" hover:underline" href="/legal">Legal</a> | <a className=" hover:underline" href="/legal/privacy-policy">Privacy Policy</a></div>
-        </div>
-    )
-}
-
-function nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer) {
-
-    // The first step is to add the answers to the questions
-    if (q_answer) {
-        const updatedQuestions = [...questions]; // create a new array by copying the existing questions array
-        updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], answer: q_answer}; // update the object at the specific index with the new answer
-        
-        // we need to see if we need to change the `to_recommend` true
-        // first we see if there is any value in the `recommendation`. If it is `false` then we know there is no false
-        if (updatedQuestions[questionIndex]["recommendation"]) {
-            if (q_answer.some(answer => updatedQuestions[questionIndex]["eliminating_options"].includes(answer))) {
-                updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: false}
-            } else {
-                updatedQuestions[questionIndex] = {...updatedQuestions[questionIndex], to_recommend: true}
-            }
-        }
-        else {
-        }
-        
-        setQuestions(updatedQuestions); // update the state with the new array
-    }
-
-    // the next step is to see if we need to add this to the list of recommendations
-
-    // the final step is to go to the next question
-    const nextIndex = questionIndex + 1;
-    if (nextIndex >= questions.length) {
-        // if we have completed all questions, lets change to the results
-        setPhase("ranking")
-    } else {
-        setQuestionIndex(nextIndex);
-    }
-}
-
-function backOneQuestion(questionIndex, setQuestionIndex) {
-    const previousIndex = questionIndex - 1 ;
-    setQuestionIndex(previousIndex)
-}
-
-function NextButton({questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer, text = "Next"  }){
-    return (
-        <Button className=" md:w-[100px] w-full" onClick={() => nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer)}>
-            {text}
-        </Button>
-    )
-}
-
-function NavBar({help}){
-    return (
-        <div className="flex w-[100%] h-[80px] bg-rh-blue-500">
-            <Box className="flex flex-row justify-start items-start w-[100%] box-border h-[80px]">
-                <Box className="relative left-[32px] top-[calc(50%-32px/2)]">
-                    <LogoWhite className="h-[32px]"  />
-                </Box>
-                {help ? (
-                    <Box className="w-[40px] relative right-[32px] h-[32px] top-[calc(50%-32px/2)]">
-                        <HelpOutlineIcon className="text-[32px] text-white" />
-                    </Box>
-                ) : null}
-            </Box>
-
-        </div>
-
-    )
-}
-
-function Interstitial(props){
-    return (
-            <div className="flex flex-col items-start p-24px grow gap-16px">
-                <div className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch md:text-xl" >
-                    {props.children}
-                </div>
-                {/*<NextButton q_answer={null} {...props}/>*/}
-                <NextButton
-                    questionIndex={props.questionIndex}
-                    setQuestionIndex={props.setQuestionIndex}
-                    setPhase={props.setPhase}
-                    questions={props.questions}
-                    setQuestions={props.setQuestions}
-                    q_answer={null}
-                    />
-            </div>
-    )
-}
-
-function IntroPage(props){
-    return (
-        <Interstitial {...props}>
-            <p>Thank you for taking the time to secure your AWS account. I have reviewed hundreds of AWS accounts and many companies do not have the basics covered. This setup is simple. You will grant Relay Hawk read-only access to your AWS account. That's it. Then we will review your systems and create a report for you to review. Ready to get started?</p>
-        </Interstitial>
-    )
-}
-
-
-function Note(props){
-    return (
-        <div className="notes flex flex-row items-start p-16px w-full gap-16px bg-rh-neutral-200 rounded-md self-stretch">
-            {props.note}
-        </div>
-    )
-}
-
-function SingleAnswer(props){
-    function Button({children}){
-        return (
-            // note: I added the `lg:hover:bg-rh-neutral-200` because there was some weird hover bg color being carried over to the next button on mobile devices
-            <button type="button"
-                    className="rounded-md bg-white p-16px text-lg font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 lg:hover:bg-rh-neutral-200 self-stretch text-left"
-                    onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
-            >
-                {children}
-            </button>
-        )
-    }
-    return (
-        // <div className="single-answer bg-white">
-        //     <NavBar />
-            <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
-                <div className=" text-xl">{props.question}</div>
-                <div className="flex flex-col items-start gap-8px self-stretch">
-                    {props.answers.map((answer, index) => (
-                        <Button key={answer}>{answer}</Button>
-                    ))}
-                </div>
-                {props.note && props.note.length > 0 &&
-                    <Note note={props.note}/>
-                }
-            </div>
-    )
-}
-
-function TextAnswer(props){
-
-    const [textResponse, setTextResponse] = useState('');
-
-    const handleInputChange = (event) => {
-        const { value } = event.target;
-        setTextResponse(value);
-    };
-
-    return (
-        <div className="flex flex-col items-start p-24px grow gap-16px">
-            <div className="flex flex-col gap-16px items-start py-32px bg-white rounded self-stretch text-xl">
-                {props.question}
-                <input type="text" name="textResponse" id="textResponse"
-                       className="rounded-md w-[100%] px-3.5 py-2.5 "
-                       value={textResponse}
-                       onChange={handleInputChange}
-                />
-            </div>
-
-            {props.note && props.note.length > 0 &&
-                    <Note note={props.note}/>
-                }
-
-            {/*<NextButton q_answer={null} {...props}/>*/}
-            <NextButton
-                questionIndex={props.questionIndex}
-                setQuestionIndex={props.setQuestionIndex}
-                setPhase={props.setPhase}
-                questions={props.questions}
-                setQuestions={props.setQuestions}
-                q_answer={textResponse}
-            />
-        </div>
-    )
-}
-
 // Component map
 const componentMap = {
     awsintro: AWSIntro,
     awssetup: AWSSetup,
 };
-
-
-function MultiAnswer(props) {
-    // we need to maintain the state of all answers selected which will be passed to nextQuestion to store in the `questions` object
-    const [selectedAnswers, setSelectedAnswers] = useState([]);
-
-    // we will add the answer to the selectedAnswers array whenever the answer was not in the array
-    const handleAnswerSelect = (answer) => {
-        setSelectedAnswers((prevSelected) =>
-            prevSelected.includes(answer)
-                ? prevSelected.filter((a) => a !== answer)
-                : [...prevSelected, answer]
-        );
-    };
-
-    return (
-            <div className="flex flex-col items-start p-24px grow gap-16px bg-white w-full">
-                <div className=" text-lg md:text-2xl">{props.question}</div>
-                <div className="flex flex-col items-start gap-8px self-stretch">
-                    {props.answers.map((answer, index) => (
-                        <PressableButton
-                            key={answer}
-                            answer={answer}
-                            isSelected={selectedAnswers.includes(answer)}
-                            onClick={handleAnswerSelect}
-                        />
-                    ))}
-                </div>
-                <NextButton
-                    questionIndex={props.questionIndex}
-                    setQuestionIndex={props.setQuestionIndex}
-                    setPhase={props.setPhase}
-                    questions={props.questions}
-                    setQuestions={props.setQuestions}
-                    q_answer={selectedAnswers}
-                />
-                {props.note && props.note.length > 0 &&
-                    <Note note={props.note}/>
-                }
-            </div>
-    );
-}
-
-function PressableButton({ answer, isSelected, onClick }) {
-    const buttonClasses = `rounded-md p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 self-stretch text-left ${
-        isSelected
-            ? "bg-rh-blue-300 text-rh-blue-900 md:hover:bg-rh-blue-600 hover:text-white ring-1 ring-inset ring-rh-blue-500"
-            : "bg-white lg:hover:bg-rh-neutral-200 ring-1 ring-inset ring-rh-neutral-500"
-    }`;
-
-    const handleButtonClick = () => {
-        onClick(answer);
-    };
-
-    return (
-        <button type="button" className={buttonClasses} onClick={handleButtonClick}>
-            {answer}
-        </button>
-    );
-}
-
-
-function Employees(props){
-    const question = "How many employees does your business employ?"
-    const answers = [
-        "1 - 25",
-        "25 - 100",
-        "100 - 250",
-        "250+",
-    ]
-    return (
-        <SingleAnswer
-            question={question}
-            answers={answers}
-            {...props}
-        />
-    )
-}
-
-function ITTasks(props){
-    const question = "Who handles your IT tasks?"
-    const answers = [
-        "Me",
-        "An employee",
-        "An outside company",
-    ]
-    return (
-        <SingleAnswer
-            question={question}
-            answers={answers}
-            {...props}
-        />
-    )
-}
-
-function Compliance(props){
-    const question = "Select all regulatory bodies your business must comply with."
-    const answers = [
-        "Payment Card Industry (PCI)",
-        "Health Insurance Portability & Accountability Act (HIPAA)",
-        "Other",
-        "None",
-    ]
-    return (
-        <MultiAnswer
-            question={question}
-            answers={answers}
-            {...props}
-        />
-    )
-}
-
-// function Rankings(props){
-//     const question = "Select the security scenario that is most scary to you."
-//     const answers = [
-//         "An attacker logging into one of your email accounts.",
-//         "A user downloading malware.",
-//         "An attacker logging into your VPN.",
-//     ]
-//     return (
-//         <SingleAnswer
-//             question={question}
-//             answers={answers}
-//             {...props}
-//         />
-//     )
-// }
 
 function Loading(props) {
     const [showList, setShowList] = useState(false);
@@ -398,34 +95,6 @@ function Loading(props) {
 }
 
 function LandingPage(props){
-
-    function send_to_rh(email, recaptchaToken) {
-        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/start", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email: email,
-                recaptcha_token: recaptchaToken
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                props.setUser(prevUser => ({
-                    ...prevUser,
-                    email: email,
-                    submission_id: data["submission_id"],
-                    submission_time: data["submission_time"],
-                }));
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    }
-
-
-
     return (
             <Fragment>
                 <Hero {...props} />
@@ -563,22 +232,6 @@ function Results(props) {
         ol: ({children}) => <ol className=" list-decimal pl-16px">{children}</ol>
     }
 
-
-    function RenderMarkdown(props) {
-        return(
-            <ReactMarkdown
-                children={props.content}
-                components={customRenderers}
-                breaks={true}
-            />
-        )
-    }
-
-    function h1(props) {
-
-        return createElement(props.node.tagName, props, props.children);
-    }
-
     function RenderMarkdown(props) {
         return(
             <ReactMarkdown
@@ -622,41 +275,6 @@ function Results(props) {
         <div className="meetings-iframe-container" data-src="https://meetings.hubspot.com/justin-massey/aws-security-review?embed=true"></div>
       );
     };
-
-    function ScorecardLevel(props) {
-        if (props.secure_as_peers===true) {
-            return (
-                <div className=" flex flex-col rounded">
-                    <div className=" bg-rh-blue-300 rounded-t px-24px pt-24px pb-12px text-5xl md:text-6xl font-extrabold">More Secure</div>
-                    <div className=" bg-rh-blue-100 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
-                </div>
-            )
-        }
-        else return (
-            <div className=" flex flex-col rounded">
-                <div className=" bg-rh-red-400 rounded-t px-24px pt-24px pb-12px text-5xl md:text-6xl font-extrabold">Less Secure</div>
-                <div className=" bg-rh-red-200 rounded-b px-24px pt-12px pb-16px font-bold">than companies similar to your size</div>
-            </div>
-        )
-    }
-
-    function Scorecard(){
-        return (
-            <div className=" flex flex-col flex-start shadow-[0_4px_24px_-0px_rgba(0,0,0,0.2)]">
-                <div>
-                    <ScorecardHeader secure_as_peers={secure_as_peers}/>
-                    <div className=" flex flex-col flex-start p-16px gap-24px grow">
-                        <ScorecardLevel secure_as_peers={secure_as_peers} />
-                        <div className="  text-rh-blue-500 uppercase text-sm tracking-[.07em]">Your top recommendation</div>
-                        <RenderMarkdown content={content}/>
-                        <RequestAssistance {...props} >Request Assistance From Relay Hawk</RequestAssistance>
-                    </div>
-                    {/* todo: add a "See what else Relay Hawk found about your company" if I have time */}
-                </div>
-            </div>
-        )
-
-    }
 
     setTimeout(() => {
         setLoading(false);
@@ -789,24 +407,6 @@ function getProgressWidthStyle(props) {
     return { width: calculate_percentage({...props}) };
 }
 
-function BackButton(props){
-    function handleClick(){
-        backOneQuestion(props.questionIndex, props.setQuestionIndex)
-    }
-
-    return (
-        <div>
-            {/*<BackCircle className=" hover:text-rh-neutral-800 text-green fill-current" />*/}
-            <div
-                className="rounded-full p-4px md:hover:bg-gray-200 border border-rh-neutral-600 cursor-pointer"
-                onClick={handleClick}
-            >
-                <ArrowBackIcon className=" text-rh-neutral-600" />
-            </div>
-        </div>
-    )
-}
-
 function RenderQuestion(props){
 
     function ProgressBar(){
@@ -839,15 +439,15 @@ function RenderQuestion(props){
     }
     else if (props.questionObj.type === 'single') {
         return (
-            <Fragment>
+            <Container className="pb-16 w-[800px]">
                 <BackAndProgress />
-            <SingleAnswer
-                question={props.questionObj.question}
-                answers={props.questionObj.options}
-                note={props.questionObj.note}
-                {...props}
-            />
-            </Fragment>
+                <SingleAnswer
+                    question={props.questionObj.question}
+                    answers={props.questionObj.options}
+                    note={props.questionObj.note}
+                    {...props}
+                />
+            </Container>
         )
     }
     else if (props.questionObj.type === 'component') {
@@ -878,7 +478,7 @@ function RenderQuestion(props){
 
         // Render the component with props
         return (
-            <Fragment>
+            <Container className="pb-16 w-[800px]">
                 <BackAndProgress/>
                 <div
                     className="flex flex-col gap-16px  items-start p-32px bg-white rounded grow self-stretch md:text-xl">
@@ -892,19 +492,19 @@ function RenderQuestion(props){
                         q_answer={null}
                     />
                 </div>
-            </Fragment>
+            </Container>
     );
     }
     else if (props.questionObj.type === 'text') {
         return (
             <Container className="pb-16 w-[800px]">
                 <BackAndProgress />
-            <TextAnswer
-                question={props.questionObj.question}
-                answers={props.questionObj.options}
-                note={props.questionObj.note}
-                {...props}
-            />
+                <TextAnswer
+                    question={props.questionObj.question}
+                    answers={props.questionObj.options}
+                    note={props.questionObj.note}
+                    {...props}
+                />
             </Container>
         )
     }
@@ -926,96 +526,6 @@ function RenderQuestion(props){
     )
 }
 
-function Rank(props){
-    // Rank is always last so we hardcode width to full `w-full`
-    function ProgressBar(){
-        return (
-            <div className="w-full bg-rh-neutral-300 rounded-full h-16px">
-                <div className="bg-rh-blue-500 h-16px rounded-full w-full" ></div>
-            </div>
-        )
-    }
-
-    function BackAndProgress(){
-        return (
-            <div className=" flex flex-row p-24px pb-[0px] gap-16px items-center w-full">
-                <BackButton />
-                <ProgressBar />
-            </div>
-        )
-    }
-
-    function handleClick(question_id) {
-        const updatedQuestions = props.questions.map(question => {
-            if (question.id === question_id) {
-                return {
-                    ...question,
-                    recommended: true
-                }
-            }
-            return question;
-        });
-        props.setQuestions(updatedQuestions)
-        props.setPhase("results")
-    }
-
-
-    // const [rankingQuestions, setRankingQuestions] = useState([])
-    let rankingQuestions = [];
-
-    for (let i = 0; i < props.questions.length; i++) {
-        if (props.questions[i].to_recommend) {
-            rankingQuestions.push({
-                id: props.questions[i].id,
-                ranking_question: props.questions[i].ranking_question,
-            });
-        }
-    }
-
-    // if there is only one item in the ranking questions, we set `recommended` true on that question and we do not display the ranking question
-    if (rankingQuestions.length === 1) {
-        handleClick(rankingQuestions[0]["id"])
-    }
-
-    // if there are zero items in rankingQuestions, we don't show ranking question and we do not set any value
-    if (rankingQuestions.length === 0) {
-        props.setPhase("results")
-    }
-
-
-    // todo: is should probably refactor `NextButton` to support a `key` value and then I could remove this
-    function Button({value, children}){
-            return (
-                <button type="button"
-                        className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
-                        value={value}
-                        key={value}
-                        data-dd-action-name="lead-magnet-complete"
-                        onClick={() => handleClick(value)}
-                            // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
-                >
-                    {children}
-                </button>
-            )
-        }
-        return (
-            <Fragment>
-                <BackAndProgress />
-                <div className="flex flex-col items-start p-24px grow gap-16px w-full">
-                    <div className="text-lg md:text-2xl">Select which scenario scares you the most</div>
-                    <div className="flex flex-col items-start gap-8px self-stretch">
-                        {rankingQuestions.map((answer, index) => (
-                            <Button value={answer.id}>{answer.ranking_question}</Button>
-                        ))}
-                    </div>
-                </div>
-            </Fragment>
-        )
-    // return (
-    //     <div>test</div>
-    // )
-}
-
 function RenderContent(props){
     if (props.phase === "landing") {
         return (<LandingPage {...props} />)
@@ -1023,15 +533,12 @@ function RenderContent(props){
     else if (props.phase === "questionnaire") {
         return (<RenderQuestion {...props} />)
     }
-    else if (props.phase === "ranking") {
-        return (<Rank {...props}/>)
-    }
     else if (props.phase === "results") {
         return (<Results {...props} />)
     }
 }
 
-export default function RiskAssessment() {
+export default function AwsAttackSurfaceLandingPage() {
     // phases: landing, questionnaire, ranking, results
     const [resultsSent, setResultsSent] = useState(false)
     const [phase, setPhase] = useState("landing")
@@ -1065,26 +572,6 @@ export default function RiskAssessment() {
         handleResize();
         return () => window.removeEventListener("resize", handleResize);
     }, []);
-
-    function Desktop({children}){
-        return (
-            <div className="flex flex-col items-center w-full h-full min-h-screen">
-                <div className="landing-page relative flex flex-col justify-start
-            items-start box-border h-full bg-[rgba(255,255,255,1)]
-            max-w-[800px] shadow-[0_4px_64px_-0px_rgba(0,0,0,0.4)] rounded-md w-full min-h-screen">
-                    {children}
-                </div>
-            </div>
-        )
-    }
-
-    function Mobile({children}){
-        return (
-            <div className=" flex flex-col w-full h-full min-h-screen">
-                {children}
-            </div>
-        )
-    }
 
     const title = "Identify AWS security issues in under 5 minutes"
     const url = "https://www.relayhawk.com/aws-attack-surface"
