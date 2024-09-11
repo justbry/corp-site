@@ -579,7 +579,7 @@ export default function AwsAttackSurfaceLandingPage() {
     const image = "https://www.relayhawk.com/images/aws-security-issues.png"
 
     return (
-        <BaseLayout url={url} description={description} title={title} image={image}>
+        <BaseLayout url={url} description={description} title={title} image={image} isLandingPage={true}>
             <GoogleReCaptchaProvider
                 reCaptchaKey="6Ld2aJUlAAAAAJ9WEBc2bWWFG6UACwJgFKQGZHUC"
                 scriptProps={{
