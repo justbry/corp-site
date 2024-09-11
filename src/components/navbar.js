@@ -2,15 +2,14 @@ import {Button} from "@mui/material";
 import LogoBlue from "../components/logo-horizontal-blue.svg"
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Fragment, useState } from 'react'
-import { Dialog, Disclosure, Popover, Transition } from '@headlessui/react'
+import { Popover, Transition } from '@headlessui/react'
 import {
-    Bars3Icon,
     MagnifyingGlassIcon,
     ExclamationTriangleIcon,
-    GlobeAltIcon,
-    XMarkIcon,
 } from '@heroicons/react/24/outline'
 import { ChevronDownIcon, PhoneIcon, InformationCircleIcon } from '@heroicons/react/20/solid'
+import MobileMenuButton from "@/components/MobileMenuButton";
+import MobileNavMenu from "@/components/MobileNavMenu";
 
 const products = [
     { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
@@ -94,128 +93,41 @@ function LargeNavBar(){
     )
 }
 
-function FullNavBar(){
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+function LogoLink() {
     return (
-        <div className="w-full sticky top-0 bg-white z-50 px-16px py-8px">
-            <div className="large:pt-2 mx-auto max-w-7xl h-64px flex items-center justify-between">
-                <div className="flex lg:flex-1">
-                    <a href="/" className="-m-1.5 p-1.5">
-                        <span className="sr-only">Relay Hawk</span>
-                        <LogoBlue className="h-8 w-auto"/>
-                    </a>
-                </div>
-                <div className="flex lg:hidden">
-                <button
-                    type="button"
-                    className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
-                    onClick={() => setMobileMenuOpen(true)}
-                >
-                    <span className="sr-only">Open main menu</span>
-                    <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-                </button>
-                </div>
-                <LargeNavBar />
-                <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-                    <div className="fixed inset-0 z-10" />
-                    <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-32px py-32px sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-                        <div className="flex items-center justify-between">
-                            <a href="#" className="-m-1.5 p-1.5">
-                                <span className="sr-only">Your Company</span>
-                                <LogoBlue className="h-8 w-auto" />
-                            </a>
-                            <button
-                                type="button"
-                                className="-m-2.5 rounded-md p-2.5 text-gray-700"
-                                onClick={() => setMobileMenuOpen(false)}
-                            >
-                                <span className="sr-only">Close menu</span>
-                                {/* todo: figure out why the xmarkicon is not replacing the hamburger menu icon*/}
-                                <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-                            </button>
-                        </div>
-                        <div className="mt-6 flow-root">
-                            <div className="-my-6 divide-y divide-gray-500/10">
-                                <div className="space-y-2 py-6">
-                                    <Disclosure as="div" className="-mx-3">
-                                        {({ open }) => (
-                                            <>
-                                                <Disclosure.Button className="flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">
-                                                    Product
-                                                    <ChevronDownIcon
-                                                        className={classNames(open ? 'rotate-180' : '', 'h-5 w-5 flex-none')}
-                                                        aria-hidden="true"
-                                                    />
-                                                </Disclosure.Button>
-                                                <Disclosure.Panel className="mt-2 space-y-2">
-                                                    {[...products, ...callsToAction].map((item) => (
-                                                        <Disclosure.Button
-                                                            key={item.name}
-                                                            as="a"
-                                                            href={item.href}
-                                                            className="block rounded-lg py-2 pl-6 pr-3 text-sm font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                                                        >
-                                                            {item.name}
-                                                        </Disclosure.Button>
-                                                    ))}
-                                                </Disclosure.Panel>
-                                            </>
-                                        )}
-                                    </Disclosure>
-                                    <a
-                                        href="/blog"
-                                        className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                                    >
-                                        Blog
-                                    </a>
-                                </div>
-                                <div className="py-6">
-                                    <a
-                                        href="https://app.relayhawk.com/login"
-                                        className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                                    >
-                                        Log in
-                                    </a>
-                                    <a
-                                        href="https://app.relayhawk.com/signup"
-                                        className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                                    >
-                                        Sign up
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </Dialog.Panel>
-                </Dialog>
-            </div>
+        <div className="flex lg:flex-1">
+            <a href="/" className="-m-1.5 p-1.5">
+                <span className="sr-only">Relay Hawk</span>
+                <LogoBlue className="h-8 w-auto"/>
+            </a>
         </div>
     )
 }
 
+export default function NavBar({isLandingPage = false}) {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+    return (
+        <div className="w-full sticky top-0 bg-white z-50 px-16px py-8px">
+            <div className="large:pt-2 mx-auto max-w-7xl h-64px flex items-center justify-between">
+                <LogoLink />
 
-export default function NavBar(){
-    const matches = useMediaQuery('(min-width:600px)');
-    if (matches) {
-        return <FullNavBar></FullNavBar>
-    }
-    else {
-        return (
-            <FullNavBar></FullNavBar>
-            // I tried the below code, but for some reason the logo was not appearing when loading on iOS Chrome or Safari
-
-            // <Box sx={{display: "flex", alignItems: "row"}}>
-            //     <Box sx={{width: "15rem", display: "flex", alignItems: "center"}}>
-            //         hello
-            //         <LogoBlue></LogoBlue>
-            //     </Box>
-            // {/*<Box sx={{*/}
-            // {/*    display: "flex",*/}
-            // {/*    alignItems: "center",*/}
-            // {/*    justifyContent: "flex-end",*/}
-            // {/*    width: "100%"*/}
-            // {/*}}>*/}
-            // {/*    <MenuIcon sx={{ width: 45, height: 45, color: '#0c5394',  }}></MenuIcon>*/}
-            // {/*</Box>*/}
-            // </Box>
-        )}
+                {/* if this nav is for a landing page, we won't display the nav section*/}
+                {!isLandingPage && (
+                    <>
+                        <div className="flex lg:hidden">
+                            <MobileMenuButton onClick={() => setMobileMenuOpen(true)} />
+                        </div>
+                        <LargeNavBar />
+                        <MobileNavMenu
+                            isOpen={mobileMenuOpen}
+                            onClose={() => setMobileMenuOpen(false)}
+                            products={products}
+                            callsToAction={callsToAction}
+                        />
+                    </>
+                    )}
+            </div>
+        </div>
+    )
 }

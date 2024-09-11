@@ -137,7 +137,7 @@ function HeroTwo(props){
             <div className=" flex flex-row items-center flex-wrap w-full ">
                 <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
                     <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                        AWS security issues identified in 5 minutes
+                        Don't let your AWS account be the next security compromise
                     </h1>
                     <h2 className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">
                     AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be.
@@ -323,10 +323,10 @@ export default function Hero(props) {
                 <div className=" flex flex-row items-center flex-wrap w-full ">
                     <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
                         <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                            AWS security issues identified in 5 minutes
+                            AWS accounts are compromised every day. Is yours next?
                         </h1>
                         <h2 className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">
-                            AWS is complicated. Understanding whether you're vulnerable to attack shouldn't be.
+                            In under five minutes, you can identify vulnerabilities in your AWS account.
                         </h2>
                     </div>
                     <div className="w-full px-4 lg:w-1/2 lg:p-6px">
@@ -335,9 +335,6 @@ export default function Hero(props) {
                             <h2 className="mb-8 text-2xl font-bold !leading-[1.43] text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
                                 Get your free report
                             </h2>
-                            {/*<p className="mb-8 text-base font-medium text-white">*/}
-                            {/*    🗓️ April 3, at 2 PM Eastern Time*/}
-                            {/*</p>*/}
                             <Formik
                                 initialValues={{firstName: "", lastName: "", email: ""}}
                                 validate={(values) => {
