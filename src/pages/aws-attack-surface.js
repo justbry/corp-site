@@ -22,6 +22,7 @@ import MetaCards from "@/components/meta-cards";
 import BaseLayout from "@/components/BaseLayout";
 import Hero from "@/components/aws-lead-magnet/Hero";
 import ValueProps from "@/components/aws-lead-magnet/ValueProps";
+import {Container} from "@/components/aws-lead-magnet/Container";
 
 
 
@@ -105,7 +106,7 @@ function backOneQuestion(questionIndex, setQuestionIndex) {
 
 function NextButton({questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer, text = "Next"  }){
     return (
-        <Button onClick={() => nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer)}>
+        <Button className=" md:w-[100px] w-full" onClick={() => nextQuestion(questionIndex, setQuestionIndex, setPhase, questions, setQuestions, q_answer)}>
             {text}
         </Button>
     )
@@ -206,7 +207,7 @@ function TextAnswer(props){
 
     return (
         <div className="flex flex-col items-start p-24px grow gap-16px">
-            <div className="flex flex-col gap-16px items-start p-32px bg-white rounded self-stretch text-xl">
+            <div className="flex flex-col gap-16px items-start py-32px bg-white rounded self-stretch text-xl">
                 {props.question}
                 <input type="text" name="textResponse" id="textResponse"
                        className="rounded-md w-[100%] px-3.5 py-2.5 "
@@ -896,7 +897,7 @@ function RenderQuestion(props){
     }
     else if (props.questionObj.type === 'text') {
         return (
-            <Fragment>
+            <Container className="pb-16 w-[800px]">
                 <BackAndProgress />
             <TextAnswer
                 question={props.questionObj.question}
@@ -904,7 +905,7 @@ function RenderQuestion(props){
                 note={props.questionObj.note}
                 {...props}
             />
-            </Fragment>
+            </Container>
         )
     }
     else if (props.questionObj.type === 'multi') {
