@@ -192,7 +192,8 @@ function RequestAssistance(props){
 }
 
 function Results(props) {
-    const [loading, setLoading] = useState(true)
+    // loading screen set to false for now. 
+    const [loading, setLoading] = useState(false)
     let secure_as_peers = false
 
     let question = ""
