@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import NextButton from "@/components/aws-lead-magnet/NextButton";
 import Note from "@/components/aws-lead-magnet/Note";
+import Image from "next/image";
 
 export default function TextAnswer(props){
 
@@ -21,6 +22,17 @@ export default function TextAnswer(props){
                        onChange={handleInputChange}
                 />
             </div>
+            {props.image && props.image.length > 0 &&
+                <div className=" flex flex-col w-full items-center">
+                    <Image
+                        src={props.image}
+                        alt=""
+                        width="400"
+                        height="67"
+                        unoptimized
+                    />
+                </div>
+                }
 
             {props.note && props.note.length > 0 &&
                     <Note note={props.note}/>

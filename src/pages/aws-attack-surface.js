@@ -2,7 +2,6 @@ import React, {createElement, useEffect, useState, Fragment, useCallback } from 
 import LogoWhite from "@/components/logo-horizontal-white.svg";
 import QuoteRight from "@/components/quote-right.svg";
 import QuoteLeft from "@/components/quote-left.svg";
-import Image from 'next/image'
 import Button from "@/components/button";
 import matter from "gray-matter";
 import ReactMarkdown from 'react-markdown'
@@ -24,6 +23,9 @@ import BackButton from "@/components/aws-lead-magnet/BackButton";
 import NextButton from "@/components/aws-lead-magnet/NextButton";
 import SingleAnswer from "@/components/aws-lead-magnet/SingleAnswer";
 import Interstitial from "@/components/aws-lead-magnet/Interstitial";
+import FAQ from "@/components/aws-lead-magnet/Faq";
+import MultiAnswer from "@/components/aws-lead-magnet/MultiAnswer";
+import Customers from "@/components/aws-lead-magnet/Customers";
 
 
 
@@ -99,6 +101,7 @@ function LandingPage(props){
             <Fragment>
                 <Hero {...props} />
                 <ValueProps />
+                <FAQ />
             </Fragment>
     )
 }
@@ -284,114 +287,18 @@ function Results(props) {
         return <Loading />
     }
     else return (
-        <div className=" w-full">
-            <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
-                <div className=" prose-xl">
-                    <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
-                    <p>Schedule a meeting to review what we discovered.</p>
-                    <HubSpotMeetingsEmbed />
-                </div>
-
-                {/*<Scorecard {...props} />*/}
-            </div>
-
-            {/* what can a hacker do */}
-            <div className=" flex flex-col bg-rh-blue-500 overflow-hidden">
-                <div className="h-[60px] w-[100%] bg-rh-blue-500">
-                    <Image src="/images/white-blue-rounded-divider.svg" layout="responsive" width={0} height={0} />
-                    {/*<Image src="/security-for-your-it-infrastructure.png" alt="security for your it infrastructure" height="313" width="400"/>*/}
-                </div>
-                {/* logo */}
-                <div className=" flex flex-col grow items-center pb-32px">
-                    <LogoWhite className="h-[48px]"  />
-                </div>
-
-                {/* quotes */}
-                <div>
-                    <div className=" relative left-[-8px] flex flex-col w-[263px] h-[150px]">
-                        <div className=" bg-white rounded-[8px] p-24px">
-                            Did I leave a port open to the Internet that I shouldn't have?
-                        </div>
-                        <QuoteLeft className=" relative left-[30px] top-[-28px]" />
-                    </div>
-                    {/*<div className=" relative top-[-10px]">*/}
-                    <div className=" relative flex flex-row-reverse grow">
-                        {/* todo: the right quote bubble should be shifted 10 pixels to the right off screen. I can't figure out how to make it offscreen without increasing the width of the page. Leaving it like this for now.*/}
-                        {/*<div className=" relative left-[8px] flex flex-col w-[263px] h-[150px]">*/}
-                        <div className=" relative flex flex-col w-[263px] h-[150px]">
-                            <div className=" bg-white rounded-[8px] p-24px">
-                                Can someone access the objects in my S3 bucket?
-                            </div>
-                            <QuoteRight className=" relative left-[180px] top-[-28px]" />
-                        </div>
-                    {/*</div>*/}
-                    </div>
-                    <div>
-                        <div className=" relative top-[-10px] left-[16px] flex flex-col w-[263px] ">
-                            <div className=" bg-white rounded-[8px] p-24px">
-                                What should I prioritize fixing today?
-                            </div>
-                            <QuoteLeft className=" relative left-[30px] top-[-28px]" />
-                        </div>
+        <div className=" flex flex-col w-full">
+            <Container className="" >
+                <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
+                    <div className=" text-center prose-xl">
+                        <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
+                        <p>Schedule a meeting to review what we discovered.</p>
+                        <HubSpotMeetingsEmbed />
                     </div>
                 </div>
-
-                {/* CTA */}
-                <div className=" flex flex-col gap-24px grow text-white px-24px pb-24px">
-                    <div className= "text-xl">
-                        Relay Hawk identifies security risks with your AWS infrastructure. We will work with you to identify the fixes, remediate the issues, and reduce the likelihood of a successful cybersecurity attack.
-                    </div>
-                    <div className=" flex grow">
-                        <div className=" flex grow">
-                            <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
-                                <div className=" flex grow">
-                                <button type="button"
-                                        className=" grow rounded-md bg-rh-green-400 px-3 py-2 text-sm text-rh-neutral-900 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow"
-                                        data-dd-action-name="lead-magnet-click-cta"
-                                >
-                                    Schedule a call to review your attack surface
-                                </button>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <RequestMoreInfo {...props}>Request More Information</RequestMoreInfo>
-                </div>
-
-            </div>
-
-            {/* customers */}
-            <div className=" flex flex-col px-32px py-24px gap-32px">
-                <div className=" text-2xl text-center text-rh-blue-800 ">Current Customers</div>
-                <div className=" flex flex-col gap-32px justify-center align-center">
-                    <div className=" flex grow justify-center align-center">
-                            <Image src="/images/customers/ambs.svg" width="250" height="70" />
-                    </div>
-                    <div className=" flex grow justify-center align-center">
-                        <Image src="/images/customers/atm.png" width="200" height="105" />
-                    </div>
-                    <div className=" flex grow justify-center align-center">
-                        <Image src="/images/customers/ascc.webp" width="270" height="67" />
-                    </div>
-                </div>
-                <a className=" grow" href="https://meetings.hubspot.com/justin-massey/aws-security-review" target="_blank" rel="noopener noreferrer">
-
-                <button
-                    className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"
-                    data-dd-action-name="lead-magnet-click-cta"
-                >
-                    Schedule a call to review your AWS security issues.
-                </button>
-                </a>
-
-            </div>
-
-            {/* footer Logo */}
-            <div className=" bg-rh-blue-500 flex flex-col grow items-center p-64px">
-                    <LogoWhite className="h-[48px]"  />
-            </div>
-
-            {/* Copyright and links */}
+            </Container>
+            <Customers />
+            <ValueProps />
         </div>
     )
 }
@@ -445,6 +352,7 @@ function RenderQuestion(props){
                     question={props.questionObj.question}
                     answers={props.questionObj.options}
                     note={props.questionObj.note}
+                    image={props.questionObj.image}
                     {...props}
                 />
             </Container>
@@ -497,12 +405,13 @@ function RenderQuestion(props){
     }
     else if (props.questionObj.type === 'text') {
         return (
-            <Container className="pb-16 w-[800px]">
+            <Container className="pb-16 md:w-[800px] md:min-h-screen">
                 <BackAndProgress />
                 <TextAnswer
                     question={props.questionObj.question}
                     answers={props.questionObj.options}
                     note={props.questionObj.note}
+                    image={props.questionObj.image}
                     {...props}
                 />
             </Container>
@@ -510,20 +419,111 @@ function RenderQuestion(props){
     }
     else if (props.questionObj.type === 'multi') {
         return (
-            <Fragment>
+            <Container className="pb-16 w-[800px] lg:min-h-screen">
                 <BackAndProgress />
             <MultiAnswer
                 question={props.questionObj.question}
                 answers={props.questionObj.options}
                 note={props.questionObj.note}
+                image={props.questionObj.image}
                 {...props}
             />
-            </Fragment>
+            </Container>
         )
     }
     return (
         <div>hello</div>
     )
+}
+
+function Rank(props){
+    // Rank is always last so we hardcode width to full `w-full`
+    function ProgressBar(){
+        return (
+            <div className="w-full bg-rh-neutral-300 rounded-full h-16px">
+                <div className="bg-rh-blue-500 h-16px rounded-full w-full" ></div>
+            </div>
+        )
+    }
+
+    function BackAndProgress(){
+        return (
+            <div className=" flex flex-row p-24px pb-[0px] gap-16px items-center w-full">
+                <BackButton />
+                <ProgressBar />
+            </div>
+        )
+    }
+
+    function handleClick(question_id) {
+        const updatedQuestions = props.questions.map(question => {
+            if (question.id === question_id) {
+                return {
+                    ...question,
+                    recommended: true
+                }
+            }
+            return question;
+        });
+        props.setQuestions(updatedQuestions)
+        props.setPhase("results")
+    }
+
+
+    // const [rankingQuestions, setRankingQuestions] = useState([])
+    let rankingQuestions = [];
+
+    for (let i = 0; i < props.questions.length; i++) {
+        if (props.questions[i].to_recommend) {
+            rankingQuestions.push({
+                id: props.questions[i].id,
+                ranking_question: props.questions[i].ranking_question,
+            });
+        }
+    }
+
+    // if there is only one item in the ranking questions, we set `recommended` true on that question and we do not display the ranking question
+    if (rankingQuestions.length === 1) {
+        handleClick(rankingQuestions[0]["id"])
+    }
+
+    // if there are zero items in rankingQuestions, we don't show ranking question and we do not set any value
+    if (rankingQuestions.length === 0) {
+        props.setPhase("results")
+    }
+
+
+    // todo: is should probably refactor `NextButton` to support a `key` value and then I could remove this
+    function Button({value, children}){
+            return (
+                <button type="button"
+                        className="rounded-md bg-white p-16px text-sm md:text-xl font-semibold text-rh-neutral-900 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch text-left"
+                        value={value}
+                        key={value}
+                        data-dd-action-name="lead-magnet-complete"
+                        onClick={() => handleClick(value)}
+                            // onClick={() => nextQuestion(props.questionIndex, props.setQuestionIndex, props.setPhase, props.questions, props.setQuestions, [children])}
+                >
+                    {children}
+                </button>
+            )
+        }
+        return (
+            <Fragment>
+                <BackAndProgress />
+                <div className="flex flex-col items-start p-24px grow gap-16px w-full">
+                    <div className="text-lg md:text-2xl">Select which scenario scares you the most</div>
+                    <div className="flex flex-col items-start gap-8px self-stretch">
+                        {rankingQuestions.map((answer, index) => (
+                            <Button value={answer.id}>{answer.ranking_question}</Button>
+                        ))}
+                    </div>
+                </div>
+            </Fragment>
+        )
+    // return (
+    //     <div>test</div>
+    // )
 }
 
 function RenderContent(props){
@@ -532,6 +532,9 @@ function RenderContent(props){
     }
     else if (props.phase === "questionnaire") {
         return (<RenderQuestion {...props} />)
+    }
+    else if (props.phase === "ranking") {
+        return (<Rank {...props}/>)
     }
     else if (props.phase === "results") {
         return (<Results {...props} />)

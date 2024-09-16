@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import NextButton from "@/components/aws-lead-magnet/NextButton";
+import Image from "next/image";
 
 
 function PressableButton({ answer, isSelected, onClick }) {
@@ -54,6 +55,17 @@ export default function MultiAnswer(props) {
                     setQuestions={props.setQuestions}
                     q_answer={selectedAnswers}
                 />
+                {props.image && props.image.length > 0 &&
+                <div className=" flex flex-col w-full items-center">
+                    <Image
+                        src={props.image}
+                        alt=""
+                        width="400"
+                        height="67"
+                        unoptimized
+                    />
+                </div>
+                }
                 {props.note && props.note.length > 0 &&
                     <Note note={props.note}/>
                 }
