@@ -91,13 +91,21 @@ function CTA(props){
 
     const onSubmit = async (values, {setSubmitting}) => {
         try {
+            // Store firstName, lastName, and email in props for use in other components
+            props.setUser(prevUser => ({
+                ...prevUser,
+                firstName: values.firstName,
+                lastName: values.lastName,
+                email: values.email,
+            }));
+
             // Send GTM Event
             sendGTMEvent({event: 'generate_lead'})
             setModalOpen(true)
             props.setPhase("questionnaire");
             handleReCaptchaVerify()
                 .then(recaptchaToken => {
-                    send_to_rh(values["email"], recaptchaToken)
+                    send_to_rh(values.email, recaptchaToken)
                 })
 
             // Reset form if needed
@@ -111,17 +119,15 @@ function CTA(props){
         }
     };
 
-    function send_to_rh() {
-        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
+    function send_to_rh(email, recaptchaToken) {
+        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/start", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                submission_id: props.user.submission_id,
-                submission_time: props.user.submission_time,
-                email: props.user.email,
-                results: props.questions
+                email: email,
+                recaptcha_token: recaptchaToken,
             })
         })
             .then(response => response.json())

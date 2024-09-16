@@ -3,12 +3,13 @@ import React from "react";
 
 
 function AWSIntro(props) {
+    console.log(props)
     return (
         <div className=" w-full items-center pb-32px flex">
             <div className="flex flex-col gap-16px items-center center align-middle">
                 <Image src="/images/img.png" width="400" height="67"/>
                 <div className=" prose">
-                <p>Hi {props.name},</p>  {/* `name` is passed as a prop from the variables in the yaml file */}
+                <p>Hi {props.user.firstName},</p>
                 <p>After reviewing hundreds of AWS accounts, I realized that many of them had gaping holes. I founded
                     Relay Hawk to make the hackers life more difficult.</p>
                 <p>
