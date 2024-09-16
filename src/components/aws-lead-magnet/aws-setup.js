@@ -1,6 +1,7 @@
 // import React from "react";
 
 import React from "react";
+import Image from "next/image";
 
 const OrderedList1 = () => {
   return (
@@ -46,6 +47,13 @@ function AWSSetup(props) {
             To run a security analysis on your AWS account, you must grant Relay Hawk read-only access. To do this, you need to create a new AWS role for Relay Hawk to assume.
             <OrderedList1 />
         </div>
+            <Image
+                src="/images/add-readonly-role.gif"
+                alt=""
+                width="400"
+                height="67"
+                unoptimized
+            />
             </div>
     );
 }
