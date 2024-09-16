@@ -192,7 +192,7 @@ function RequestAssistance(props){
 }
 
 function Results(props) {
-    // loading screen set to false for now. 
+    // loading screen set to false for now.
     const [loading, setLoading] = useState(false)
     let secure_as_peers = false
 
@@ -293,7 +293,7 @@ function Results(props) {
                 <div className="scorecard flex flex-col p-24px flex-start grow gap-32px ">
                     <div className=" text-center prose-xl">
                         <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
-                        <p>Schedule a meeting to review what we discovered.</p>
+                        <p>We will email you a copy of your report. Schedule a free 30-minute meeting to review what we discovered.</p>
                         <HubSpotMeetingsEmbed />
                     </div>
                 </div>
