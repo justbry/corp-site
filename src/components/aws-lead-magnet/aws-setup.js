@@ -1,9 +1,10 @@
-// import React from "react";
-
 import React from "react";
 import Image from "next/image";
+import CopyableText from "@/components/aws-lead-magnet/CopyableText";
+
 
 const OrderedList1 = () => {
+
   return (
     <div className="w-full">
       <ol className="flex flex-col space-y-3 prose pl-0">
@@ -14,12 +15,14 @@ const OrderedList1 = () => {
                   Configure the following settings, then click next.
                   <ul>
                       <li>AWS Account: Another AWS account</li>
-                      <li>Account Number: 381491970187</li>
+                      <li>
+                          <CopyableText text="381491970187" /> {/* Copyable Account Number */}
+                        </li>
                   </ul>
               </div>
           </ListItem>
-          <ListItem count={4}>On the "Add permissions" page, select the "SecurityAudit" policy, then click next.</ListItem>
-          <ListItem count={5}>On the "Name, review, and create" page, set the role name to RelayHawkReadOnly. Then click "Create role."</ListItem>
+          <ListItem count={4}>On the "Add permissions" page, select the <CopyableText text="SecurityAudit" /> policy, then click next.</ListItem>
+          <ListItem count={5}>On the "Name, review, and create" page, set the role name to <CopyableText text="RelayHawkReadOnly" />. Then click "Create role."</ListItem>
       </ol>
     </div>
   );
