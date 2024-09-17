@@ -26,6 +26,7 @@ import Interstitial from "@/components/aws-lead-magnet/Interstitial";
 import FAQ from "@/components/aws-lead-magnet/Faq";
 import MultiAnswer from "@/components/aws-lead-magnet/MultiAnswer";
 import Customers from "@/components/aws-lead-magnet/Customers";
+import Testimonials from "@/components/aws-lead-magnet/Testimonials";
 
 
 
@@ -100,6 +101,7 @@ function LandingPage(props){
     return (
             <Fragment>
                 <Hero {...props} />
+                <Testimonials />
                 <ValueProps />
                 <FAQ />
             </Fragment>
@@ -197,6 +199,33 @@ function Results(props) {
     let secure_as_peers = false
 
     let question = ""
+    function send_to_rh() {
+        fetch("https://tlmqd7ic4e.execute-api.us-east-1.amazonaws.com/finish", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                submission_id: props.user.submission_id,
+                submission_time: props.user.submission_time,
+                email: props.user.email,
+                results: props.questions
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                //    todo: set response id in user object
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    }
+    console.log('----')
+    console.log(props.resultsSent)
+    if (!props.resultsSent) {
+        props.setResultsSent(true)
+        send_to_rh()
+    }
 
     if (props.questions.find(question => question.recommended === true)){
         question = props.questions.find(question => question.recommended === true)

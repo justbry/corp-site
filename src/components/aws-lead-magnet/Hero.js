@@ -132,16 +132,16 @@ function CTA(props){
         })
             .then(response => response.json())
             .then(data => {
-                //    todo: set response id in user object
+                props.setUser(prevUser => ({
+                    ...prevUser,
+                    email: email,
+                    submission_id: data["submission_id"],
+                    submission_time: data["submission_time"],
+                }));
             })
             .catch(error => {
                 console.error(error);
             });
-    }
-
-    if (!props.resultsSent) {
-        props.setResultsSent(true)
-        send_to_rh()
     }
 
     return (
