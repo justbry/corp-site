@@ -36,7 +36,7 @@ export default function ValueProps() {
                     Top sources of AWS account compromise
                 </p>
                 <p className="mt-6 text-lg leading-8 text-gray-600">
-                    There are many different ways AWS accounts are compromised. These are just a few that we look for in this free scan.
+                    There are many different ways AWS accounts are compromised. These are just a few that we look for in this free security assessment.
                 </p>
             </div>
             <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">

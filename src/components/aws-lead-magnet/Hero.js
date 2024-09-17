@@ -234,7 +234,7 @@ export default function Hero(props) {
                             AWS accounts are compromised every day. Is yours next?
                         </h1>
                         <h2 className="mx-auto pt-32px max-w-2xl text-lg tracking-tight text-slate-700">
-                            Not everyone employs an AWS security expert. You don't need one to use this free tool. In under five minutes, you will learn whether your AWS account has one of the commonly exploited security misconfigurations.
+                            Not everyone employs an AWS security expert. You don't need one to conduct this free assessment. In under five minutes, you will learn whether your AWS account has one of the commonly exploited security misconfigurations.
                         </h2>
                     </div>
                     <CTA {...props} />
