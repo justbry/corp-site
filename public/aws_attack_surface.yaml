@@ -1,34 +1,14 @@
----
-- id: 14
-  type: text
-  recommendation:
-  question: "Thanks for taking the time to secure your AWS account. What name do you preferred to be called by?"
-  options: []
-  eliminating_options: []
-  note:
-  answer:
 - id: 13
   type: component
   component: awsintro
   recommendation:
-  variables:
-    name: 14.answer
+#    we are no longer using variables from a previous question. we directly access it from the props
+#  variables:
+#    name: 14.answer
   options: []
   eliminating_options: []
   note:
   answer:
-#- id: 1
-#  type: single
-#  recommendation:
-#  question: What is your role?
-#  options:
-#    - Owner, CEO, Founder
-#    - Site Reliability Engineer
-#    - DevOps Engineer
-#    - Other
-#  eliminating_options: [ ]
-#  note:
-#  answer:
 - id: 1
   type: single
   recommendation:
@@ -45,6 +25,7 @@
   type: text
   recommendation:
   question: What is your AWS account number?
+  image: /images/aws-account-number.gif
   options:
     - Need to add an account number here.
   eliminating_options: []
@@ -67,159 +48,3 @@
     - "No"
   eliminating_options: []
   note:
-#- id: 15
-#  type: multi
-#  recommendation:
-#  question: What regulatory bodies is your business required to comply with? Select
-#    all that apply.
-#  options:
-#    - Payment Card Industry (PCI)
-#    - Health Insurance Portability & Accountability Act (HIPAA)
-#    - Other
-#    - None
-#  eliminating_options: []
-#  note:
-#- id: 4
-#  type: multi
-#  recommendation:
-#  question: Where is your IT infrastructure hosted? Select all that apply.
-#  options:
-#    - On-premise
-#    - Data center
-#    - AWS, GCP, or Azure
-#    - None of these
-#  eliminating_options: []
-#  note:
-#- id: 10
-#  type: single
-#  recommendation: |
-#    # Implement a password manager
-#
-#    Password Managers are a secure way to create, manage, and store passwords. They allow you to
-#    * Summarize how secure passwords are across your organization
-#    * See the health of a single user's passwords, which can help you gauge your security and compliance posture
-#    * Share passwords securely across your organization
-#
-#    Relay Hawk's top two recommended password managers are 1Password and LastPass. You can read our [blog post on passwords](https://www.relayhawk.com/blog/a-guide-to-creating-and-managing-passwords), which discuss password managers in more detail. Relay Hawk can help answer any questions you have about password management.
-#  to_recommend: false
-#  recommended: false
-#  ranking_question: An employee re-using passwords
-#  question: Does your business pay for a password manager for all employees?
-#  options:
-#    - 'Yes'
-#    - 'No'
-#  note:
-#  eliminating_options:
-#    - 'Yes'
-#- id: 11
-#  type: single
-#  recommendation: |
-#    # Implement Two-Factor Authentication (2FA) on your VPN
-#
-#    VPNs grant users access to your Internal network. If an attacker can compromise a single user’s credentials, they will be able to connect to your internal network. To protect against this, Relay Hawk recommends implementing Two-Factor Authentication (2FA), also known as multi-factor authentication (MFA).
-#
-#    You can follow these steps to enable 2FA on your VPN:
-#    * Locate your VPN’s documentation and enable MFA on your VPN.
-#    * Set up your 2FA credentials by scanning a QR code or entering a secret key provided by the VPN.
-#    * Test your 2FA by logging out of your VPN account and logging back in with your username, password, and 2FA code.
-#
-#    2FA is becoming more widely accepted by end users as it becomes more pervasive throughout all applications. If you have concerns that your employees may have issues with this workflow, Relay Hawk can help you develop a VPN authentication strategy that will work for your business.
-#  to_recommend: false
-#  recommended: false
-#  ranking_question: An attacker logging into your VPN
-#  question: Are all employees required to use Two-Factor Authentication (2FA) when logging into the VPN?
-#  options:
-#    - 'Yes'
-#    - 'No'
-#    - I don't know
-#    - I don't have a VPN
-#  eliminating_options:
-#    - 'Yes'
-#    - I don't have a VPN
-#  note: Two-factor authentication (2FA) is an extra layer of security that adds another step to the login process, beyond just a password. With 2FA, after entering a password, the user is prompted to provide an additional piece of information such as a code sent over text message or generated through a mobile app. This ensures that even if a hacker obtains the user's password, they still cannot access the VPN without the additional code.
-#- id: 12
-#  type: single
-#  recommendation: |
-#    # Implement 2FA on all email accounts
-#
-#    Email accounts often contain sensitive information that an attacker could use as leverage in an attack against your business. If an attacker had access to your email, they could reset passwords to any other account your email address logs into. Additionally, an attacker could send emails from this email account and trick an employee or client into doing something that the attacker wants them to do.
-#
-#    Relay Hawk recommends implementing Two-Factor Authentication (2FA), or multi-factor authentication (MFA), on all email accounts. 2FA requires a user to enter two different ways to authenticate that they are who they say they are. Here are the three factors you can choose from:
-#    * Something you know (e.g. a password)
-#    * Something you have (e.g. a phone, a hardware token)
-#    * Something you are (e.g. a fingerprint)
-#
-#    Most email providers support a password and a phone or hardware token. You can read our [blog post on passwords](https://www.relayhawk.com/blog/a-guide-to-creating-and-managing-passwords), which discusses 2FA in more detail. If you have concerns that your employees may have issues with this workflow, Relay Hawk can help you develop an email authentication strategy that will work for your business.
-#  to_recommend: false
-#  recommended: false
-#  ranking_question: An attacker logging into one of your employee's email accounts
-#  question: Are all employees required to use Two-Factor Authentication (2FA) when logging into their E-mail?
-#  options:
-#    - 'Yes'
-#    - 'No'
-#    - I don't know
-#  eliminating_options:
-#    - 'Yes'
-#  note: Two-factor authentication (2FA) is an extra layer of security that adds another step to the login process, beyond just a password. With 2FA, after entering a password, the user is prompted to provide an additional piece of information such as a code sent over text message or generated through a mobile app. This ensures that even if a hacker obtains the user's password, they still cannot access their email without the additional code.
-#- id: 7
-#  type: single
-#  recommendation: |
-#    # Implement a device update policy
-#
-#    An attacker will target laptops, workstations, and servers your business has not updated. If a user runs malware on a device that is up to date, the malware is less likely to be successful. Relay Hawk recommends implementing a device update policy. If this device update policy is not easy to adhere to, then it will likely be ineffective (e.g. an administrator manually updating all machines once a month). Relay Hawk recommends the following update policy as it will ensure that you are likely to follow it:
-#    1. Configure your devices to be remotely managed with a tool such as Azure Update Management Center. A remote management tool will allow you to remotely monitor when devices have applied updates.
-#    2. Enable Automatic Windows Updates.
-#    3. Track the percentage of systems that have received updates in the past 30 days. This number should be greater than 75%.
-#    4. Set up notifications to be notified if the operating system has not applied the automatic updates within 60 days.
-#
-#    Relay Hawk can help you develop a device update policy that works for your business.
-#  to_recommend: false
-#  recommended: false
-#  ranking_question: An employee accidentally downloading and running malware on a
-#    machine
-#  question: What percentage of your devices have installed updates in the past 30
-#    days?
-#  options:
-#    - "<25%"
-#    - 25-50%
-#    - 50-75%
-#    - ">75%"
-#    - I don't know
-#  eliminating_options:
-#    - 50-75%
-#    - ">75%"
-#  note: Updates may include operating system updates (e.g. Windows updates) and application updates (e.g. Java updates).
-#- id: 8
-#  type: single
-#  recommendation: |
-#    # Review what services are open to the Internet
-#
-#    One of the easiest ways for an attacker to access your network is through a service that is open to the Internet, which should not be. Relay Hawk defines a service as anything that can be open to the Internet, such as a VPN, a web server, a phone server, a remote desktop server, or countless other services.  Often, a service is opened to the Internet when a business troubleshoots a problem, but they forget to close the services after troubleshooting the issue.
-#
-#    Relay Hawk recommends reviewing your firewall configuration on a quarterly basis to determine if anything is open to the Internet that shouldn’t be. For every service open to the Internet, you should ask yourself, “Can this service be secured behind a VPN?” If the answer is yes, then you should work to remove this service from the Internet.
-#
-#    Relay Hawk can perform these checks for you daily. We can also help review all services open to the Internet and recommend what your business can hide from the Internet.
-#  to_recommend: false
-#  recommended: false
-#  ranking_question: An attacker compromising a system open to the Internet that shouldn't
-#    be available.
-#  question: Do you know what systems are open to the Internet?
-#  options:
-#    - 'Yes'
-#    - 'No'
-#  eliminating_options:
-#    - 'Yes'
-#  note: If you cannot say for example, "I am positive that my internal database is
-#    not open to the Internet." Then, the answer should be no.
-#- id: 9
-#  type: multi
-#  recommendation:
-#  question: What cybersecurity services have you conducted in the past year? Select
-#    all that apply.
-#  options:
-#    - Phishing awareness training
-#    - A vulnerability assessment
-#    - A penetration test
-#    - None of these
-#    - I don't know
-#  note: A vulnerability assessment is a type of automated scan conducted by a security professional to identify vulnerabilities on your network. On the other hand, a penetration test is also conducted by a security professional, but it is not automated and involves a manual attempt to exploit identified vulnerabilities.

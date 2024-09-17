@@ -2,9 +2,9 @@ import { Html, Head, Main, NextScript } from 'next/document'
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="en" className=" h-full scroll-smooth bg-white antialiased">
       <Head />
-      <body>
+      <body className=" flex h-full flex-col">
         <Main />
         <NextScript />
       </body>
