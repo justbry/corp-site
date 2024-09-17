@@ -47,7 +47,7 @@ function AWSSetup(props) {
     return (
         <div className=" flex flex-col w-full items-center justify-center pb-8px">
         <div className=" flex flex-col gap-8px prose w-full center">
-            To run a security analysis on your AWS account, you must grant Relay Hawk read-only access. To do this, you need to create a new AWS role for Relay Hawk to assume.
+            To run a security analysis on your AWS account, you must grant Relay Hawk read-only access to the account's metadata. To do this, you need to create a new AWS role for Relay Hawk to assume.
             <OrderedList1 />
         </div>
             <Image
