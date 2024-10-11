@@ -26,11 +26,10 @@ function CTAs() {
 }
 
 export default function Home() {
-    const title = "Securing Real-Time Communications in the Cloud"
+    const title = "Securing Your Real-Time Communication Systems"
     const url = "https://www.relayhawk.com/"
-    const description = "Relay Hawk is trusted by leading call center providers and messaging platforms."
-    // todo: update new image
-    const image = "https://www.relayhawk.com/images/aws-security-issues.png"
+    const description = "Relay Hawk is trusted by call centers and messaging platforms."
+    const image = "https://www.relayhawk.com/images/rtc.png"
 
     return (
         <BaseLayout url={url} description={description} title={title} image={image} isLandingPage={false}>
