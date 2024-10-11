@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import BaseLayout from "@/components/BaseLayout";
 import Hero from "@/components/Hero"
 import CallToAction from "@/components/CallToAction";
+import ValueProps from "@/components/ValueProps";
 
 
 function CTAs() {
@@ -35,6 +36,7 @@ export default function Home() {
         <BaseLayout url={url} description={description} title={title} image={image} isLandingPage={false}>
             <Hero />
             <CallToAction />
+            <ValueProps />
         </BaseLayout>
     )
 }

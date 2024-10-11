@@ -8,7 +8,7 @@ export default function CallToAction() {
   return (
     <section
       id="get-started-today"
-      className="relative overflow-hidden bg-rh-blue-700 py-32"
+      className="relative overflow-hidden bg-rh-blue-700 py-16"
     >
       <Container className="relative">
         <div className="mx-auto max-w-4xl">

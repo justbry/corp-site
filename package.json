@@ -12,7 +12,7 @@
     "@datadog/browser-rum": "^4.39.0",
     "@emotion/react": "^11.10.6",
     "@emotion/styled": "^11.10.6",
-    "@headlessui/react": "^1.7.14",
+    "@headlessui/react": "^2.1.10",
     "@heroicons/react": "^2.0.17",
     "@mui/icons-material": "^5.11.11",
     "@mui/material": "^5.12.0",
