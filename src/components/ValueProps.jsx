@@ -6,7 +6,9 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import screenshotContacts from '@/images/screenshots/contacts.png'
+import screenshotAWSVulnerabilities from '@/images/screenshots/aws_vulnerabilities.png'
+import screenshotVulnerabilities from '@/images/screenshots/vulnerabilities.png'
+import screenshotAttackSurface from '@/images/screenshots/attack_surface.png'
 
 const features = [
   {
@@ -14,7 +16,7 @@ const features = [
     summary: 'Security testing conducted by communication experts.',
     description:
       'Working with firms unfamiliar with your industry is frustrating. Relay Hawk specializes in protocols like WebRTC and platforms like Twilio.',
-    image: screenshotContacts,
+    image: screenshotVulnerabilities,
     icon: function ReportingIcon() {
       let id = useId()
       return (
@@ -49,7 +51,7 @@ const features = [
       'Uncover misconfigurations in your AWS accounts.',
     description:
       'Securely configuring AWS resources and IAM policies can be painful. Identify misconfigured policies and other AWS resources that may lead to a breach.',
-    image: screenshotContacts,
+    image: screenshotAWSVulnerabilities,
     icon: function InventoryIcon() {
       return (
         <>
@@ -77,7 +79,7 @@ const features = [
       'Continuous monitoring for exposed resources and vulnerabilities.',
     description:
       'Not knowing which systems are exposed can leave you feeling uneasy. Continuous monitoring ensures you\'re always aware of potential risks.',
-    image: screenshotContacts,
+    image: screenshotAttackSurface,
     icon: function ContactsIcon() {
       return (
         <>
