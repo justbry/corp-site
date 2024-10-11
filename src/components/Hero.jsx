@@ -2,7 +2,6 @@ import Image from 'next/image'
 
 import Button from '@/components/ButtonTwo'
 import { Container } from '@/components/Container'
-import logoLaravel from '@/images/logos/laravel.svg'
 import * as React from "react";
 
 
