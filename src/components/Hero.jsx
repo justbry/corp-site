@@ -20,7 +20,7 @@ export default function Hero() {
           href="/secure-your-business"
           variant="outline"
         >
-          <span className="ml-3">Request more information</span>
+          <span>Request more information</span>
         </Button>
       </div>
       <div className="mt-36 lg:mt-44">
