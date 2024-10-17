@@ -47,7 +47,7 @@ function SectionSocialProof(){
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  backgroundColor: '#ffffff'  }}>
             <div className="flex flex-col max-w-[800px] py-64px">
                 <div className=" flex flex-col gap-48px max-w-800">
-                    <h2 className="text-3xl font-bold text-rh-blue-900 sm:text-4xl xl:text-3xl text-center">Answering services that trust Relay Hawk</h2>
+                    <h2 className="text-3xl font-bold text-rh-blue-900 sm:text-4xl xl:text-3xl text-center">Companies that trust Relay Hawk</h2>
                     <Box sx={{ display: 'flex', flexDirection: 'row', gap: '64px', alignItems: 'center', justifyContent: 'center', width: '100%', flexWrap: 'wrap' }}>
                         <Box sx={{width: '200px'}}>
                             <Link href="https://callcenterusa.com/">
@@ -95,29 +95,22 @@ const eventRegistrationValidationSchema = z.object({
     // Add validation rules for other fields as needed
 });
 
-function Event({webinarName, hsFormId, vimeoUrl, children}) {
-    // https://tailgrids.com/components/modals
+function Event({webinarName, hsFormId, vimeoUrl, isFutureEvent, eventDate, children}) {
     const [modalOpen, setModalOpen] = useState(false);
-
+    const [formSubmitted, setFormSubmitted] = useState(false); // State to track form submission
     const trigger = useRef(null);
     const modal = useRef(null);
 
     // close on click outside
     useEffect(() => {
         const clickHandler = ({ target }) => {
-            // todo: fix this. It will close if you click anywhere other than the video player or book a meeting link
-            if (!modal.current) return;
-            // if (
-            //     !modalOpen ||
-            //     modal.current.contains(target) ||
-            //     trigger.current.contains(target)
-            // )
-            //     return;
+            if (!modal.current || !trigger.current) return; // Check if modal and trigger are defined
+            if (!modalOpen || modal.current.contains(target) || trigger.current.contains(target)) return;
             setModalOpen(false);
         };
         document.addEventListener("click", clickHandler);
         return () => document.removeEventListener("click", clickHandler);
-    });
+    }, [modalOpen]);
 
     // close if the esc key is pressed
     useEffect(() => {
@@ -127,28 +120,31 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
         };
         document.addEventListener("keydown", keyHandler);
         return () => document.removeEventListener("keydown", keyHandler);
-    });
+    }, [modalOpen]);
 
     const onSubmit = async (values, { setSubmitting }) => {
         try {
-            // Send GTM Event
-            sendGTMEvent({ event: 'generate_lead' })
-            setModalOpen(true)
-
-            // Reset form if needed
-            // resetForm();
-
-            // Handle any other logic after successful submission
+            sendGTMEvent({ event: 'generate_lead' });
+            if (isFutureEvent) {
+                setFormSubmitted(true); // Set form submitted state to true
+            } else {
+                handleWatchNow();
+            }
+            // Handle future event logic here (e.g., send registration confirmation email)
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {
             setSubmitting(false);
         }
     };
+
+    const handleWatchNow = () => {
+        setModalOpen(true); // Open the modal when "Watch now" is clicked
+    };
+
     return (
         <div className="flex flex-col w-full">
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',  }}>
-                {/* todo: make hero take up more space and have breakpoints */}
                 <div className=" flex flex-col items-center pt-32px pb-64px lg:py-128px px-16px gap-64px">
                     <div className=" flex flex-row items-center flex-wrap w-full ">
                         <div className=" flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
@@ -156,115 +152,134 @@ function Event({webinarName, hsFormId, vimeoUrl, children}) {
                         </div>
                         <div className="w-full px-4 lg:w-1/2 lg:p-6px">
                             <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
-                                <h2 className="mb-8 text-2xl font-bold !leading-[1.43] text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
-                                    Watch the webinar now
-                                </h2>
-                                {/*<p className="mb-8 text-base font-medium text-white">*/}
-                                {/*    🗓️ April 3, at 2 PM Eastern Time*/}
-                                {/*</p>*/}
-                                <Formik
-                                    initialValues={{ firstName: "", lastName: "", email: "" }}
-                                    validate={(values) => {
-                                        try {
-                                            eventRegistrationValidationSchema.parse(values);
-                                        } catch (error) {
-                                            return error.formErrors.fieldErrors;
-                                        }
-                                    }}
-                                    onSubmit={onSubmit}
-                                >
-                                    {({ isSubmitting }) => (
-                                        <Form className={hsFormId} >
-                                            <div className="-mx-2 flex flex-wrap">
-                                                <div className="w-full px-2">
-                                                    <div className="mb-4">
-                                                        <InputBox
-                                                            labelTitle="First name"
-                                                            type="text"
-                                                            name="firstName"
-                                                            placeholder=""
-                                                        />
+                                {formSubmitted ? ( // Conditional rendering based on form submission
+                                    <div className="text-justify">
+                                        <h2 className="mb-4 text-2xl font-bold text-white">Thank you for registering!</h2>
+                                        <p className="mb-4 text-white">You will receive an email with a calendar invite. If you like to have a 1-on-1 conversation about security with Relay Hawk's founder, click the button below.</p>
+                                        <a 
+                                            href="https://meetings.hubspot.com/justin-massey" // Link to book a meeting
+                                            className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
+                                        >
+                                            Book a meeting with the founder
+                                        </a>
+                                    </div>
+                                ) : (
+                                    <>
+                                        <h2 className="mb-2 text-2xl font-bold !leading-[1.43] text-white sm:text-3xl lg:text-2xl xl:text-[28px]">
+                                            {isFutureEvent ? "Register for the webinar" : "Watch the webinar now"}
+                                        </h2>
+                                        {isFutureEvent && eventDate && (
+                                            <p className="mb-8 text-base font-medium text-white">
+                                                {eventDate}
+                                            </p>
+                                        )}
+                                        <Formik
+                                            initialValues={{ firstName: "", lastName: "", email: "" }}
+                                            validate={(values) => {
+                                                try {
+                                                    eventRegistrationValidationSchema.parse(values);
+                                                } catch (error) {
+                                                    return error.formErrors.fieldErrors;
+                                                }
+                                            }}
+                                            onSubmit={onSubmit}
+                                        >
+                                            {({ isSubmitting }) => (
+                                                <Form className={hsFormId} >
+                                                    <div className="-mx-2 flex flex-wrap">
+                                                        <div className="w-full px-2">
+                                                            <div className="mb-4">
+                                                                <InputBox
+                                                                    labelTitle="First name"
+                                                                    type="text"
+                                                                    name="firstName"
+                                                                    placeholder=""
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        <div className="w-full px-2">
+                                                            <div className="mb-4">
+                                                                <InputBox
+                                                                    labelTitle="Last name"
+                                                                    type="text"
+                                                                    name="lastName"
+                                                                    placeholder=""
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        <div className="w-full px-2">
+                                                            <div className="mb-4">
+                                                                <InputBox
+                                                                    labelTitle="Email address"
+                                                                    type="email"
+                                                                    name="email"
+                                                                    placeholder=""
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        <div className="w-full px-2 flex flex-col gap-16px">
+                                                            <button
+                                                                type="submit"
+                                                                className="flex gap-4px w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
+                                                            >
+                                                                
+                                                                {isFutureEvent ? <>Register now</> : <><PlayCircleOutline />Watch now</>}
+                                                            </button>
+                                                            <div className="text-sm text-white text-center">
+                                                                By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div className="w-full px-2">
-                                                    <div className="mb-4">
-                                                        <InputBox
-                                                            labelTitle="Last name"
-                                                            type="text"
-                                                            name="lastName"
-                                                            placeholder=""
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="w-full px-2">
-                                                    <div className="mb-4">
-                                                        <InputBox
-                                                            labelTitle="Email address"
-                                                            type="email"
-                                                            name="email"
-                                                            placeholder=""
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="w-full px-2 flex flex-col gap-16px">
-                                                    <button
-                                                        type="submit"
-                                                        className="flex gap-4px w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
-                                                    >
-                                                        <PlayCircleOutline />
-                                                        Watch now
-                                                    </button>
-                                                    <div className="text-sm text-white text-center">
-                                                        By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </Form>
-                                    )}
-                                </Formik>
+                                                </Form>
+                                            )}
+                                        </Formik>
+                                    </>
+                                )}
                             </div>
                         </div>
                     </div>
                 </div>
             </Box>
             <SectionSocialProof />
-            <div
-                className={`fixed left-0 z-50 top-0 flex h-full min-h-screen w-full items-center justify-center bg-rh-blue-900/90 px-4 py-5 ${
-                    modalOpen ? "block" : "hidden"
-                }`}
-            >
+            {!isFutureEvent && (
                 <div
-                    ref={modal}
-                    onFocus={() => setModalOpen(true)}
-                    onBlur={() => setModalOpen(false)}
-                    // className="flex flex-col gap-32px w-full max-w-[1200px] rounded-[20px] bg-white px-8 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center"
-                    className="flex flex-col gap-8 w-full max-w-[1200px] rounded-[20px] bg-white px-4 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center overflow-hidden"
+                    className={`fixed left-0 z-50 top-0 flex h-full min-h-screen w-full items-center justify-center bg-rh-blue-900/90 px-4 py-5 ${
+                        modalOpen ? "block" : "hidden"
+                    }`}
                 >
-                    <h3 className="text-xl font-semibold text-rh-blue-900 sm:text-2xl">
-                        {webinarName}
-                    </h3>
-                    <div className="md:h-[400px] w-full">
-                    <ReactPlayer
-                        url={vimeoUrl}
-                        controls
-                        width="100%"
-                        height="100%"
-                    />
-                    </div>
-                    <div className="-mx-3 flex flex-wrap">
-                        <div className="x-3">
-                            <button className="block w-full rounded-md border border-primary bg-rh-blue-500 p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
-                                <a href='https://meetings.hubspot.com/justin-massey'>Book a meeting with the founder of Relay Hawk</a>
-                            </button>
+                    <div
+                        ref={modal}
+                        onFocus={() => setModalOpen(true)}
+                        onBlur={() => setModalOpen(false)}
+                        // className="flex flex-col gap-32px w-full max-w-[1200px] rounded-[20px] bg-white px-8 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center"
+                        className="flex flex-col gap-8 w-full max-w-[1200px] rounded-[20px] bg-white px-4 py-12 text-center dark:bg-dark-2 md:px-[70px] md:py-[60px] items-center overflow-hidden"
+                    >
+                        <h3 className="text-xl font-semibold text-rh-blue-900 sm:text-2xl">
+                            {webinarName}
+                        </h3>
+                        <div className="md:h-[400px] w-full">
+                        <ReactPlayer
+                            url={vimeoUrl}
+                            controls
+                            width="100%"
+                            height="100%"
+                        />
+                        </div>
+                        <div className="-mx-3 flex flex-wrap">
+                            <div className="x-3">
+                                <button className="block w-full rounded-md border border-primary bg-rh-blue-500 p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
+                                    <a href='https://meetings.hubspot.com/justin-massey'>Book a meeting with the founder of Relay Hawk</a>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            )}
         </div>
     )
 }
 
-export default function Webinar({description, pageTitle, url, imageURL, webinarName, hsFormId, vimeoUrl, children}) {
+export default function Webinar({description, pageTitle, url, imageURL, webinarName, hsFormId, vimeoUrl, children, ...rest}) {
     return (
         <>
             <Head
@@ -276,7 +291,7 @@ export default function Webinar({description, pageTitle, url, imageURL, webinarN
             <div className="flex flex-col">
                 <NavBar></NavBar>
                 {/*  Contact section */}
-                <Event webinarName={webinarName} hsFormId={hsFormId} vimeoUrl={vimeoUrl}>
+                <Event webinarName={webinarName} hsFormId={hsFormId} vimeoUrl={vimeoUrl} {...rest}>
                     {children}
                 </Event>
                 <Footer />
