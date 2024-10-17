@@ -18,6 +18,7 @@ export default function Page({}) {
             imageURL={imageURL}
             hsFormId={hsFormId}
             vimeoUrl={vimeoUrl}
+            isFutureEvent={false}
         >
             <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
                 Webinar
