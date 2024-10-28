@@ -6,7 +6,7 @@ export default function Page({}) {
     const pageTitle = webinarName
     const description = `Sign up to learn how to build an AI-Powered phone bot.`
     const url = "https://www.relayhawk.com/webinars/how-to-build-an-ai-powered-phone-bot"
-    // const vimeoUrl = "https://vimeo.com/933433636/7edbce650d"
+    const vimeoUrl = "https://vimeo.com/1024118464"
     const hsFormId = "WebinarHowToBuildAnAiPoweredPhoneBot"
     const imageURL = "https://www.relayhawk.com/images/how-to-build-an-ai-powered-phone-bot.png"
     return (
@@ -17,8 +17,8 @@ export default function Page({}) {
             url={url}
             imageURL={imageURL}
             hsFormId={hsFormId}
-            isFutureEvent={true}
-            eventDate="Oct 28, 2024, at 2 PM ET"
+            isFutureEvent={false}
+            vimeoUrl={vimeoUrl}
 
             // vimeoUrl={vimeoUrl}
         >
@@ -29,7 +29,7 @@ export default function Page({}) {
                 How to Build an AI-Powered Phone Bot
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                Oct 28, 2024, at 2 PM ET
+                On Demand
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Is your business ready to leverage AI-powered phone bots?
