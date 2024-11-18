@@ -7,6 +7,7 @@ import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
 import SectionSocialProof from "@/components/SectionSocialProof";
+
 function LeftColumn() {
     return (
         <div>
@@ -33,7 +34,7 @@ function LeftColumn() {
 }
 
 export default function Page({}) {
-    const pageTitle = "How to Build an AI-Powered Phone Bot - A Hands-on Webinar"
+    const pageTitle = "How to Build an AI-Powered Phone Bot - A Relay Hawk Course"
     const description = `Sign up to learn how to build an AI-Powered phone bot.`
     const url = "https://www.relayhawk.com/ai"
     const hsFormId = "CourseHowToBuildAnAiPoweredPhoneBot"
