@@ -6,7 +6,7 @@ export default function Page({}) {
     const pageTitle = webinarName
     const description = `Sign up to learn how to build an AI-Powered phone bot.`
     const url = "https://www.relayhawk.com/webinars/how-to-integrate-amtelco-and-startel-with-an-ai-bot"
-    // const vimeoUrl = "https://vimeo.com/933433636/7edbce650d"
+    const vimeoUrl = "https://vimeo.com/1030907673"
     const hsFormId = "WebinarHoToIntegrateAmtelcoAndStartelWithAnAIPhoneBot"
     const imageURL = "https://www.relayhawk.com/images/how-to-integrate-amtelco-and-startel-with-an-ai-bot.png"
     return (
@@ -17,8 +17,8 @@ export default function Page({}) {
             url={url}
             imageURL={imageURL}
             hsFormId={hsFormId}
-            isFutureEvent={true}
-            eventDate="Nov 18, 2024, at 2 PM ET"
+            isFutureEvent={false}
+            vimeoUrl={vimeoUrl}
         >
             <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
                 Webinar
@@ -27,7 +27,7 @@ export default function Page({}) {
                 How to Integrate Amtelco and Startel with an AI Phone Bot
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                Nov 18, 2024, at 2 PM ET
+                On Demand
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Join us for a hands-on webinar where we’ll walk through integrating AI-powered bots with Amtelco and Startel using Twilio and OpenAI. See how the bot can take inbound calls, capture information, route calls, and send relevant data to Amtelco and Startel in real-time.
