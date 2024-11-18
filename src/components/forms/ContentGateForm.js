@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage  } from 'formik';
+import {sendGTMEvent} from '@next/third-parties/google'
 import { z } from 'zod';
 
 const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
@@ -34,7 +35,7 @@ export default function ContentGateForm({
     title,
     hsFormId,
     submitButtonText,
-    onFormSubmitted,
+    onFormSubmittedText,
     children
 }) {
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -44,10 +45,6 @@ export default function ContentGateForm({
             sendGTMEvent({ event: 'generate_lead' });
             setFormSubmitted(true);
             localStorage.setItem(hsFormId, 'true');
-            
-            if (onFormSubmitted) {
-                onFormSubmitted(values);
-            }
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {
@@ -59,9 +56,12 @@ export default function ContentGateForm({
         <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
             {formSubmitted ? (
                 <div className="text-justify">
-                    <h2 className="mb-4 text-2xl font-bold text-white">Thank you for registering!</h2>
+                    <h2 className="mb-4 text-2xl font-bold text-white">Thank you!</h2>
                     <p className="mb-4 text-white">
-                        You will receive an email with a calendar invite. If you like to have a 1-on-1 conversation about security with Relay Hawk's founder, click the button below.
+                        {onFormSubmittedText} 
+                    </p>
+                    <p className="mb-4 text-white">
+                    If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
                     </p>
                     <a 
                         href="https://meetings.hubspot.com/justin-massey"
