@@ -6,7 +6,7 @@ import TwoColumns from "@/components/landing-pages/two-columns";
 import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
-
+import SectionSocialProof from "@/components/SectionSocialProof";
 function LeftColumn() {
     return (
         <div>
@@ -50,6 +50,7 @@ export default function Page({}) {
             <div className="flex flex-col">
             <NavBar></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<CourseForm hsFormId={hsFormId} />} />
+        <SectionSocialProof />
         <Footer />
         </div>
         </>
