@@ -7,18 +7,46 @@ import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
 import SectionSocialProof from "@/components/SectionSocialProof";
+import TestimonialsGrid from "@/components/TestimonialsGrid";
+
+const courseTestimonials = [
+    {
+        body: 'Before this course, AI-powered automation seemed complex and out of reach. Now, we have a clear strategy, know what to look for in AI bots, and understand how to troubleshoot issues, making our transition to automation much more seamless.',
+        author: {
+            name: 'Nicholas Davis',
+            // role: 'Operations Director',
+            // imageUrl: '/images/testimonials/sarah-chen.jpg',
+        },
+    },
+    {
+        body: 'Before this course, I could use ChatGPT, but I struggled to make it actually do something useful beyond just answering questions. After taking this course, I now understand how to connect AI responses to real-world actions—whether that’s fetching data, automating tasks, or integrating with other systems.',
+        author: {
+            name: 'Taylor Mann',
+            // role: 'Technical Lead',
+            // imageUrl: '/images/testimonials/michael-rodriguez.jpg',
+        },
+    },
+    {
+        body: 'At first, we weren’t sure how to make AI work in a way that actually helps our team. Now, we understand how to use OpenAI’s API to gather information, process requests, and connect with our other tools—turning it into a real solution, not just a chatbot.',
+        author: {
+            name: 'Victor Negron',
+            // role: 'Call Center Manager',
+            // imageUrl: '/images/testimonials/amanda-foster.jpg',
+        },
+    },
+];
 
 function LeftColumn() {
     return (
         <div>
             <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
-                Course
+                Course for Call Centers
             </span>
             <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                Build an AI Phone Bot for Your TAS
+                Learn to Use OpenAI and APIs 
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                Starts on December 2nd, 2024
+                Starts on March, 3 2024
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Do you want to retain clients with cost-effective automation, integrate with APIs like Microsoft and Google Calendar, and augment repetitive tasks by agents? We will cover this and more in our course.
@@ -51,6 +79,7 @@ export default function Page({}) {
             <div className="flex flex-col">
             <NavBar></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<CourseForm hsFormId={hsFormId} />} />
+        <TestimonialsGrid testimonials={courseTestimonials} />
         <SectionSocialProof />
         <Footer />
         </div>
