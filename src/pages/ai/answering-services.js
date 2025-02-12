@@ -39,25 +39,41 @@ const courseTestimonials = [
 ];
 
 const faqs = [
+    // {
+    //     question: "What technical knowledge do I need for this course?",
+    //     answer: "Basic programming knowledge is helpful but not required. We'll guide you through setting up and using tools like OpenAI's API, Twilio Studio, and other integration platforms with step-by-step instructions.",
+    // },
     {
-        question: "What technical knowledge do I need for this course?",
-        answer: "Basic programming knowledge is helpful but not required. We'll guide you through setting up and using tools like OpenAI's API, Twilio Studio, and other integration platforms with step-by-step instructions.",
+        question: "How long will it take me to implement an AI agent?",
+        answer: "In under 15 minutes, you can integrate your Amtelco or Startel system with your new AI agent and route live calls to it.",
     },
     {
-        question: "How long does it take to implement an AI agent?",
-        answer: "The implementation time varies depending on your specific needs. A basic setup can be completed in 1-2 weeks, while more complex integrations might take 3-4 weeks. The course is self-paced, allowing you to learn and implement at your own speed.",
+        question: "Do I need to be experienced with AI to implement your AI agent?",
+        answer: "No, you do not need to be experienced with AI to implement our AI agent. Our web interface is easy to use and we have an AI assistant that can configure your AI agents for you."
     },
     {
-        question: "Will this replace our human agents?",
-        answer: "No, AI agents are designed to augment, not replace, human agents. They handle routine tasks and initial interactions, allowing your human agents to focus on more complex, high-value interactions that require empathy and critical thinking.",
+        question: "Can you import existing call scripts from Amtelco or Startel?",
+        answer: "Yes, we can import existing call scripts from Amtelco or Startel.",
     },
+    // {
+    //     question: "Will this replace our human agents?",
+    //     answer: "AI agents are designed to augment, not replace, human agents. They handle routine tasks and initial interactions, allowing your human agents to focus on more complex, high-value interactions that require empathy and critical thinking.",
+    // },
     {
         question: "How does the pricing work?",
-        answer: "The course includes all necessary training materials and support. For the AI implementations, you'll need accounts with services like OpenAI and Twilio, which have their own pricing models. We'll cover cost optimization strategies in the course.",
+        answer: "Relay Hawk will work with you to determine what pricing model works best for your business. Please sign up for early access, and we will discuss your needs.",
     },
     {
         question: "Can I integrate this with my existing answering service software?",
-        answer: "Yes, we cover integration with popular platforms like Amtelco and Startel. The course includes specific modules on API integration and custom solutions for different software environments.",
+        answer: "Yes, we include integrations with popular platforms like Amtelco and Startel.",
+    },
+    {
+        question: "If I'm running Amtelco, do I need a license to the Amtelco IS API to send messages from Relay Hawk's AI agents to my Amtelco system?",
+        answer: "No, access to their API is not required.",
+    },
+    {
+        question: "If I'm running Startel, do I need a license to the Startel CMC REST API to send messages from Relay Hawk's AI agents to my Startel system?",
+        answer: "No, access to their API is not required.",
     }
 ];
 
@@ -78,7 +94,7 @@ function LeftColumn() {
             Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools so your team can focus on high-value tasks.
+            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools so your team can use existing workflows.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
             With Relay Hawk, you can handle more calls, reduce operational strain, and enhance the caller experience—all without replacing your agents.
