@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import SectionSocialProof from "@/components/SectionSocialProof";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import FAQ from "@/components/FAQ";
+import ContentGateForm from "@/components/forms/ContentGateForm";
 
 const courseTestimonials = [
     {
@@ -71,7 +72,7 @@ function LeftColumn() {
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
             {/* Automate Routine Calls, So Humans Handle the Rest */}
-            AI Agents for Answering Services
+            AI Agents Built for Answering Services
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
@@ -82,6 +83,24 @@ function LeftColumn() {
             <p className="mb-16px text-base text-rh-blue-900">
             With Relay Hawk, you can handle more calls, reduce operational strain, and enhance the caller experience—all without replacing your agents.
             </p>
+        </div>
+    )
+}
+
+function RightColumn({hsFormId}) {
+    return (
+        <div>
+            <ContentGateForm
+            title="Request early access"
+            hsFormId={hsFormId}
+            submitButtonText={
+                <>
+                    Request early access
+                </>
+            }
+            onFormSubmittedText="You will receive an email with more information."
+        >
+        </ContentGateForm>
         </div>
     )
 }
@@ -103,7 +122,7 @@ export default function Page({}) {
             />
             <div className="flex flex-col">
             <NavBar isLandingPage={true}></NavBar>
-        <TwoColumns leftColumn={<LeftColumn />} rightColumn={<CourseForm hsFormId={hsFormId} />} />
+        <TwoColumns leftColumn={<LeftColumn />} rightColumn={<RightColumn hsFormId={hsFormId} />} />
         <TestimonialsGrid testimonials={courseTestimonials} />
         <FAQ 
             title="Frequently Asked Questions" 
