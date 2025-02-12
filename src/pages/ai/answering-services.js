@@ -63,14 +63,15 @@ const faqs = [
 function LeftColumn() {
     return (
         <div>
-            <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
+            {/* <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
             AI Agents for Answering Services
-            </span>
+            </span> */}
             <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
             Keep Clients from Switching to AI-Powered Competitors
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-            Automate Routine Calls, So Humans Handle the Rest
+            {/* Automate Routine Calls, So Humans Handle the Rest */}
+            AI Agents for Answering Services
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
