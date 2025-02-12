@@ -64,22 +64,22 @@ function LeftColumn() {
     return (
         <div>
             <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
-                Beta
+            AI Agents for Answering Services
             </span>
             <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                AI Agents Built for Answering Services 
+            Keep Clients from Switching to AI-Powered Competitors
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                Request Beta Access
+            Automate Routine Calls, So Humans Handle the Rest
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
-            Do you want to retain clients with cost-effective automation, integrate with APIs like Microsoft and Google Calendar, and augment repetitive tasks by agents? We will cover this and more in our course.
+            Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            You will learn how to use LLMs like OpenAI, Text-to-Speeh tools like ElevenLabs,  Spech-to-Text tools like Deepgram, and communication platform visual editors like Twilio Studio. 
+            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools so your team can focus on high-value tasks.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            By the end of the course, you will have a phone bot that can answer calls, collect information, and send the data to Amtelco, Startel, and other APIs.
+            With Relay Hawk, you can handle more calls, reduce operational strain, and enhance the caller experience—all without replacing your agents.
             </p>
         </div>
     )
