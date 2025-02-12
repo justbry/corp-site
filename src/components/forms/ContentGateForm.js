@@ -36,6 +36,9 @@ export default function ContentGateForm({
     hsFormId,
     submitButtonText,
     onFormSubmittedText,
+    showPrivacyPolicy = true,
+    showTermsOfService = false,
+    actionText = "registering",
     children
 }) {
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -127,9 +130,23 @@ export default function ContentGateForm({
                                         >
                                             {submitButtonText}
                                         </button>
-                                        <div className="text-sm text-white text-center">
-                                            By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
-                                        </div>
+                                        {(showPrivacyPolicy || showTermsOfService) && (
+                                            <div className="text-sm text-white text-center">
+                                                By {actionText}, you agree to Relay Hawk's{' '}
+                                                {showPrivacyPolicy && (
+                                                    <a className="underline" href="/legal/privacy-policy">
+                                                        Privacy Policy
+                                                    </a>
+                                                )}
+                                                {showPrivacyPolicy && showTermsOfService && ' and '}
+                                                {showTermsOfService && (
+                                                    <a className="underline" href="/legal/terms-of-service">
+                                                        Terms of Service
+                                                    </a>
+                                                )}
+                                                .
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </Form>

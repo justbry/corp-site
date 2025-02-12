@@ -91,16 +91,19 @@ function RightColumn({hsFormId}) {
     return (
         <div>
             <ContentGateForm
-            title="Request early access"
-            hsFormId={hsFormId}
-            submitButtonText={
-                <>
-                    Request early access
-                </>
-            }
-            onFormSubmittedText="You will receive an email with more information."
-        >
-        </ContentGateForm>
+                title="Request early access"
+                hsFormId={hsFormId}
+                submitButtonText={
+                    <>
+                        Request early access
+                    </>
+                }
+                onFormSubmittedText="You will receive an email with more information."
+                actionText="requesting access"
+                showPrivacyPolicy={true}
+                showTermsOfService={false}
+            >
+            </ContentGateForm>
         </div>
     )
 }
