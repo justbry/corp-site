@@ -49,6 +49,10 @@ export default function ContentGateForm({
     showTermsOfService = false,
     actionText = "registering",
     collectMobile = false,
+    onSubmitAction = {
+        type: 'default',
+        config: {}
+    },
     children
 }) {
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -56,8 +60,28 @@ export default function ContentGateForm({
     const onSubmit = async (values, { setSubmitting }) => {
         try {
             sendGTMEvent({ event: 'generate_lead' });
-            setFormSubmitted(true);
+
             localStorage.setItem(hsFormId, 'true');
+            
+            switch (onSubmitAction.type) {
+                case 'typeform': {
+                    const dynamicParams = Object.entries(onSubmitAction.config.paramMapping)
+                        .map(([formField, paramName]) => 
+                            `${paramName}=${encodeURIComponent(values[formField] || '')}`);
+                    
+                    const staticParams = onSubmitAction.config.staticParams 
+                        ? Object.entries(onSubmitAction.config.staticParams)
+                            .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+                        : [];
+                    
+                    const allParams = [...dynamicParams, ...staticParams].join('&');
+                    window.location.href = `${onSubmitAction.config.url}#${allParams}`;
+                    break;
+                }
+                default:
+                    setFormSubmitted(true);
+            }
+            
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {

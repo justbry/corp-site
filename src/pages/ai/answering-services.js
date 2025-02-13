@@ -121,6 +121,21 @@ function RightColumn({hsFormId}) {
             <ContentGateForm
                 title="Request early access"
                 hsFormId={hsFormId}
+                onSubmitAction={{
+                    type: 'typeform',
+                    config: {
+                        url: 'https://8p9q4h565pw.typeform.com/to/Dsv0NCms',
+                        paramMapping: {
+                            firstName: 'firstname',
+                            lastName: 'lastname',
+                            email: 'email',
+                            mobile: 'phone_number'
+                        },
+                        staticParams: {
+                            completedform: 'true'
+                        }
+                    }
+                }}
                 submitButtonText={
                     <>
                         Request early access

@@ -23,6 +23,9 @@ const useScript = url => {
 };
 
 export default function Footer({ isSimple = false }) {
+    // Add HubSpot script for both variants
+    useScript('https://js.hs-scripts.com/22556410.js');
+
     if (isSimple) {
         return (
             <footer className="bg-rh-blue-900">
@@ -136,7 +139,6 @@ export default function Footer({ isSimple = false }) {
         ],
     }
 
-    useScript('https://js.hs-scripts.com/22556410.js')
     return (
         <footer className="bg-rh-blue-900" aria-labelledby="footer-heading">
             <h2 id="footer-heading" className="sr-only">
