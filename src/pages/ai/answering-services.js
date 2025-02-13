@@ -130,6 +130,7 @@ function RightColumn({hsFormId}) {
                 actionText="requesting access"
                 showPrivacyPolicy={true}
                 showTermsOfService={false}
+                collectMobile={true}
             >
             </ContentGateForm>
         </div>
