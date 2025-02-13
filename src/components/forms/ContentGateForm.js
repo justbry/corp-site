@@ -19,17 +19,26 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
                 className="w-full rounded-md border border-stroke bg-transparent px-5 py-2.5 text-base font-medium text-white outline-none focus:border-rh-blue-100 "
             />
             <ErrorMessage name={name} component="div" className="error-message text-rh-red-200" />
-
         </>
     );
 };
 
-const eventRegistrationValidationSchema = z.object({
-    firstName: z.string().nonempty('First Name is required'),
-    lastName: z.string().nonempty('Last Name is required'),
-    email: z.string().email('Invalid email').nonempty('Email is required'),
-    // Add validation rules for other fields as needed
-});
+const getValidationSchema = (collectMobile) => {
+    const baseSchema = {
+        firstName: z.string().nonempty('First Name is required'),
+        lastName: z.string().nonempty('Last Name is required'),
+        email: z.string().email('Invalid email').nonempty('Email is required'),
+    };
+
+    if (collectMobile) {
+        baseSchema.mobile = z.string()
+            .regex(/^\+?[1-9]\d{1,14}$/, 'Invalid phone number format')
+            .optional()
+            .or(z.literal(''));
+    }
+
+    return z.object(baseSchema);
+};
 
 export default function ContentGateForm({
     title,
@@ -39,6 +48,7 @@ export default function ContentGateForm({
     showPrivacyPolicy = true,
     showTermsOfService = false,
     actionText = "registering",
+    collectMobile = false,
     children
 }) {
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -55,6 +65,13 @@ export default function ContentGateForm({
         }
     };
 
+    const initialValues = {
+        firstName: "",
+        lastName: "",
+        email: "",
+        ...(collectMobile ? { mobile: "" } : {})
+    };
+
     return (
         <div className="mx-auto max-w-[460px] rounded-[10px] bg-rh-blue-900 px-6 py-10 dark:bg-dark-2 sm:px-10">
             {formSubmitted ? (
@@ -64,7 +81,7 @@ export default function ContentGateForm({
                         {onFormSubmittedText} 
                     </p>
                     <p className="mb-4 text-white">
-                    If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
+                        If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
                     </p>
                     <a 
                         href="https://meetings.hubspot.com/justin-massey"
@@ -80,10 +97,10 @@ export default function ContentGateForm({
                     </h2>
                     {children}
                     <Formik
-                        initialValues={{ firstName: "", lastName: "", email: "" }}
+                        initialValues={initialValues}
                         validate={(values) => {
                             try {
-                                eventRegistrationValidationSchema.parse(values);
+                                getValidationSchema(collectMobile).parse(values);
                             } catch (error) {
                                 return error.formErrors.fieldErrors;
                             }
@@ -123,6 +140,18 @@ export default function ContentGateForm({
                                             />
                                         </div>
                                     </div>
+                                    {collectMobile && (
+                                        <div className="w-full px-2">
+                                            <div className="mb-4">
+                                                <InputBox
+                                                    labelTitle="Mobile number"
+                                                    type="tel"
+                                                    name="mobile"
+                                                    placeholder="+1234567890"
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
                                     <div className="w-full px-2 flex flex-col gap-16px">
                                         <button
                                             type="submit"
