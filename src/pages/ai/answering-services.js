@@ -44,6 +44,10 @@ const faqs = [
     //     answer: "Basic programming knowledge is helpful but not required. We'll guide you through setting up and using tools like OpenAI's API, Twilio Studio, and other integration platforms with step-by-step instructions.",
     // },
     {
+        question: "Is there any cost to get early access?",
+        answer: "No, there is no cost to get early access.",
+    },
+    {
         question: "How long will it take me to implement an AI agent?",
         answer: "In under 15 minutes, you can integrate your Amtelco or Startel system with your new AI agent and route live calls to it.",
     },
@@ -65,16 +69,20 @@ const faqs = [
     },
     {
         question: "Can I integrate this with my existing answering service software?",
-        answer: "Yes, we include integrations with popular platforms like Amtelco and Startel.",
+        answer: "Yes, we include integrations with popular platforms like Amtelco and Startel. Our platform makes it easy to integrate with your existing systems.",
     },
     {
         question: "If I'm running Amtelco, do I need a license to the Amtelco IS API to send messages from Relay Hawk's AI agents to my Amtelco system?",
-        answer: "No, access to their API is not required.",
+        answer: "No, access to their API is not required. If you do have API access, we can submit information from the caller to your Amtelco system. You can even trigger MergeComm jobs from the AI agent.",
     },
     {
         question: "If I'm running Startel, do I need a license to the Startel CMC REST API to send messages from Relay Hawk's AI agents to my Startel system?",
         answer: "No, access to their API is not required.",
-    }
+    },
+    {
+        question: "What other integrations, APIs, and tools can the AI agent use?",
+        answer: "The AI agent can use any API or tool that you have access to. We will work with you to integrate the AI agent with your existing systems and your customers systems. This can be a differentiator for your business.",
+    },
 ];
 
 function LeftColumn() {
@@ -142,14 +150,14 @@ export default function Page({}) {
             <div className="flex flex-col">
             <NavBar isLandingPage={true}></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<RightColumn hsFormId={hsFormId} />} />
-        <TestimonialsGrid testimonials={courseTestimonials} />
+        {/* <TestimonialsGrid testimonials={courseTestimonials} /> */}
         <FAQ 
             title="Frequently Asked Questions" 
             faqs={faqs}
             className="mt-32px"
             variant="dark"
         />
-        <SectionSocialProof />
+        {/* <SectionSocialProof /> */}
         <Footer />
         </div>
         </>
