@@ -44,6 +44,10 @@ const faqs = [
     //     answer: "Basic programming knowledge is helpful but not required. We'll guide you through setting up and using tools like OpenAI's API, Twilio Studio, and other integration platforms with step-by-step instructions.",
     // },
     {
+        question: "What happens when I sign up for early access?",
+        answer: "You will be added to a waitlist and we will set up time to onboard you to the platform. ",
+    },
+    {
         question: "Is there any cost to get early access?",
         answer: "No, there is no cost to get early access.",
     },
@@ -105,7 +109,7 @@ function LeftColumn() {
             They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools so your team can use existing workflows.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            With Relay Hawk, you can handle more calls, reduce operational strain, and enhance the caller experience—all without replacing your agents.
+            Your AI agent can be set up in under 15 minutes. It can handle more calls, reduce operational strain, integrate with your customer's systems, and enhance the caller experience. Request early access to get started.
             </p>
         </div>
     )
@@ -136,7 +140,7 @@ export default function Page({}) {
     const pageTitle = "AI Agents Built for Answering Services"
     const description = `Sign up to get access to AI agents built for answering services.`
     const url = "https://www.relayhawk.com/ai"
-    const hsFormId = "CourseHowToBuildAnAiPoweredPhoneBot"
+    const hsFormId = "AIAnsweringServices"
     // const imageURL = "https://www.relayhawk.com/images/how-to-build-an-ai-powered-phone-bot.png"
     const imageURL = "tbd"
     return (
@@ -158,7 +162,7 @@ export default function Page({}) {
             variant="dark"
         />
         {/* <SectionSocialProof /> */}
-        <Footer />
+        <Footer isSimple={true} />
         </div>
         </>
     )
