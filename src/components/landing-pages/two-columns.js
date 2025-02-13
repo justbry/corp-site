@@ -16,7 +16,7 @@ export default function TwoColumns({
                 justifyContent: 'center', 
                 alignItems: 'center' 
             }}>
-                <div className="flex flex-col items-center pt-32px pb-64px lg:py-128px px-16px gap-64px">
+                <div className="flex flex-col items-center pt-32px pb-64px lg:py-64px px-16px gap-64px">
                     <div className="flex flex-row items-center flex-wrap w-full">
                         {/* Left Column */}
                         <div className="flex flex-col w-full max-w-[460px] lg:max-w-[600px] lg:w-1/2 mx-auto">
