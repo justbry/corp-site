@@ -5,7 +5,7 @@ const features = [
       number: '1',
       name: 'Call Routing to AI Agent',
       description:
-        'Route incoming calls from multiple channels including Local (10DLC), Toll-Free, SIP, and WebRTC directly to your AI agent.',
+        'Seamlessly route inbound calls from various sources, including Local (10DLC), Toll-Free, SIP, and WebRTC, directly to your AI agent for instant handling.'
     },
     {
       number: '2',
