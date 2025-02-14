@@ -43,19 +43,19 @@ function LeftColumn() {
                 Course for Call Centers
             </span>
             <h1 className="mb-2 text-3xl font-bold !leading-[1.208] text-rh-blue-900 sm:text-4xl lg:text-[42px] xl:text-5xl ">
-                Learn to Use OpenAI and APIs 
+                Become an Expert in AI Technologies for Answering Services
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                Starts on March, 3 2024
+                Starts on March 17, 2025
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
-            Do you want to retain clients with cost-effective automation, integrate with APIs like Microsoft and Google Calendar, and augment repetitive tasks by agents? We will cover this and more in our course.
+            Want to unlock the full potential of AI in your answering service? Learn how to craft effective system prompts, understand real-time API interactions, and become an expert in the technologies that power modern AI call centers.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            You will learn how to use LLMs like OpenAI, Text-to-Speeh tools like ElevenLabs,  Spech-to-Text tools like Deepgram, and communication platform visual editors like Twilio Studio. 
+            You'll gain hands-on experience with OpenAI's real-time audio streaming, learn the intricacies of Speech-to-Text processing with tools like Deepgram, and understand how Text-to-Speech systems like ElevenLabs create natural-sounding voices.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            By the end of the course, you will have a phone bot that can answer calls, collect information, and send the data to Amtelco, Startel, and other APIs.
+            By the end of this course, you'll understand how to write effective system prompts that get consistent results, how to optimize real-time audio processing, and how to evaluate and implement AI technologies in your call center environment.
             </p>
         </div>
     )
@@ -77,7 +77,7 @@ export default function Page({}) {
                 imageURL={imageURL}
             />
             <div className="flex flex-col">
-            <NavBar></NavBar>
+            <NavBar isLandingPage={true}></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<CourseForm hsFormId={hsFormId} />} />
         <TestimonialsGrid testimonials={courseTestimonials} />
         <SectionSocialProof />
