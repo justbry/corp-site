@@ -10,6 +10,7 @@ import SectionSocialProof from "@/components/SectionSocialProof";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import FAQ from "@/components/FAQ";
 import ContentGateForm from "@/components/forms/ContentGateForm";
+import BentoGrid from '@/components/BentoGrid';
 
 const courseTestimonials = [
     {
@@ -170,14 +171,13 @@ export default function Page({}) {
             <div className="flex flex-col">
             <NavBar isLandingPage={true}></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<RightColumn hsFormId={hsFormId} />} />
-        {/* <TestimonialsGrid testimonials={courseTestimonials} /> */}
+        <BentoGrid />
         <FAQ 
             title="Frequently Asked Questions" 
             faqs={faqs}
             className="mt-32px"
-            variant="dark"
+            // variant="dark"
         />
-        {/* <SectionSocialProof /> */}
         <Footer isSimple={true} />
         </div>
         </>
