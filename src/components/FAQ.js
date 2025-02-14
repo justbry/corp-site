@@ -8,14 +8,16 @@ export default function FAQ({ title, faqs, className = "", variant = "light" }) 
       title: "text-rh-blue-900",
       question: "text-rh-blue-900",
       answer: "text-rh-neutral-700",
-      divider: "divide-rh-neutral-300"
+      divider: "divide-rh-neutral-300",
+      icon: "text-rh-blue-500"
     },
     dark: {
       background: "bg-rh-blue-900",
       title: "text-white",
       question: "text-white",
       answer: "text-rh-neutral-300",
-      divider: "divide-rh-neutral-700"
+      divider: "divide-rh-neutral-700",
+      icon: "text-rh-blue-300"
     }
   }
 
@@ -33,8 +35,14 @@ export default function FAQ({ title, faqs, className = "", variant = "light" }) 
                   <DisclosureButton className={`group flex w-full items-start justify-between text-left ${currentStyle.question}`}>
                     <span className="text-base font-semibold leading-7">{faq.question}</span>
                     <span className="ml-6 flex h-7 items-center">
-                      <PlusSmallIcon aria-hidden="true" className="size-6 group-data-[open]:hidden text-current" />
-                      <MinusSmallIcon aria-hidden="true" className="size-6 group-[&:not([data-open])]:hidden text-current" />
+                      <PlusSmallIcon 
+                        aria-hidden="true" 
+                        className={`h-6 w-6 group-data-[open]:hidden ${currentStyle.icon}`} 
+                      />
+                      <MinusSmallIcon 
+                        aria-hidden="true" 
+                        className={`h-6 w-6 group-[&:not([data-open])]:hidden ${currentStyle.icon}`} 
+                      />
                     </span>
                   </DisclosureButton>
                 </dt>
