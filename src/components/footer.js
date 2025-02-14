@@ -1,9 +1,10 @@
 import Box from '@mui/material/Box';
 import {Button, Typography} from "@mui/material";
-import {Link} from "@mui/material";
+import {Link as MuiLink} from "@mui/material";
 import LogoWhite from "../components/logo-horizontal-white.svg"
 import { useEffect } from 'react';
 import { GoogleTagManager } from '@next/third-parties/google'
+import Link from 'next/link'
 
 
 const useScript = url => {
@@ -21,7 +22,30 @@ const useScript = url => {
     }, [url]);
 };
 
-export default function Footer(){
+export default function Footer({ isSimple = false }) {
+    // Add HubSpot script for both variants
+    useScript('https://js.hs-scripts.com/22556410.js');
+
+    if (isSimple) {
+        return (
+            <footer className="bg-rh-blue-900">
+                <div className="mx-auto max-w-7xl px-6 py-16px lg:px-8">
+                    <div className="flex justify-center items-center text-sm text-white">
+                        <span>&copy; Relay Hawk {new Date().getFullYear()}</span>
+                        <span className="mx-2">|</span>
+                        <Link href="/legal/terms-of-service" className="hover:text-rh-neutral-300">
+                            Terms
+                        </Link>
+                        <span className="mx-2">|</span>
+                        <Link href="/legal/privacy-policy" className="hover:text-rh-neutral-300">
+                            Privacy Policy
+                        </Link>
+                    </div>
+                </div>
+            </footer>
+        )
+    }
+
     // Hubspot tracking cookie
     const navigation = {
         products: [
@@ -115,7 +139,6 @@ export default function Footer(){
         ],
     }
 
-    useScript('https://js.hs-scripts.com/22556410.js')
     return (
         <footer className="bg-rh-blue-900" aria-labelledby="footer-heading">
             <h2 id="footer-heading" className="sr-only">

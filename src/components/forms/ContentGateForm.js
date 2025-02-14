@@ -19,16 +19,17 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
                 className="w-full rounded-md border border-stroke bg-transparent px-5 py-2.5 text-base font-medium text-white outline-none focus:border-rh-blue-100 "
             />
             <ErrorMessage name={name} component="div" className="error-message text-rh-red-200" />
-
         </>
     );
 };
 
-const eventRegistrationValidationSchema = z.object({
-    firstName: z.string().nonempty('First Name is required'),
-    lastName: z.string().nonempty('Last Name is required'),
-    email: z.string().email('Invalid email').nonempty('Email is required'),
-    // Add validation rules for other fields as needed
+const formSchema = z.object({
+    firstName: z.string().min(1, "First name is required"),
+    lastName: z.string().min(1, "Last name is required"),
+    email: z.string().min(1, "Email is required").email("Invalid email address"),
+    mobile: z.string().optional(),
+    acceptedPrivacyPolicy: z.boolean().optional(),
+    acceptedTermsOfService: z.boolean().optional(),
 });
 
 export default function ContentGateForm({
@@ -36,6 +37,14 @@ export default function ContentGateForm({
     hsFormId,
     submitButtonText,
     onFormSubmittedText,
+    showPrivacyPolicy = true,
+    showTermsOfService = false,
+    actionText = "registering",
+    collectMobile = false,
+    onSubmitAction = {
+        type: 'default',
+        config: {}
+    },
     children
 }) {
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -43,13 +52,40 @@ export default function ContentGateForm({
     const onSubmit = async (values, { setSubmitting }) => {
         try {
             sendGTMEvent({ event: 'generate_lead' });
-            setFormSubmitted(true);
+
             localStorage.setItem(hsFormId, 'true');
+            
+            switch (onSubmitAction.type) {
+                case 'typeform': {
+                    const dynamicParams = Object.entries(onSubmitAction.config.paramMapping)
+                        .map(([formField, paramName]) => 
+                            `${paramName}=${encodeURIComponent(values[formField] || '')}`);
+                    
+                    const staticParams = onSubmitAction.config.staticParams 
+                        ? Object.entries(onSubmitAction.config.staticParams)
+                            .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+                        : [];
+                    
+                    const allParams = [...dynamicParams, ...staticParams].join('&');
+                    window.location.href = `${onSubmitAction.config.url}#${allParams}`;
+                    break;
+                }
+                default:
+                    setFormSubmitted(true);
+            }
+            
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {
             setSubmitting(false);
         }
+    };
+
+    const initialValues = {
+        firstName: "",
+        lastName: "",
+        email: "",
+        ...(collectMobile ? { mobile: "" } : {})
     };
 
     return (
@@ -61,7 +97,7 @@ export default function ContentGateForm({
                         {onFormSubmittedText} 
                     </p>
                     <p className="mb-4 text-white">
-                    If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
+                        If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
                     </p>
                     <a 
                         href="https://meetings.hubspot.com/justin-massey"
@@ -77,10 +113,10 @@ export default function ContentGateForm({
                     </h2>
                     {children}
                     <Formik
-                        initialValues={{ firstName: "", lastName: "", email: "" }}
+                        initialValues={initialValues}
                         validate={(values) => {
                             try {
-                                eventRegistrationValidationSchema.parse(values);
+                                formSchema.parse(values);
                             } catch (error) {
                                 return error.formErrors.fieldErrors;
                             }
@@ -120,6 +156,18 @@ export default function ContentGateForm({
                                             />
                                         </div>
                                     </div>
+                                    {collectMobile && (
+                                        <div className="w-full px-2">
+                                            <div className="mb-4">
+                                                <InputBox
+                                                    labelTitle="Mobile number"
+                                                    type="tel"
+                                                    name="mobile"
+                                                    placeholder="999-888-7777"
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
                                     <div className="w-full px-2 flex flex-col gap-16px">
                                         <button
                                             type="submit"
@@ -127,9 +175,23 @@ export default function ContentGateForm({
                                         >
                                             {submitButtonText}
                                         </button>
-                                        <div className="text-sm text-white text-center">
-                                            By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
-                                        </div>
+                                        {(showPrivacyPolicy || showTermsOfService) && (
+                                            <div className="text-sm text-white text-center">
+                                                By {actionText}, you agree to Relay Hawk's{' '}
+                                                {showPrivacyPolicy && (
+                                                    <a className="underline" href="/legal/privacy-policy">
+                                                        Privacy Policy
+                                                    </a>
+                                                )}
+                                                {showPrivacyPolicy && showTermsOfService && ' and '}
+                                                {showTermsOfService && (
+                                                    <a className="underline" href="/legal/terms-of-service">
+                                                        Terms of Service
+                                                    </a>
+                                                )}
+                                                .
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </Form>
