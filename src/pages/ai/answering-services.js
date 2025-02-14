@@ -119,11 +119,10 @@ function RightColumn({hsFormId}) {
 
 export default function Page({}) {
     const pageTitle = "AI Agents Built for Answering Services"
-    const description = `Sign up to get access to AI agents built for answering services.`
+    const description = `Request early access to AI agents built for answering services.`
     const url = "https://www.relayhawk.com/ai"
     const hsFormId = "AIAnsweringServices"
-    // const imageURL = "https://www.relayhawk.com/images/how-to-build-an-ai-powered-phone-bot.png"
-    const imageURL = "tbd"
+    const imageURL = "https://www.relayhawk.com/images/ai-agents-for-answering-services.png"
     return (
         <>
         <Head
