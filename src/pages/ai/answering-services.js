@@ -10,7 +10,7 @@ import FeatureGrid from '@/components/FeatureGrid';
 const faqs = [
     {
         question: "What happens when I sign up for early access?",
-        answer: "You will be added to a waitlist and we will set up time to onboard you to the platform. ",
+        answer: "You will be added to a waitlist, and we will set up a time to onboard you to the platform. ",
     },
     {
         question: "Is there any cost to get early access?",
@@ -22,7 +22,7 @@ const faqs = [
     },
     {
         question: "Do I need to be experienced with AI to implement your AI agent?",
-        answer: "No, you do not need to be experienced with AI to implement our AI agent. Our web interface is easy to use and we have an AI assistant that can configure your AI agents for you."
+        answer: "No, you do not need to be experienced with AI to implement our AI agent. Our web interface is easy to use, and we have an AI assistant that can configure your AI agents for you."
     },
     {
         question: "Can you import existing call scripts from Amtelco or Startel?",
@@ -38,15 +38,15 @@ const faqs = [
     },
     {
         question: "If I'm running Amtelco, do I need a license to the Amtelco IS API to send messages from Relay Hawk's AI agents to my Amtelco system?",
-        answer: "No, access to their API is not required. If you do have API access, we can submit information from the caller to your Amtelco system. You can even trigger MergeComm jobs from the AI agent.",
+        answer: "No, access to their API is not required. If you have API access, we can submit information from the caller to your Amtelco system. You can even trigger MergeComm jobs from the AI agent.",
     },
     {
         question: "If I'm running Startel, do I need a license to the Startel CMC REST API to send messages from Relay Hawk's AI agents to my Startel system?",
-        answer: "No, access to their API is not required. If you do have API access, we can submit information from the caller directly into an Intelliform.",
+        answer: "No, access to their API is not required. If you have API access, we can submit information from the caller directly into an Intelliform.",
     },
     {
         question: "What other integrations, APIs, and tools can the AI agent use?",
-        answer: "The AI agent can use any API or tool that you have access to. We will work with you to integrate the AI agent with your existing systems and your customers systems. This can be a differentiator for your business.",
+        answer: "The AI agent can use any API or tool you have access to. We will work with you to integrate the AI agent with your existing systems and your customer's systems. This can be a differentiator for your business.",
     },
 ];
 
@@ -67,7 +67,7 @@ function LeftColumn() {
             Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools so your team can use existing workflows.
+            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools, so your team can use existing workflows.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
             Your AI agent can be set up in under 15 minutes. It can handle more calls, reduce operational strain, integrate with your customer's systems, and enhance the caller experience. Request early access to get started.
