@@ -11,7 +11,7 @@ const features = [
       number: '2',
       name: 'AI Agent Handles the Call',
       description:
-        'AI gathers information, validates inputs, and integrates with CRMs (e.g. Salesforce, HubSpot) and ticketing systems (e.g. ServiceNow, Freshdesk) to log data and automate workflows.',
+        'AI gathers information, validates inputs, and integrates with your customer\'s systems (e.g. CRMs, ticketing systems, etc.) to log data and automate workflows.',
     },
     {
       number: '3',
@@ -21,9 +21,9 @@ const features = [
     },
     {
       number: '4',
-      name: 'Post-Call Data Transmission',
+      name: 'Post-Call Message Transmission',
       description:
-        'After the call ends, structured data is automatically sent to email, Startel/Amtelco APIs, CRMs (Salesforce, ZenDesk), and ticketing systems (ServiceNow, Freshdesk) for easy retrieval and follow-up.',
+        'After the call ends, structured data is automatically sent to email, Startel/Amtelco APIs, and any of your customer\'s systems (e.g. CRMs, ticketing systems, etc.) for easy retrieval and follow-up.',
     },
   ]
 
