@@ -48,6 +48,10 @@ const faqs = [
         question: "What other integrations, APIs, and tools can the AI agent use?",
         answer: "The AI agent can use any API or tool you have access to. We will work with you to integrate the AI agent with your existing systems and your customer's systems. This can be a differentiator for your business.",
     },
+    {
+        question: "Does the AI agent support multiple languages?",
+        answer: "Yes! The AI agent supports multiple languages, including English, Spanish, and French, with the ability to expand to additional languages as needed. This allows you to write the AI agent's instructions in English, and have it handle calls in other languages."
+    },
 ];
 
 function LeftColumn() {
