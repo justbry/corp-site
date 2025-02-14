@@ -171,7 +171,7 @@ export default function ContentGateForm({
                                                     labelTitle="Mobile number"
                                                     type="tel"
                                                     name="mobile"
-                                                    placeholder="+1234567890"
+                                                    placeholder="999-888-7777"
                                                 />
                                             </div>
                                         </div>
