@@ -1,50 +1,13 @@
-import WebinarForm from "@/components/forms/WebinarForm";
-import CourseForm from "@/components/forms/CourseForm";
-import Webinar from "@/pages/webinars/components/webinar";
 import * as React from "react";
 import TwoColumns from "@/components/landing-pages/two-columns";
 import Head from "@/components/Head";
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
-import SectionSocialProof from "@/components/SectionSocialProof";
-import TestimonialsGrid from "@/components/TestimonialsGrid";
 import FAQ from "@/components/FAQ";
 import ContentGateForm from "@/components/forms/ContentGateForm";
-import BentoGrid from '@/components/BentoGrid';
 import FeatureGrid from '@/components/FeatureGrid';
 
-const courseTestimonials = [
-    {
-        body: 'Before this course, AI-powered automation seemed complex and out of reach. Now, we have a clear strategy, know what to look for in AI bots, and understand how to troubleshoot issues, making our transition to automation much more seamless.',
-        author: {
-            name: 'Nicholas Davis',
-            // role: 'Operations Director',
-            // imageUrl: '/images/testimonials/sarah-chen.jpg',
-        },
-    },
-    {
-        body: 'Before this course, I could use ChatGPT, but I struggled to make it actually do something useful beyond just answering questions. After taking this course, I now understand how to connect AI responses to real-world actions—whether that\'s fetching data, automating tasks, or integrating with other systems.',
-        author: {
-            name: 'Taylor Mann',
-            // role: 'Technical Lead',
-            // imageUrl: '/images/testimonials/michael-rodriguez.jpg',
-        },
-    },
-    {
-        body: 'At first, we weren\'t sure how to make AI work in a way that actually helps our team. Now, we understand how to use OpenAI\'s API to gather information, process requests, and connect with our other tools—turning it into a real solution, not just a chatbot.',
-        author: {
-            name: 'Victor Negron',
-            // role: 'Call Center Manager',
-            // imageUrl: '/images/testimonials/amanda-foster.jpg',
-        },
-    },
-];
-
 const faqs = [
-    // {
-    //     question: "What technical knowledge do I need for this course?",
-    //     answer: "Basic programming knowledge is helpful but not required. We'll guide you through setting up and using tools like OpenAI's API, Twilio Studio, and other integration platforms with step-by-step instructions.",
-    // },
     {
         question: "What happens when I sign up for early access?",
         answer: "You will be added to a waitlist and we will set up time to onboard you to the platform. ",
@@ -65,10 +28,6 @@ const faqs = [
         question: "Can you import existing call scripts from Amtelco or Startel?",
         answer: "Yes, we can import existing call scripts from Amtelco or Startel.",
     },
-    // {
-    //     question: "Will this replace our human agents?",
-    //     answer: "AI agents are designed to augment, not replace, human agents. They handle routine tasks and initial interactions, allowing your human agents to focus on more complex, high-value interactions that require empathy and critical thinking.",
-    // },
     {
         question: "How does the pricing work?",
         answer: "Relay Hawk will work with you to determine what pricing model works best for your business. Please sign up for early access, and we will discuss your needs.",
@@ -83,7 +42,7 @@ const faqs = [
     },
     {
         question: "If I'm running Startel, do I need a license to the Startel CMC REST API to send messages from Relay Hawk's AI agents to my Startel system?",
-        answer: "No, access to their API is not required.",
+        answer: "No, access to their API is not required. If you do have API access, we can submit information from the caller directly into an Intelliform.",
     },
     {
         question: "What other integrations, APIs, and tools can the AI agent use?",
