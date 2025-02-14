@@ -11,6 +11,7 @@ import TestimonialsGrid from "@/components/TestimonialsGrid";
 import FAQ from "@/components/FAQ";
 import ContentGateForm from "@/components/forms/ContentGateForm";
 import BentoGrid from '@/components/BentoGrid';
+import FeatureGrid from '@/components/FeatureGrid';
 
 const courseTestimonials = [
     {
@@ -171,7 +172,7 @@ export default function Page({}) {
             <div className="flex flex-col">
             <NavBar isLandingPage={true}></NavBar>
         <TwoColumns leftColumn={<LeftColumn />} rightColumn={<RightColumn hsFormId={hsFormId} />} />
-        <BentoGrid />
+        <FeatureGrid />
         <FAQ 
             title="Frequently Asked Questions" 
             faqs={faqs}
