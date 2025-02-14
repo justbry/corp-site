@@ -23,22 +23,14 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
     );
 };
 
-const getValidationSchema = (collectMobile) => {
-    const baseSchema = {
-        firstName: z.string().nonempty('First Name is required'),
-        lastName: z.string().nonempty('Last Name is required'),
-        email: z.string().email('Invalid email').nonempty('Email is required'),
-    };
-
-    if (collectMobile) {
-        baseSchema.mobile = z.string()
-            .regex(/^\+?[1-9]\d{1,14}$/, 'Invalid phone number format')
-            .optional()
-            .or(z.literal(''));
-    }
-
-    return z.object(baseSchema);
-};
+const formSchema = z.object({
+    firstName: z.string().min(1, "First name is required"),
+    lastName: z.string().min(1, "Last name is required"),
+    email: z.string().min(1, "Email is required").email("Invalid email address"),
+    mobile: z.string().optional(),
+    acceptedPrivacyPolicy: z.boolean().optional(),
+    acceptedTermsOfService: z.boolean().optional(),
+});
 
 export default function ContentGateForm({
     title,
@@ -124,7 +116,7 @@ export default function ContentGateForm({
                         initialValues={initialValues}
                         validate={(values) => {
                             try {
-                                getValidationSchema(collectMobile).parse(values);
+                                formSchema.parse(values);
                             } catch (error) {
                                 return error.formErrors.fieldErrors;
                             }
