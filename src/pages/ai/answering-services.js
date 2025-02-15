@@ -90,6 +90,7 @@ function RightColumn({hsFormId}) {
                     type: 'typeform',
                     config: {
                         url: 'https://8p9q4h565pw.typeform.com/to/Dsv0NCms',
+                        openInNewTab: true,
                         paramMapping: {
                             firstName: 'firstname',
                             lastName: 'lastname',

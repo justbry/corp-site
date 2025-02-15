@@ -55,30 +55,54 @@ export default function ContentGateForm({
 
             localStorage.setItem(hsFormId, 'true');
             
-            switch (onSubmitAction.type) {
-                case 'typeform': {
-                    const dynamicParams = Object.entries(onSubmitAction.config.paramMapping)
-                        .map(([formField, paramName]) => 
-                            `${paramName}=${encodeURIComponent(values[formField] || '')}`);
+            const handleSubmit = (values) => {
+                
+                if (onSubmitAction?.type === 'typeform') {
+                    const typeformUrl = buildTypeformUrl(onSubmitAction.config, values);
                     
-                    const staticParams = onSubmitAction.config.staticParams 
-                        ? Object.entries(onSubmitAction.config.staticParams)
-                            .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-                        : [];
-                    
-                    const allParams = [...dynamicParams, ...staticParams].join('&');
-                    window.location.href = `${onSubmitAction.config.url}#${allParams}`;
-                    break;
+                    if (onSubmitAction.config.openInNewTab) {
+                        if (!typeformUrl) {
+                            return;
+                        }
+                        const newWindow = window.open(typeformUrl, '_blank');
+                        if (!newWindow) {
+                            window.location.href = typeformUrl;
+                        }
+                    } else {
+                        window.location.href = typeformUrl;
+                    }
                 }
-                default:
-                    setFormSubmitted(true);
-            }
+            };
+            
+            handleSubmit(values);
             
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {
             setSubmitting(false);
         }
+    };
+
+    const buildTypeformUrl = (config, values) => {
+        let url = new URL(config.url);
+        
+        // Add mapped parameters
+        if (config.paramMapping) {
+            Object.entries(config.paramMapping).forEach(([formKey, typeformKey]) => {
+                if (values[formKey]) {
+                    url.searchParams.append(typeformKey, values[formKey]);
+                }
+            });
+        }
+
+        // Add static parameters
+        if (config.staticParams) {
+            Object.entries(config.staticParams).forEach(([key, value]) => {
+                url.searchParams.append(key, value);
+            });
+        }
+
+        return url.toString();
     };
 
     const initialValues = {
