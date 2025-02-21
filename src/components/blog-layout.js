@@ -252,8 +252,11 @@ export default function BlogLayout({matterData, children}) {
                                         paddingRight: "16px",
 
                                     }}>
-                                        <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Keep up to date</Typography>
-                                        <Typography sx={{ fontSize: "20px", color: "#062247", textAlign: "center", lineHeight: "26px" }}>Get the latest cybersecurity news and tips from our experts</Typography>
+                                        <Typography sx={{ fontSize: "36px", fontWeight: 700, color: "#04122F", textAlign: "center", lineHeight: "26px" }}>Stay informed</Typography>
+                                        <Typography sx={{ fontSize: "20px", color: "#062247", textAlign: "center", lineHeight: "32px" }}>
+                                            Get expert tips on building, optimizing, and securing<br />
+                                            AI-powered voice and messaging systems.
+                                        </Typography>
                                         <LetsTalk unsubscribe={unsubscribe} />
                                     </Box>
 

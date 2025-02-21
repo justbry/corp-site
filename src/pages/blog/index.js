@@ -8,6 +8,25 @@ import BlogCard from "@/pages/blog/components/BlogCard";
 export default function Home() {
     const posts = [
         {
+            id: 10,
+            title: 'Are Your Twilio Serverless Functions Public? How to Find Out and Lock Them Down',
+            href: '/blog/twilio-security',
+            description:
+                'Learn how to identify insecure Twilio serverless functions and lock them down.',
+            imageUrl:
+                '/blog/twilio-insecure.png',
+            date: 'Feb 19, 2025',
+            datetime: '2025-02-19',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    '/images/justinmassey.jpg',
+            },
+        },
+        {
             id: 9,
             title: 'Don’t End up in the Junk Folder - Authenticate Your Emails With SPF, DKIM, and DMARC',
             href: '/blog/a-guide-to-authenticate-emails-with-spf-dkim-and-dmarc',
