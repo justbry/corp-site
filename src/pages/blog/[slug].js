@@ -16,6 +16,28 @@ import { Transition } from '@headlessui/react'
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
+// Add default lead magnet config
+const DEFAULT_LEAD_MAGNET = {
+    text: "Want to secure your company? Book a meeting with us.",
+    buttonText: "Book Now",
+    link: "https://meetings.hubspot.com/justin-massey/relay-hawk-intro"
+};
+
+function LeadMagnet({ config = DEFAULT_LEAD_MAGNET }) {
+    return (
+        <div className="flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
+            <div className="flex align-center grow text-center text-white text-md leading-7">
+                {config.text}
+            </div>
+            <a href={config.link}>
+                <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
+                    {config.buttonText}
+                </div>
+            </a>
+        </div>
+    );
+}
+
 export default function PostPage({ content, matterData }) {
     const { asPath } = useRouter()
     const url = "https://www.relayhawk.com" + asPath
@@ -71,7 +93,7 @@ export default function PostPage({ content, matterData }) {
                         return null;
                     })}
                 </Box>
-                <LeadMagnet />
+                <LeadMagnet config={matterData.leadMagnet} />
             </div>
         )
     }
@@ -94,40 +116,6 @@ export default function PostPage({ content, matterData }) {
             </div>
         )
     }
-
-    // function LeadMagnet(props) {
-    //     return (
-    //         <div className=" flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
-    //             <div className=" flex align-center grow text-center text-white text-md leading-7">
-    //                 What is one thing you can do today to improve your business's security?
-    //             </div>
-    //             <a href="/discover-your-top-cybersecurity-priority">
-    //                 <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
-    //                     Find Out Now
-    //                 </div>
-    //             </a>
-    //         </div>
-    //
-    //     )
-    // }
-
-    function LeadMagnet(props) {
-        return (
-            <div className=" flex flex-col items-center justify-center content-center py-24px px-12px gap-16px grow bg-rh-blue-500 rounded-md">
-                <div className=" flex align-center grow text-center text-white text-md leading-7">
-                    Book a free 30-minute consultation on how you can secure your answering service.
-                </div>
-                <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">
-                    <div className="bg-white w-full inline-flex items-center justify-center text-center text-rh-blue-800 rounded-md w-40 h-10 hover:bg-rh-neutral-200 py-16px px-8px">
-                        Book Now
-                    </div>
-                </a>
-            </div>
-
-        )
-    }
-
-
 
     return (
         <Box>
