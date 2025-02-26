@@ -80,13 +80,16 @@ function PricingSlider() {
     let price = 0;
     let discountPercent = 0;
 
-    if (credits <= 25000) {
+    if (credits >= 100000) {
+      price = 0; // This will trigger "Let's Chat" display
+      discountPercent = 20;
+    } else if (credits <= 25000) {
       price = credits * 0.40;
       discountPercent = 0;
     } else if (credits <= 50000) {
       price = credits * 0.36;
       discountPercent = 10;
-    } else if (credits < 100000) {
+    } else {
       const basePrice = 50000 * 0.36;
       const extraCredits = credits - 50000;
       const extraPrice = extraCredits * 0.32;
@@ -99,24 +102,29 @@ function PricingSlider() {
     setDiscount(discountPercent);
   }, [credits]);
 
+  const handleDemoClick = () => {
+    window.location.href = "https://meetings.hubspot.com/justin-massey/demo-15-minute";
+  };
+
+  const handleChatClick = () => {
+    window.location.href = "https://meetings.hubspot.com/justin-massey/relay-hawk-intro";
+  };
+
   const getCtaButton = () => {
-    if (credits >= 150000) {
+    const buttonStyle = "w-full rounded-md bg-rh-blue-800 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-blue-700";
+
+    if (credits >= 100000) {
       return (
-        <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" 
-           className="w-full rounded-md bg-rh-green-600 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-green-700">
-          Let's Chat!
-        </a>
-      );
-    } else if (credits >= 100000) {
-      return (
-        <a href="https://meetings.hubspot.com/justin-massey/demo-15-minute" 
-           className="w-full rounded-md bg-rh-green-600 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-green-700">
+        <button 
+          onClick={handleDemoClick}
+          className={buttonStyle}
+        >
           Book a Demo
-        </a>
+        </button>
       );
     }
     return (
-      <button className="w-full rounded-md bg-rh-blue-800 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-blue-700">
+      <button className={buttonStyle}>
         Buy Credits Now
       </button>
     );
@@ -132,7 +140,7 @@ function PricingSlider() {
         <input
           type="range"
           min="12500"
-          max="200000"
+          max="150000"
           step="12500"
           value={credits}
           onChange={(e) => setCredits(Number(e.target.value))}
@@ -150,17 +158,21 @@ function PricingSlider() {
           </div>
           <div>
             <p className="text-sm">Cost per Minute</p>
-            <p className="text-2xl font-bold">${cpm.toFixed(2)}</p>
+            <p className="text-2xl font-bold">
+              {credits >= 100000 ? "$?.??" : `$${cpm.toFixed(2)}`}
+            </p>
           </div>
           <div>
             <p className="text-sm">Discount Applied</p>
-            <p className="text-2xl font-bold">{discount}%</p>
+            <p className="text-2xl font-bold">
+              {credits >= 100000 ? "?" : discount}%
+            </p>
           </div>
         </div>
 
         <div className="text-center">
           <p className="text-4xl font-bold text-rh-blue-900 mb-24px">
-            ${finalPrice.toLocaleString()}
+            {credits >= 100000 ? "Let's Chat" : `$${finalPrice.toLocaleString()}`}
           </p>
           {getCtaButton()}
           <p className="mt-8px text-sm text-rh-neutral-700">📌 Credits Never Expire</p>
