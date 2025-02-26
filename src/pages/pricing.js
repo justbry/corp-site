@@ -70,6 +70,16 @@ const features = [
   },
 ];
 
+const creditPurchaseLinks = {
+  12500: 'https://buy.stripe.com/cN24iQ5flflce0UcNa',
+  25000: 'https://buy.stripe.com/28o16EfTZ3Cue0UeVj',
+  37500: 'https://buy.stripe.com/aEU8z64bhb4Wf4Y00q',
+  50000: 'https://buy.stripe.com/8wMcPmgY30qi7CweVl',
+  62500: 'https://buy.stripe.com/6oE9Da5fl6OG7CwdRi',
+  75000: 'https://buy.stripe.com/dR616E2398WO9KE6oR',
+  87500: 'https://buy.stripe.com/dR65mU8rx3Cu8GA4gK'
+};
+
 function CustomThumb({ percentage, credits, onMouseDown }) {
   const handleMouseDown = (e) => {
     // Stop event from bubbling to prevent double handling
@@ -207,10 +217,14 @@ function PricingSlider() {
         </button>
       );
     }
+    
     return (
-      <button className={buttonStyle}>
+      <a 
+        href={creditPurchaseLinks[credits]}
+        className={buttonStyle + ' inline-block text-center'}
+      >
         Buy Credits Now
-      </button>
+      </a>
     );
   };
 
