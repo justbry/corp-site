@@ -64,8 +64,8 @@ const features = [
     icon: LinkIcon,
   },
   {
-    name: 'Deploy in Under 15 Minutes',
-    description: 'Quick setup, instantly handles calls, automates data collection, and enhances customer experience.',
+    name: 'Deploy AI Agents in Under 15 Minutes',
+    description: 'Quick setup, instantly handle calls, and automate data collection.',
     icon: ClockIcon,
   },
 ];
@@ -116,7 +116,7 @@ function PricingSlider() {
       );
     }
     return (
-      <button className="w-full rounded-md bg-rh-green-600 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-green-700">
+      <button className="w-full rounded-md bg-rh-blue-800 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-blue-700">
         Buy Credits Now
       </button>
     );
@@ -125,6 +125,10 @@ function PricingSlider() {
   return (
     <div className="w-full max-w-3xl mx-auto px-24px py-32px bg-white rounded-lg shadow-lg">
       <div className="space-y-24px">
+        <h3 className="text-2xl font-semibold text-rh-blue-900 text-center mb-32px">
+          How many Relay Hawk Credits would you like to purchase?
+        </h3>
+        
         <input
           type="range"
           min="12500"
@@ -181,7 +185,7 @@ export default function Page() {
         imageURL={imageURL}
       />
       <div className="flex flex-col min-h-screen">
-        <NavBar isLandingPage={true} />
+        <NavBar />
         
         {/* Hero Section */}
         <div className="bg-white py-64px">
@@ -196,21 +200,21 @@ export default function Page() {
         </div>
 
         {/* Pricing Slider */}
-        <div className="bg-rh-neutral-100 py-64px">
+        <div className="pb-64px">
           <PricingSlider />
         </div>
 
         {/* Included Features */}
-        <div className="bg-white py-64px">
+        <div className="bg-rh-blue-900 py-64px">
           <div className="mx-auto max-w-7xl px-24px">
-            <h2 className="text-3xl font-bold text-rh-blue-900 text-center mb-32px">
+            <h2 className="text-3xl font-bold text-white text-center mb-32px ">
               Everything You Need to Get Started
             </h2>
             <div className="grid grid-cols-1 gap-16px sm:grid-cols-2 lg:grid-cols-3">
               {includedFeatures.map((feature) => (
                 <div key={feature} className="flex items-center gap-8px">
-                  <CheckIcon className="h-5 w-5 text-rh-green-500" />
-                  <span className="text-rh-blue-900">{feature}</span>
+                  <CheckIcon className="h-5 w-5 text-rh-green-300" />
+                  <span className="text-white">{feature}</span>
                 </div>
               ))}
             </div>
@@ -238,10 +242,11 @@ export default function Page() {
         <FAQ 
           title="Frequently Asked Questions" 
           faqs={faqs}
-          className="bg-white"
+          // className="bg-white"
+          variant="dark"
         />
 
-        <Footer isSimple={true} />
+        <Footer />
       </div>
     </>
   );
