@@ -150,10 +150,11 @@ function PricingSlider() {
             onChange={(e) => setCredits(Number(e.target.value))}
             className="w-full h-2 rounded-lg appearance-none cursor-pointer relative z-10 bg-none"
             style={{
+              '--pricing-slider-value': `${percentage}%`,
               background: `linear-gradient(to right, 
                 #71B5F4 0%, 
-                #04122F ${percentage}%, 
-                #CFD9E3 ${percentage}%, 
+                #04122F var(--pricing-slider-value), 
+                #CFD9E3 var(--pricing-slider-value), 
                 #CFD9E3 100%)`
             }}
           />
