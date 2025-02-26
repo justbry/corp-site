@@ -70,11 +70,60 @@ const features = [
   },
 ];
 
+function CustomThumb({ percentage, credits, onMouseDown }) {
+  const handleMouseDown = (e) => {
+    // Stop event from bubbling to prevent double handling
+    e.stopPropagation();
+    
+    // Find the range input
+    const rangeInput = e.currentTarget.parentElement.querySelector('input[type="range"]');
+    if (rangeInput) {
+      console.log('Forwarding mousedown to range input');
+      // Create and dispatch a new mouse event on the range input's thumb position
+      const rect = rangeInput.getBoundingClientRect();
+      const newEvent = new MouseEvent('mousedown', {
+        clientX: rect.left + (rect.width * (percentage / 100)),
+        clientY: e.clientY,
+        bubbles: true
+      });
+      rangeInput.dispatchEvent(newEvent);
+    }
+  };
+
+  return (
+    <div 
+      className="absolute top-1/2 -translate-y-1/2 z-30 cursor-grab active:cursor-grabbing"
+      style={{ 
+        left: `${percentage}%`,
+        transform: 'translate(-50%, -50%)'
+      }}
+      onMouseDown={handleMouseDown}
+    >
+      <div className="w-14 h-14 rounded-full bg-rh-blue-900 flex items-center justify-center gap-1">
+        <svg className="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        <svg className="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 function PricingSlider() {
   const [credits, setCredits] = useState(12500);
+  const [isDragging, setIsDragging] = useState(false);
+  const sliderRef = React.useRef(null);
   const [finalPrice, setFinalPrice] = useState(4999);
   const [cpm, setCpm] = useState(0.40);
   const [discount, setDiscount] = useState(0);
+
+  // Calculate values
+  const minCredits = 12500;
+  const maxCredits = 150000;
+  const stepSize = 12500;
+  const percentage = ((credits - minCredits) / (maxCredits - minCredits)) * 100;
 
   useEffect(() => {
     let price = 0;
@@ -106,9 +155,40 @@ function PricingSlider() {
     window.location.href = "https://meetings.hubspot.com/justin-massey/demo-15-minute";
   };
 
-  const handleChatClick = () => {
-    window.location.href = "https://meetings.hubspot.com/justin-massey/relay-hawk-intro";
+  const calculateCreditsFromPosition = (clientX) => {
+    const rect = sliderRef.current.getBoundingClientRect();
+    const position = (clientX - rect.left) / rect.width;
+    const rawCredits = minCredits + (maxCredits - minCredits) * position;
+    const roundedCredits = Math.round(rawCredits / stepSize) * stepSize;
+    return Math.min(Math.max(roundedCredits, minCredits), maxCredits);
   };
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    const newCredits = calculateCreditsFromPosition(e.clientX);
+    setCredits(newCredits);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    const newCredits = calculateCreditsFromPosition(e.clientX);
+    setCredits(newCredits);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  React.useEffect(() => {
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isDragging]);
 
   const getCtaButton = () => {
     const buttonStyle = "w-full rounded-md bg-rh-blue-800 px-32px py-16px text-xl text-white shadow-[inset_0_1px_0_rgba(61,245,113,0.6),0_2px_3px_hsla(0,0%,0%,0.6)] hover:bg-rh-blue-700";
@@ -130,9 +210,6 @@ function PricingSlider() {
     );
   };
 
-  // Calculate percentage for gradient
-  const percentage = ((credits - 12500) / (150000 - 12500)) * 100;
-
   return (
     <div className="w-full max-w-3xl mx-auto px-24px py-32px bg-white rounded-lg shadow-lg">
       <div className="space-y-24px">
@@ -141,25 +218,37 @@ function PricingSlider() {
         </h3>
         
         <div className="relative">
-          <input
-            type="range"
-            min="12500"
-            max="150000"
-            step="12500"
-            value={credits}
-            onChange={(e) => setCredits(Number(e.target.value))}
-            className="w-full h-2 rounded-lg appearance-none cursor-pointer relative z-10 bg-none"
-            style={{
-              '--pricing-slider-value': `${percentage}%`,
-              background: `linear-gradient(to right, 
-                #71B5F4 0%, 
-                #04122F var(--pricing-slider-value), 
-                #CFD9E3 var(--pricing-slider-value), 
-                #CFD9E3 100%)`
-            }}
-          />
+          <div 
+            ref={sliderRef}
+            className="relative w-full h-2 rounded-lg cursor-pointer bg-rh-neutral-300"
+            onMouseDown={handleMouseDown}
+          >
+            {/* Progress bar */}
+            <div 
+              className="absolute left-0 top-0 h-full rounded-lg bg-gradient-to-r from-rh-blue-300 to-rh-blue-900"
+              style={{ width: `${percentage}%` }}
+            />
+
+            {/* Custom thumb */}
+            <div 
+              className="absolute top-1/2 -translate-y-1/2 z-30 cursor-grab active:cursor-grabbing"
+              style={{ 
+                left: `${percentage}%`,
+                transform: 'translate(-50%, -50%)'
+              }}
+            >
+              <div className="w-14 h-14 rounded-full bg-rh-blue-900 flex items-center justify-center gap-1">
+                <svg className="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none">
+                  <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <svg className="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-        
+
         <div className="grid grid-cols-2 gap-16px text-rh-blue-900">
           <div>
             <p className="text-sm">Relay Hawk Credits</p>
