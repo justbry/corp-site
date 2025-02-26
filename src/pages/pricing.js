@@ -14,25 +14,54 @@ import {
 
 const faqs = [
   {
-    question: "How does auto top-up work?",
-    answer: "When your credit balance falls below 10% of your last purchase, we'll automatically purchase new credits at your configured amount to ensure uninterrupted service.",
-  },
-  {
-    question: "Do my Relay Hawk Credits expire?",
-    answer: "No, your Relay Hawk Credits never expire. You can use them at any time.",
-  },
-  {
-    question: "How does per-minute billing work?",
-    answer: "One Relay Hawk Credit equals one minute of AI agent time. We only bill for the actual time your AI agent spends on calls.",
-  },
-  {
-    question: "Can I change my credit purchase amount?",
-    answer: "Yes, you can adjust your credit purchase amount at any time through your dashboard.",
+    question: "How do Relay Hawk Credits work?",
+    answer: "Relay Hawk Credits are prepaid units that give you flexible, cost-effective access to AI Voice Agents.\n\n" +
+           "• 1 Relay Hawk Credit = 1 Basic AI Voice Agent minute\n" +
+           "• You purchase credits upfront in bulk, benefiting from graduated pricing. The more you buy, the lower your per-credit cost.\n" +
+           "• Credits never expire, so you can use them whenever you need without worrying about monthly resets\n" +
+           "• As your AI agents handle calls, credits are automatically deducted from your credit balance\n" +
+           "• Auto top-up ensures you never run out of credits",
   },
   {
     question: "What happens if I run out of credits?",
     answer: "You can enable auto top-up to prevent running out of credits. If you do run out, your AI agents will pause until you purchase more credits.",
   },
+  {
+    question: "How does auto top-up work?",
+    answer: "The system monitors your credit balance in real-time.\n\n" +
+           "• When your remaining credits drop below 10% of your last purchased package, an automatic top-up is triggered\n" +
+           "• The system re-purchases the same credit package you last selected, ensuring uninterrupted service\n" +
+           "• You can disable auto top-up at any time by emailing billing@relayhawk.com\n\n" +
+           "Example:\n" +
+           "If you purchased 50,000 credits, the system will automatically re-purchase 50,000 more credits when your balance falls below 5,000 credits (10%), unless auto top-up is disabled.",
+  },
+  {
+    question: "How are AI Voice Agent minutes calculated?",
+    answer: "We bill in full-minute increments, rounding up to the nearest minute.",
+  },
+  {
+    question: "How long will it take me to implement an AI agent?",
+    answer: "In under 15 minutes, you can integrate your Amtelco or Startel system with your new AI agent and route live calls to it.",
+},
+{
+    question: "Do I need to be experienced with AI to implement your AI agent?",
+    answer: "No, you do not need to be experienced with AI to implement our AI agent. Our web interface is easy to use, and we have an AI assistant that can configure your AI agents for you."
+},
+{
+    question: "Can you import existing call scripts from Amtelco or Startel?",
+    answer: "Yes, we can import existing call scripts from Amtelco or Startel.",
+}, {
+  question: "Can I integrate this with my existing answering service software?",
+  answer: "Yes, we include integrations with popular platforms like Amtelco and Startel. Our platform makes it easy to integrate with your existing systems.",
+},
+{
+  question: "If I'm running Amtelco, do I need a license to the Amtelco IS API to send messages from Relay Hawk's AI agents to my Amtelco system?",
+  answer: "No, access to their API is not required. If you have API access, we can submit information from the caller to your Amtelco system. You can even trigger MergeComm jobs from the AI agent.",
+},
+{
+  question: "If I'm running Startel, do I need a license to the Startel CMC REST API to send messages from Relay Hawk's AI agents to my Startel system?",
+  answer: "No, access to their API is not required. If you have API access, we can submit information from the caller directly into an Intelliform.",
+},
 ];
 
 const includedFeatures = [
@@ -273,7 +302,7 @@ function PricingSlider() {
             <p className="text-2xl font-bold">{credits.toLocaleString()}</p>
           </div>
           <div>
-            <p className="text-sm">Standard AI Voice Agent Minutes</p>
+            <p className="text-sm">Basic AI Voice Agent Minutes</p>
             <p className="text-2xl font-bold">{credits.toLocaleString()}</p>
           </div>
           <div>
@@ -304,7 +333,7 @@ function PricingSlider() {
               className="text-rh-blue-900 hover:text-rh-blue-700 underline"
             >
               Book a demo
-            </a>
+            </a>.
           </p>
         </div>
       </div>
@@ -348,9 +377,9 @@ export default function Page() {
         </div>
 
         {/* Included Features */}
-        <div className="bg-rh-blue-900 py-64px">
+        <div className="bg-rh-blue-900 py-128px">
           <div className="mx-auto max-w-7xl px-24px">
-            <h2 className="text-3xl font-bold text-white text-center mb-32px ">
+            <h2 className="text-3xl font-bold text-white text-center mb-64px ">
               Everything You Need to Get Started
             </h2>
             <div className="grid grid-cols-1 gap-16px sm:grid-cols-2 lg:grid-cols-3">
@@ -365,8 +394,11 @@ export default function Page() {
         </div>
 
         {/* Features Grid */}
-        <div className="bg-rh-neutral-100 py-64px">
+        <div className="bg-rh-neutral-100 py-128px">
           <div className="mx-auto max-w-7xl px-24px">
+          <h2 className="text-3xl font-bold text-rh-blue-900 text-center mb-64px ">
+              Why Relay Hawk's AI Voice Agents?
+            </h2>
             <div className="grid grid-cols-1 gap-32px md:grid-cols-2">
               {features.map((feature) => (
                 <div key={feature.name} className="flex gap-16px">
