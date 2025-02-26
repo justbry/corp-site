@@ -263,15 +263,17 @@ function PricingSlider() {
             <p className="text-2xl font-bold">{credits.toLocaleString()}</p>
           </div>
           <div>
-            <p className="text-sm">Cost per Minute</p>
+            <p className="text-sm">Cost per Credit</p>
             <p className="text-2xl font-bold">
-              {credits >= 100000 ? "$?.??" : `$${cpm.toFixed(2)}`}
+              {credits >= 100000 ? "$?.??" : `$${cpm.toFixed(3)}`}
             </p>
           </div>
           <div>
-            <p className="text-sm">Discount Applied</p>
+            <p className="text-sm">Volume Discount Benefit</p>
             <p className="text-2xl font-bold">
-              {credits >= 100000 ? "?" : discount}%
+              {credits >= 100000 ? "?" : 
+               credits <= 25000 ? "None Applied" : 
+               "Graduated Pricing Applied"}
             </p>
           </div>
         </div>
