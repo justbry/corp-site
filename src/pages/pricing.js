@@ -130,6 +130,9 @@ function PricingSlider() {
     );
   };
 
+  // Calculate percentage for gradient
+  const percentage = ((credits - 12500) / (150000 - 12500)) * 100;
+
   return (
     <div className="w-full max-w-3xl mx-auto px-24px py-32px bg-white rounded-lg shadow-lg">
       <div className="space-y-24px">
@@ -137,15 +140,24 @@ function PricingSlider() {
           How many Relay Hawk Credits would you like to purchase?
         </h3>
         
-        <input
-          type="range"
-          min="12500"
-          max="150000"
-          step="12500"
-          value={credits}
-          onChange={(e) => setCredits(Number(e.target.value))}
-          className="w-full h-2 bg-rh-blue-200 rounded-lg appearance-none cursor-pointer"
-        />
+        <div className="relative">
+          <input
+            type="range"
+            min="12500"
+            max="150000"
+            step="12500"
+            value={credits}
+            onChange={(e) => setCredits(Number(e.target.value))}
+            className="w-full h-2 rounded-lg appearance-none cursor-pointer relative z-10 bg-none"
+            style={{
+              background: `linear-gradient(to right, 
+                #71B5F4 0%, 
+                #04122F ${percentage}%, 
+                #CFD9E3 ${percentage}%, 
+                #CFD9E3 100%)`
+            }}
+          />
+        </div>
         
         <div className="grid grid-cols-2 gap-16px text-rh-blue-900">
           <div>
