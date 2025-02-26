@@ -206,29 +206,35 @@ function PricingSlider() {
     return Math.min(Math.max(roundedCredits, minCredits), maxCredits);
   };
 
-  const handleMouseDown = (e) => {
+  const handleStart = (e) => {
     setIsDragging(true);
-    const newCredits = calculateCreditsFromPosition(e.clientX);
+    const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    const newCredits = calculateCreditsFromPosition(clientX);
     setCredits(newCredits);
   };
 
-  const handleMouseMove = (e) => {
+  const handleMove = (e) => {
     if (!isDragging) return;
-    const newCredits = calculateCreditsFromPosition(e.clientX);
+    const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    const newCredits = calculateCreditsFromPosition(clientX);
     setCredits(newCredits);
   };
 
-  const handleMouseUp = () => {
+  const handleEnd = () => {
     setIsDragging(false);
   };
 
   React.useEffect(() => {
     if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
+      window.addEventListener('mousemove', handleMove);
+      window.addEventListener('mouseup', handleEnd);
+      window.addEventListener('touchmove', handleMove);
+      window.addEventListener('touchend', handleEnd);
       return () => {
-        window.removeEventListener('mousemove', handleMouseMove);
-        window.removeEventListener('mouseup', handleMouseUp);
+        window.removeEventListener('mousemove', handleMove);
+        window.removeEventListener('mouseup', handleEnd);
+        window.removeEventListener('touchmove', handleMove);
+        window.removeEventListener('touchend', handleEnd);
       };
     }
   }, [isDragging]);
@@ -268,7 +274,8 @@ function PricingSlider() {
           <div 
             ref={sliderRef}
             className="relative w-full h-2 rounded-lg cursor-pointer bg-rh-neutral-300"
-            onMouseDown={handleMouseDown}
+            onMouseDown={handleStart}
+            onTouchStart={handleStart}
           >
             {/* Progress bar */}
             <div 
@@ -278,11 +285,13 @@ function PricingSlider() {
 
             {/* Custom thumb */}
             <div 
-              className="absolute top-1/2 -translate-y-1/2 z-30 cursor-grab active:cursor-grabbing"
+              className="absolute top-1/2 -translate-y-1/2 z-30 cursor-grab active:cursor-grabbing touch-none"
               style={{ 
                 left: `${percentage}%`,
                 transform: 'translate(-50%, -50%)'
               }}
+              onMouseDown={handleStart}
+              onTouchStart={handleStart}
             >
               <div className="w-12 h-12 rounded-full bg-rh-blue-900 flex items-center justify-center gap-1">
                 <svg className="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none">
