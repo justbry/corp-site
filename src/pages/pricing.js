@@ -136,13 +136,17 @@ function PricingSlider() {
       price = credits * 0.40;
       discountPercent = 0;
     } else if (credits <= 50000) {
-      price = credits * 0.36;
+      const basePrice = 25000 * 0.40;
+      const extraCredits = credits - 25000;
+      const extraPrice = extraCredits * 0.36;
+      price = basePrice + extraPrice;
       discountPercent = 10;
     } else {
-      const basePrice = 50000 * 0.36;
+      const basePrice = 25000 * 0.40;
+      const secondTierPrice = 25000 * 0.36;
       const extraCredits = credits - 50000;
-      const extraPrice = extraCredits * 0.32;
-      price = basePrice + extraPrice;
+      const extraPrice = extraCredits * 0.28;
+      price = basePrice + secondTierPrice + extraPrice;
       discountPercent = 20;
     }
 
