@@ -52,22 +52,22 @@ export default function PostPage({ content, matterData }) {
 
     function TOC(){
         return (
-            <div className=" flex flex-col sticky top-[70px] gap-32px">
-                <div className="list-none m-0 p-0 text-base text-gray-700 flex flex-col gap-4 leading-6">
+            <div className="flex flex-col sticky top-[100px] max-h-[calc(100vh-120px)] overflow-y-auto">
+                <div className="list-none m-0 p-0 text-sm text-gray-700 flex flex-col gap-3 leading-5">
                     {toc.map(item => {
                         const link = "#" + item.id;
                         if (item.level === 1) {
                             return (
                                 <div className="ml-0">
-                                    <a href={link} className="text-rh-neutral-900 hover:bg-rh-blue-100 ">
+                                    <a href={link} className="text-rh-neutral-900 hover:bg-rh-blue-100 block whitespace-nowrap py-1">
                                         {item.title}
                                     </a>
                                 </div>
                             );
                         } else if (item.level === 2) {
                             return (
-                                <div className="ml-4">
-                                    <a href={link} className="text-blue-600 hover:bg-blue-100">
+                                <div className="ml-2">
+                                    <a href={link} className="text-blue-600 hover:bg-blue-100 block whitespace-nowrap py-1">
                                         {item.title}
                                     </a>
                                 </div>
@@ -103,14 +103,12 @@ export default function PostPage({ content, matterData }) {
                     sx={{
                         display: 'grid',
                         gridTemplateAreas: isDesktop ? "toc body" : "body toc",
-                        gridTemplateColumns: isDesktop ? "1fr 2fr" : "1fr",
+                        gridTemplateColumns: isDesktop ? "1.4fr 1.6fr" : "1fr",
                         paddingTop: '24px',
                         columnGap: '32px',
                     }}
                 >
-                    {/*<div className="post font-sans text-base text-gray-700 leading-8">*/}
-                        <RenderMarkdown content={content} />
-                    {/*</div>*/}
+                    <RenderMarkdown content={content} />
                     {/* TOC MUST be run AFTER RenderMarkdown or else the TOC will be empty*/}
                     { isDesktop ?
                     <Box sx={{ order: -1 }}>
