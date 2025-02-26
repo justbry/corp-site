@@ -199,7 +199,7 @@ function PricingSlider() {
           onClick={handleDemoClick}
           className={buttonStyle}
         >
-          Book a Demo
+          Book a Meeting With the Founder
         </button>
       );
     }
@@ -255,7 +255,7 @@ function PricingSlider() {
             <p className="text-2xl font-bold">{credits.toLocaleString()}</p>
           </div>
           <div>
-            <p className="text-sm">AI Voice Agent Minutes</p>
+            <p className="text-sm">Standard AI Voice Agent Minutes</p>
             <p className="text-2xl font-bold">{credits.toLocaleString()}</p>
           </div>
           <div>
@@ -277,7 +277,15 @@ function PricingSlider() {
             {credits >= 100000 ? "Let's Chat" : `$${finalPrice.toLocaleString()}`}
           </p>
           {getCtaButton()}
-          <p className="mt-8px text-sm text-rh-neutral-700">📌 Credits Never Expire</p>
+          <p className={`mt-8px text-sm text-rh-neutral-700 ${credits >= 100000 ? 'invisible' : 'visible'}`}>
+            Not ready to buy?{' '}
+            <a 
+              href="https://meetings.hubspot.com/justin-massey/demo-15-minute"
+              className="text-rh-blue-900 hover:text-rh-blue-700 underline"
+            >
+              Book a demo
+            </a>
+          </p>
         </div>
       </div>
     </div>
@@ -286,7 +294,7 @@ function PricingSlider() {
 
 export default function Page() {
   const pageTitle = "Pricing | Relay Hawk";
-  const description = "Powerful AI Voice Agents with flexible pricing that scales with you.";
+  const description = "Programmable AI Voice Agents with flexible pricing that scales with you.";
   const url = "https://www.relayhawk.com/pricing";
   const imageURL = "https://www.relayhawk.com/images/pricing.png";
 
@@ -305,10 +313,11 @@ export default function Page() {
         <div className="bg-white py-64px">
           <div className="mx-auto max-w-7xl px-24px text-center">
             <h1 className="mb-16px text-4xl font-bold tracking-tight text-rh-blue-900 sm:text-5xl">
-              Powerful AI Voice Agents, Flexible Pricing That Scales With You
+              Programmable AI Voice Agents,<br />
+              Pricing That Scales With You
             </h1>
             <p className="text-xl text-rh-neutral-700">
-              No hidden fees—only pay for the Relay Hawk Credits you use.
+              Your Credits Never Expire—Use Them When You Need Them
             </p>
           </div>
         </div>
