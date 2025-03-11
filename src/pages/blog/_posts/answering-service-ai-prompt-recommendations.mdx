@@ -1,0 +1,66 @@
+---
+title: Writing Better AI Prompts for Answering Services  
+description: AI can help answering services streamline operations—but only if you ask the right way. Learn how to format prompts, ask clarifying questions, and provide examples to get the best AI-generated responses for your business.  
+author: Justin Massey  
+publishDate: Mar 11, 2025  
+image: ai-prompts-answering-services.png  
+url: /blog/ai-prompts-for-answering-services  
+leadMagnet:  
+  text: "Want to optimize AI for your answering service?"  
+  buttonText: "Book a Meeting"  
+  link: "https://meetings.hubspot.com/justin-massey/relay-hawk-intro"  
+---
+
+Have you ever felt frustrated when an AI doesn't deliver exactly what you asked for? The problem might be in the way you're asking. Writing effective prompts for AI doesn't need to be complicated, and doing it well can drastically improve your results. Here are three easy tips to help you communicate clearly and get exactly what you're looking for.
+
+# 1. Format Your Prompt Clearly
+
+AI loves structure. Clearly formatting your prompt ensures the AI knows exactly how to respond. Here’s a simple formula:
+
+* **Role:** Tell the AI who to be.  
+* **Task:** Clearly state what you want.  
+* **Context:** Add relevant details to clarify your request.  
+* **Example:** Provide examples so the LLM knows how to format the response.  
+* **Tone:** Specify the desired style (optional)
+
+**Example**
+
+````
+# Role
+You are a SQL expert specializing in MSSQL queries.
+
+# Task
+Help troubleshoot an SQL script that searches for a person in a database by first and last name. The query should return their company and customer level (Platinum, Gold, Silver, or not a customer), but it's only returning the company name.
+
+You should analyze the query, identify the potential issue, and walk me through the steps to resolve the isue. You do not have to solve this all in one response. You can ask me clarifying questions along the way to help you understand my database structure. 
+
+# Context
+I do not know the exact database schema, but I have a previous SQL query that retrieves user details from another table. The current query joins the `people` and `companies` tables but does not pull the customer level correctly. I need help identifying the issue and modifying the query to include the correct data.
+
+## Current Query
+```
+SELECT p.first_name, p.last_name, c.name AS company, 
+       COALESCE(c.customer_level, 'Not a Customer') AS customer_status
+FROM people p
+LEFT JOIN companies c ON p.company_id = c.id
+WHERE p.first_name = 'John' AND p.last_name = 'Doe';
+===
+```
+````
+
+# 2. Ask the AI to Clarify
+
+Don't hesitate to instruct the AI to ask clarifying questions if your request might be unclear. This helps avoid confusion and ensures the AI fully understands your intent.
+
+**Example:**
+
+* **What clarifying questions do you have before you complete your task?**
+
+# 3. Provide Examples
+
+Giving examples helps the AI understand exactly what you're looking for. It sets clear expectations and makes responses more accurate.
+
+**Examples:**
+
+* This is a previous blog post I wrote. Use similar style, formatting, length, and word choice. [https://www.relayhawk.com/blog/disclosing-security-vulnerabilities-to-answering-service-vendors](https://www.relayhawk.com/blog/disclosing-security-vulnerabilities-to-answering-service-vendors)  
+* Format the phone numbers like this “+1-212-111-2222”
