@@ -155,7 +155,7 @@ function Event({webinarName, hsFormId, vimeoUrl, isFutureEvent, eventDate, child
                                 {formSubmitted ? ( // Conditional rendering based on form submission
                                     <div className="text-justify">
                                         <h2 className="mb-4 text-2xl font-bold text-white">Thank you for registering!</h2>
-                                        <p className="mb-4 text-white">You will receive an email with a calendar invite. If you like to have a 1-on-1 conversation about security with Relay Hawk's founder, click the button below.</p>
+                                        <p className="mb-4 text-white">You will receive an email with a calendar invite. If you would like to have a 1-on-1 conversation about adopting AI or improving your cybersecurity with Relay Hawk's founder, click the button below.</p>
                                         <a 
                                             href="https://meetings.hubspot.com/justin-massey" // Link to book a meeting
                                             className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
