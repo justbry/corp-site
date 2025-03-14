@@ -8,7 +8,7 @@ export default function Page({}) {
     const url = "https://www.relayhawk.com/webinars/simple-ways-for-answering-services-to-improve-ai-responses"
     // const vimeoUrl = "https://vimeo.com/1024118464"
     const hsFormId = "WebinarSimpleWaysForAnsweringServicesToImproveAIResponses"
-    const imageURL = "https://www.relayhawk.com/images/simple-ways-for-answering-services-to-improve-ai-responses.png"
+    const imageURL = "https://www.relayhawk.com/images/webinar-simple-ways-for-answering-services-to-improve-ai-responses.png"
     return (
         <Webinar
             webinarName={webinarName}
