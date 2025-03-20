@@ -10,7 +10,7 @@ import BaseLayout from "@/components/BaseLayout";
 import Hero from "@/components/Hero"
 import CallToAction from "@/components/CallToAction";
 import ValueProps from "@/components/ValueProps";
-
+import Link from 'next/link';
 
 function CTAs() {
     return (
@@ -25,6 +25,18 @@ function CTAs() {
     )
 }
 
+// You could create a separate component file for this if you prefer
+const AnnouncementBanner = ({ text, linkHref, linkText }) => (
+  <div className="bg-rh-blue-900 text-white py-2 px-4 text-center">
+    {text}
+    {linkHref && (
+      <Link href={linkHref} className="ml-2 font-bold underline hover:text-blue-200">
+        {linkText || "Learn more"}
+      </Link>
+    )}
+  </div>
+);
+
 export default function Home() {
     const title = "Securing Your Real-Time Communication Systems"
     const url = "https://www.relayhawk.com/"
@@ -32,7 +44,20 @@ export default function Home() {
     const image = "https://www.relayhawk.com/images/rtc.png"
 
     return (
-        <BaseLayout url={url} description={description} title={title} image={image} isLandingPage={false}>
+        <BaseLayout
+            title={title}
+            description={description}
+            url={url}
+            image={image}
+            isLandingPage={true}
+            banner={
+                <AnnouncementBanner 
+                    text="Looking for Relay Hawk's AI agents built for answering services?"
+                    linkHref="/ai/answering-services"
+                    linkText="Click here"
+                />
+            }
+        >
             <Hero />
             <CallToAction />
             <ValueProps />
@@ -116,7 +141,7 @@ export default function Home() {
 //                   </Box>
 //                   <Box>
 //                       <Typography variant="h1" >Built by an industry insider</Typography>
-//                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the call center industry, Relay Hawk’s founder understands your unique needs</Typography>
+//                       <Typography variant="h2" sx={{ paddingTop:"2rem", paddingBottom: "2rem" }} >With firsthand experience in the call center industry, Relay Hawk's founder understands your unique needs</Typography>
 //                       <CTAs />
 //                   </Box>
 //               </div>
