@@ -4,7 +4,15 @@ import * as React from 'react';
 import MetaCards from "@/components/meta-cards";
 import Head from 'next/head'
 
-export default function BaseLayout({ title, description, url, image, children, isLandingPage = false }) {
+export default function BaseLayout({ 
+    title, 
+    description, 
+    url, 
+    image, 
+    children, 
+    isLandingPage = false,
+    banner = null
+}) {
     return (
         <>
          <Head>
@@ -19,7 +27,8 @@ export default function BaseLayout({ title, description, url, image, children, i
                  image={image}
              />
          </Head>
-        <div className=" flex flex-col w-full h-full">
+        <div className="flex flex-col w-full h-full">
+            {banner}
             <NavBar isLandingPage={isLandingPage} />
             <div className="grow">
                 {children}

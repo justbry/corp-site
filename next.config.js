@@ -75,11 +75,10 @@ module.exports = {
         source: '/gltsa',
         destination: '/events/gltsa-2023',
         permanent: false,
-      }
-      ,
+      },
       {
         source: '/ai',
-        destination: '/courses/learn-to-use-openai-and-apis-for-call-centers',
+        destination: '/ai/answering-services',
         permanent: false,
       }
     ]
