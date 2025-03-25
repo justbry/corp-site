@@ -4,11 +4,11 @@ import * as React from "react";
 export default function Page({}) {
     const webinarName = "Simple Ways for Answering Services to Improve AI Responses"
     const pageTitle = webinarName
-    const description = `Join us to learn how to improve your AI responses.`
+    const description = `Learn how to improve your AI responses with Relay Hawk's on-demand webinar.`
     const url = "https://www.relayhawk.com/webinars/simple-ways-for-answering-services-to-improve-ai-responses"
-    // const vimeoUrl = "https://vimeo.com/1024118464"
+    const vimeoUrl = "https://vimeo.com/1069197743"
     const hsFormId = "WebinarSimpleWaysForAnsweringServicesToImproveAIResponses"
-    const imageURL = "https://www.relayhawk.com/images/webinar-simple-ways-for-answering-services-to-improve-ai-responses.png"
+    const imageURL = "https://www.relayhawk.com/images/webinar-simple-ways-for-answering-services-to-improve-ai-responses-on-demand.png"
     return (
         <Webinar
             webinarName={webinarName}
@@ -17,8 +17,8 @@ export default function Page({}) {
             url={url}
             imageURL={imageURL}
             hsFormId={hsFormId}
-            isFutureEvent={true}
-            // vimeoUrl={vimeoUrl}
+            isFutureEvent={false}
+            vimeoUrl={vimeoUrl}
         >
             <span className="mb-16px block text-base font-semibold text-rh-blue-900 sm:text-lg md:text-xl">
                 Webinar
@@ -27,7 +27,7 @@ export default function Page({}) {
                 Simple Ways for Answering Services to Improve AI Responses
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
-                March 20, 2025, at 2pm ET
+                On-Demand
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Do you feel your ChatGPT responses could be more accurate or effective?
