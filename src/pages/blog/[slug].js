@@ -101,18 +101,38 @@ export default function PostPage({ content, matterData }) {
     function RenderMarkdown(props) {
         return(
             <div className="render-markdown-div prose prose-xl lg:prose-base pt-8px">
-            <ReactMarkdown
-                children={props.content}
-                components={{
-                    h1: addToTOC,
-                    h2: addToTOC,
-                    img: renderImage,
-                    // p: (props) => <Typography.Paragraph {...props} />,
-                    // ul: (props) => <Typography.UnorderedList {...props} />,
-                    // ol: (props) => <Typography.OrderedList {...props} />,
-                    // li: (props) => <Typography.ListItem {...props} />,
-                }}
-            />
+                <ReactMarkdown
+                    children={props.content}
+                    components={{
+                        h1: addToTOC,
+                        h2: addToTOC,
+                        img: renderImage,
+                        // Fix the nested pre issue and add autowrap support
+                        code: ({ node, inline, className, children, ...props }) => {
+                            // Check if this has the autowrap class
+                            const shouldWrap = className?.includes('autowrap');
+                            
+                            if (!inline) {
+                                // For code blocks - directly return the pre+code combination
+                                // without allowing ReactMarkdown to wrap it in another pre
+                                return (
+                                    <pre className={shouldWrap ? 'whitespace-pre-wrap' : undefined}>
+                                        <code className={className} {...props}>{children}</code>
+                                    </pre>
+                                );
+                            }
+                            
+                            // For inline code
+                            return <code className={className} {...props}>{children}</code>;
+                        },
+                        // Override the pre component to prevent nesting
+                        pre: ({ children }) => {
+                            // Just return the children directly, since our code component
+                            // already handles the pre element
+                            return <>{children}</>;
+                        }
+                    }}
+                />
             </div>
         )
     }
