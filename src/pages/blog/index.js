@@ -8,6 +8,25 @@ import BlogCard from "@/pages/blog/components/BlogCard";
 export default function Home() {
     const posts = [
         {
+            id: 11,
+            title: 'Writing Better AI Prompts for Answering Services',
+            href: '/blog/answering-service-ai-prompt-recommendations',
+            description:
+                'Learn how to write better AI prompts for your answering service.',
+            imageUrl:
+                '/blog/ai-prompts-answering-services.png',
+            date: 'Mar 11, 2025',
+            datetime: '2025-03-11',
+            category: { },
+            author: {
+                name: 'Justin Massey',
+                role: 'Founder',
+                href: '#',
+                imageUrl:
+                    '/images/justinmassey.jpg',
+            },
+        },
+        {
             id: 10,
             title: 'Are Your Twilio Serverless Functions Public? How to Find Out and Lock Them Down',
             href: '/blog/twilio-security',
