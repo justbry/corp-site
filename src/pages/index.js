@@ -49,7 +49,7 @@ export default function Home() {
             description={description}
             url={url}
             image={image}
-            isLandingPage={true}
+            isLandingPage={false}
             banner={
                 <AnnouncementBanner 
                     text="Looking for Relay Hawk's AI agents built for answering services?"
