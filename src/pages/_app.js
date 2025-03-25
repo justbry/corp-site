@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import {GoogleTagManager} from "@next/third-parties/google";
 import { sendGTMEvent } from '@next/third-parties/google'
 import * as React from "react";
-
+import { SnackbarProvider } from 'notistack';
 
 const theme = createTheme({
   palette: {
@@ -127,7 +127,16 @@ export default function App({ Component, pageProps }) {
         {/*/>*/}
 
         <ThemeProvider theme={theme}>
-          <Component {...pageProps} />
+          <SnackbarProvider 
+            maxSnack={3} 
+            autoHideDuration={3000}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'right',
+            }}
+          >
+            <Component {...pageProps} />
+          </SnackbarProvider>
         </ThemeProvider>
       </>
   )
