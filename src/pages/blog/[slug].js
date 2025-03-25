@@ -8,6 +8,7 @@ import styles from "@/styles/Blog.module.css";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import {Facebook, LinkedIn, Twitter} from "@mui/icons-material";
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import * as React from "react";
 import { useRouter } from 'next/router'
 import Image from "next/image";
@@ -116,9 +117,20 @@ export default function PostPage({ content, matterData }) {
                                 // For code blocks - directly return the pre+code combination
                                 // without allowing ReactMarkdown to wrap it in another pre
                                 return (
-                                    <pre className={shouldWrap ? 'whitespace-pre-wrap' : undefined}>
-                                        <code className={className} {...props}>{children}</code>
-                                    </pre>
+                                    <div className="relative">
+                                        <pre className={shouldWrap ? 'whitespace-pre-wrap' : undefined}>
+                                            <code className={className} {...props}>{children}</code>
+                                        </pre>
+                                        <button 
+                                            className="absolute top-2 right-2 p-1 bg-gray-700 rounded-md text-white opacity-70 hover:opacity-100 transition-opacity"
+                                            onClick={() => {
+                                                navigator.clipboard.writeText(children);
+                                            }}
+                                            title="Copy to clipboard"
+                                        >
+                                            <ContentCopyIcon fontSize="small" />
+                                        </button>
+                                    </div>
                                 );
                             }
                             
