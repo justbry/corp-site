@@ -14,6 +14,7 @@ import { useRouter } from 'next/router'
 import Image from "next/image";
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Transition } from '@headlessui/react'
+import { useSnackbar } from 'notistack';
 
 const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 
@@ -100,6 +101,8 @@ export default function PostPage({ content, matterData }) {
     }
 
     function RenderMarkdown(props) {
+        const { enqueueSnackbar } = useSnackbar();
+        
         return(
             <div className="render-markdown-div prose prose-xl lg:prose-base pt-8px">
                 <ReactMarkdown
@@ -125,6 +128,9 @@ export default function PostPage({ content, matterData }) {
                                             className="absolute top-2 right-2 p-1 bg-gray-700 rounded-md text-white opacity-70 hover:opacity-100 transition-opacity"
                                             onClick={() => {
                                                 navigator.clipboard.writeText(children);
+                                                enqueueSnackbar('Code copied to clipboard!', { 
+                                                    variant: 'success',
+                                                });
                                             }}
                                             title="Copy to clipboard"
                                         >
