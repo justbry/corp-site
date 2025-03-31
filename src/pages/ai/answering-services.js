@@ -65,13 +65,13 @@ function LeftColumn() {
             </h1>
             <span className="mb-32px block text-base font-semibold text-rh-blue-900 sm:text-md md:text-lg">
             {/* Automate Routine Calls, So Humans Handle the Rest */}
-            AI Agents Built for Answering Services
+            AI Agents Built for Call Centers
             </span>
             <p className="mb-16px text-base text-rh-blue-900">
             Do you want to stay competitive, keep clients from switching to AI-powered competitors, and handle call surges without overstaffing? Our AI agents help you scale efficiently.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
-            They answer calls instantly, automate data collection, and integrate with Amtelco, Startel, and other tools, so your team can use existing workflows.
+            They answer calls instantly, automate data collection, and integrate with your existing CCaaS platform, CRMs, and other tools, so your team can use existing workflows.
             </p>
             <p className="mb-16px text-base text-rh-blue-900">
             Your AI agent can be set up in under 15 minutes. It can handle more calls, reduce operational strain, integrate with your customer's systems, and enhance the caller experience. Request early access to get started.
@@ -119,9 +119,9 @@ function RightColumn({hsFormId}) {
 }
 
 export default function Page({}) {
-    const pageTitle = "AI Agents Built for Answering Services"
-    const description = `Request early access to AI agents built for answering services.`
-    const url = "https://www.relayhawk.com/ai"
+    const pageTitle = "AI Agents Built for Call Centers"
+    const description = `Request early access to AI agents built for call centers.`
+    const url = "https://www.relayhawk.com/ai/answering-services"
     const hsFormId = "AIAnsweringServices"
     const imageURL = "https://www.relayhawk.com/images/ai-agents-for-answering-services.png"
     return (
