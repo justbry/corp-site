@@ -41,6 +41,7 @@ export default function ContentGateForm({
     showTermsOfService = false,
     actionText = "registering",
     collectMobile = false,
+    showBookMeeting = true,
     onSubmitAction = {
         type: 'default',
         config: {}
@@ -53,10 +54,18 @@ export default function ContentGateForm({
         try {
             sendGTMEvent({ event: 'generate_lead' });
 
+            // Store submission in localStorage
             localStorage.setItem(hsFormId, 'true');
             
-            const handleSubmit = (values) => {
-                
+            // Set form as submitted in state
+            setFormSubmitted(true);
+            
+            // This ensures the HubSpot form submission can be processed
+            // HubSpot typically looks for a form with a specific ID and submits the data
+            // We need to wait for HubSpot's submission to complete before redirecting
+            
+            // Prepare redirect function that will be called after form submission
+            const redirectAfterSubmission = () => {
                 if (onSubmitAction?.type === 'typeform') {
                     const typeformUrl = buildTypeformUrl(onSubmitAction.config, values);
                     
@@ -71,10 +80,25 @@ export default function ContentGateForm({
                     } else {
                         window.location.href = typeformUrl;
                     }
+                } else if (onSubmitAction?.type === 'redirect') {
+                    const redirectUrl = onSubmitAction.config.url;
+                    
+                    if (onSubmitAction.config.openInNewTab) {
+                        const newWindow = window.open(redirectUrl, '_blank');
+                        if (!newWindow) {
+                            window.location.href = redirectUrl;
+                        }
+                    } else {
+                        window.location.href = redirectUrl;
+                    }
                 }
             };
             
-            handleSubmit(values);
+            // We need to give HubSpot time to process the form submission
+            // Wait a short delay to ensure the form data is sent to HubSpot
+            setTimeout(() => {
+                redirectAfterSubmission();
+            }, 1500);
             
         } catch (error) {
             console.error('Error submitting form:', error);
@@ -120,15 +144,19 @@ export default function ContentGateForm({
                     <p className="mb-4 text-white">
                         {onFormSubmittedText} 
                     </p>
-                    <p className="mb-4 text-white">
-                        If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
-                    </p>
-                    <a 
-                        href="https://meetings.hubspot.com/justin-massey"
-                        className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
-                    >
-                        Book a meeting with the founder
-                    </a>
+                    {showBookMeeting && (
+                        <>
+                            <p className="mb-4 text-white">
+                                If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
+                            </p>
+                            <a 
+                                href="https://meetings.hubspot.com/justin-massey"
+                                className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
+                            >
+                                Book a meeting with the founder
+                            </a>
+                        </>
+                    )}
                 </div>
             ) : (
                 <>
