@@ -52,8 +52,8 @@ export default function Home() {
             isLandingPage={false}
             banner={
                 <AnnouncementBanner 
-                    text="Looking for Relay Hawk's AI agents built for answering services?"
-                    linkHref="/ai/answering-services"
+                    text="Looking for Relay Hawk's AI agents built for call centers and BPOs?"
+                    linkHref="/ai/call-centers"
                     linkText="Click here"
                 />
             }
