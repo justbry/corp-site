@@ -30,7 +30,7 @@ function LargeNavBar(){
     return (
         <div className="hidden lg:flex lg:items-center lg:justify-end lg:w-full">
             <Popover.Group className="flex items-center text-base ">
-                <Popover className="relative">
+                {/* <Popover className="relative">
                     <Popover.Button className="flex items-center gap-x-1  text-rh-blue-500 mr-4">
                         Product
                         <ChevronDownIcon className="h-5 w-5 flex-none text-rh-blue-500" aria-hidden="true" />
@@ -79,16 +79,16 @@ function LargeNavBar(){
                             </div>
                         </Popover.Panel>
                     </Transition>
-                </Popover>
+                </Popover> */}
                 {/*<a href="/" className="hover:underline mr-4 text-rh-blue-500">Home</a>*/}
                 <a href="/blog" className="hover:underline mr-4 text-rh-blue-500">Blog</a>
                 <a href="https://app.relayhawk.com/login" className="hover:underline text-rh-blue-500">Sign In</a>
             </Popover.Group>
-            <div className="pl-8">
+            {/* <div className="pl-8">
                 <Button variant="contained" href={"https://app.relayhawk.com/signup"}>
                     Sign Up
                 </Button>
-            </div>
+            </div> */}
         </div>
     )
 }

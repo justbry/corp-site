@@ -9,21 +9,21 @@ export default function Hero() {
   return (
     <Container className="pb-16 pt-20 text-center lg:pt-32">
       <h1 className="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-5xl">
-        Security for communication companies
+        Keep Clients from Switching to AI-Powered Competitors
       </h1>
       <p className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">
-        Uncover risks in your WebRTC, secure messaging, AI bots, and VoIP stack.
+        Offer your customers AI agents that integrate with your existing systems and seamlessly hand off calls to your human agents when needed.
       </p>
       <div className="mt-10 flex justify-center gap-x-6">
         <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">Meet with the founder</Button>
         <Button
-          href="/secure-your-business"
+          href="/ai/call-centers"
           variant="outline"
         >
           <span>Request more information</span>
         </Button>
       </div>
-      <div className="mt-36 lg:mt-44">
+      <div className="mt-36 lg:mt-32">
         <p className="font-display text-base text-slate-900">
           Companies that trust Relay Hawk
         </p>
@@ -36,12 +36,12 @@ export default function Hero() {
             [
               { name: 'Ambs Call Center', logo: "/images/customers/ambs.svg" },
               { name: 'Always Answer', logo: "/images/customers/alwaysanswer.webp" },
-              { name: 'Call Center USA', logo: "/images/customers/callcenterusa.png" },
+              { name: 'Speed E\'z', logo: "/images/customers/speed-ez.webp" },
             ],
             [
-              { name: 'Advantage TeleMessaging', logo: "/images/customers/atm.png" },
-              { name: 'ASuperior Call Center', logo: "/images/customers/ascc.webp" },
-              { name: 'MedConnectUSA', logo: "/images/customers/medconnect.png" },
+              // { name: 'Advantage TeleMessaging', logo: "/images/customers/atm.png" },
+              // { name: 'ASuperior Call Center', logo: "/images/customers/ascc.webp" },
+              // { name: 'MedConnectUSA', logo: "/images/customers/medconnect.png" },
             ],
           ].map((group, groupIndex) => (
             <li key={groupIndex}>

@@ -72,22 +72,21 @@ function RightColumn({hsFormId}) {
     return (
         <div>
             <ContentGateForm
-                title="Request a demo"
+                title="Request more information"
                 hsFormId={hsFormId}
                 onSubmitAction={{
-                    type: 'redirect',
+                    type: 'display_text',
                     config: {
-                        url: 'https://meetings.hubspot.com/justin-massey/ai-demo',
-                        openInNewTab: true
+                        text: 'Thank you for your interest! We will contact you with more information about our AI agents for call centers.'
                     }
                 }}
                 submitButtonText={
                     <>
-                        Request a demo
+                        Request more information
                     </>
                 }
                 onFormSubmittedText="A new tab will open with a calendar booking link."
-                actionText="requesting a demo"
+                actionText="requesting more information"
                 showPrivacyPolicy={true}
                 showTermsOfService={false}
                 collectMobile={true}
