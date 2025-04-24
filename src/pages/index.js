@@ -11,6 +11,8 @@ import Hero from "@/components/Hero"
 import CallToAction from "@/components/CallToAction";
 import ValueProps from "@/components/ValueProps";
 import Link from 'next/link';
+import FeatureGrid from '@/components/FeatureGrid';
+import FAQ from "@/components/FAQ";
 
 function CTAs() {
     return (
@@ -25,6 +27,37 @@ function CTAs() {
     )
 }
 
+const faqs = [
+    {
+        question: "How long will it take me to implement an AI agent?",
+        answer: "In under 15 minutes, you can configure your new AI agent and route live calls to it.",
+    },
+    {
+        question: "Do I need to be experienced with AI to implement your AI agent?",
+        answer: "No, you do not need to be experienced with AI to implement our AI agent. You can start with a pre-configured AI agent, and then customize it to your needs."
+    },
+    {
+        question: "How does the pricing work?",
+        answer: "Relay Hawk's pricing is usage based (per minute).",
+    },
+    {
+        question: "Can I integrate this with my existing CCaaS platform or other tech stack?",
+        answer: "Yes, we include integrations with popular platforms and we make it easy to integrate with your existing systems.",
+    },
+    {
+        question: "What other integrations, APIs, and tools can the AI agent use?",
+        answer: "The AI agent can use any API or tool you have access to. We will work with you to integrate the AI agent with your existing systems and your customer's systems.",
+    },
+    {
+        question: "Does the AI agent support multiple languages?",
+        answer: "Yes! The AI agent supports multiple languages, including English, Spanish, and French, with the ability to expand to additional languages as needed. This allows you to write the AI agent's instructions in English, and have it handle calls in other languages."
+    },
+    {
+        question: "Can I bring my own carrier?",
+        answer: "Yes, you can bring your own carrier. We support inbound and outbound routing via SIP.",
+    },
+];
+
 // You could create a separate component file for this if you prefer
 const AnnouncementBanner = ({ text, linkHref, linkText }) => (
   <div className="bg-rh-blue-900 text-white py-2 px-4 text-center">
@@ -38,10 +71,10 @@ const AnnouncementBanner = ({ text, linkHref, linkText }) => (
 );
 
 export default function Home() {
-    const title = "Securing Your Real-Time Communication Systems"
+    const title = "AI Agents Built for Call Centers and BPOs"
     const url = "https://www.relayhawk.com/"
-    const description = "Relay Hawk is trusted by call centers and messaging platforms."
-    const image = "https://www.relayhawk.com/images/rtc.png"
+    const description = "Keep Clients from Switching to AI-Powered Competitors. Offer your customers AI agents that integrate with your existing systems and seamlessly hand off calls to your human agents when needed."
+    const image = "https://www.relayhawk.com/images/ai-agents-for-call-centers-and-bpos.png"
 
     return (
         <BaseLayout
@@ -50,17 +83,50 @@ export default function Home() {
             url={url}
             image={image}
             isLandingPage={false}
-            banner={
-                <AnnouncementBanner 
-                    text="Looking for Relay Hawk's AI agents built for call centers and BPOs?"
-                    linkHref="/ai/call-centers"
-                    linkText="Click here"
-                />
-            }
+            // banner={
+            //     <AnnouncementBanner 
+            //         text="Looking for Relay Hawk's AI agents built for call centers and BPOs?"
+            //         linkHref="/ai/call-centers"
+            //         linkText="Click here"
+            //     />
+            // }
         >
             <Hero />
-            <CallToAction />
-            <ValueProps />
+            {/* <CallToAction /> */}
+            {/* <ValueProps /> */}
+            <FeatureGrid 
+          sectionTitle="How It Works"
+          title="AI Voice Agents for Modern Call Centers"
+          description="Our AI agents integrate seamlessly with your existing CCaaS platform to handle routine calls, collect data, and improve operational efficiency."
+          features={[
+            {
+              number: '1',
+              name: 'Intelligent Call Handling',
+              description: 'Bring your own carrier and route inbound calls from various sources, including Local (10DLC), Toll-Free, SIP, and WebRTC, directly to your AI agent for instant handling.'
+            },
+            {
+              number: '2',
+              name: 'CCaaS Platform Integration',
+              description: 'Seamlessly integrate with your existing call center software, CRMs, and ticketing systems to maintain workflow continuity and enhance data collection.'
+            },
+            {
+              number: '3',
+              name: 'Dynamic Agent Escalation',
+              description: 'When necessary, calls are transferred to human agents with complete context preservation, ensuring a smooth transition and a great caller experience.'
+            },
+            {
+              number: '4',
+              name: 'Comprehensive Reporting',
+              description: 'Access detailed analytics on call volume, resolution rates, and common inquiries to continuously optimize your call center operations and AI agent improvements.'
+            },
+          ]}
+        />
+        <FAQ 
+            title="Frequently Asked Questions" 
+            faqs={faqs}
+            className="mt-32px"
+            // variant="dark"
+        />
         </BaseLayout>
     )
 }

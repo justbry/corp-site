@@ -91,6 +91,10 @@ export default function ContentGateForm({
                     } else {
                         window.location.href = redirectUrl;
                     }
+                } else if (onSubmitAction?.type === 'display_text') {
+                    // For display_text, we don't redirect - just keep the form in submitted state
+                    // The text message is shown in the formSubmitted state UI
+                    return;
                 }
             };
             
@@ -142,7 +146,9 @@ export default function ContentGateForm({
                 <div className="text-justify">
                     <h2 className="mb-4 text-2xl font-bold text-white">Thank you!</h2>
                     <p className="mb-4 text-white">
-                        {onFormSubmittedText} 
+                        {onSubmitAction?.type === 'display_text' && onSubmitAction?.config?.text 
+                            ? onSubmitAction.config.text 
+                            : onFormSubmittedText} 
                     </p>
                     {showBookMeeting && (
                         <>
