@@ -39,7 +39,7 @@ export default function Home() {
               // backgroundColor: '#f5f5f5',
           }}>
               <Box sx={{ maxWidth: '1200px', minHeight: '20rem', display: 'flex', flexDirection: 'column', marginLeft: 'auto', marginRight: 'auto', justifyContent: 'center' }}>
-                  <Link href={"/careers/web-application-penetration-tester"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Web Application Penetration Tester</Link>
+                  <Link href={"/careers/founding-software-engineer"} variant="textLink" underline="hover" sx={{ paddingBottom: '10px' }}>Founding Software Engineer</Link>
               </Box>
           </Box>
 
