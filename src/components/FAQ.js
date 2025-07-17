@@ -1,6 +1,34 @@
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react'
 import { MinusSmallIcon, PlusSmallIcon } from '@heroicons/react/24/outline'
 
+function FormattedAnswer({ text }) {
+  // Split text into paragraphs
+  const paragraphs = text.split('\n\n');
+  
+  return (
+    <div className="space-y-16px">
+      {paragraphs.map((paragraph, i) => {
+        // Check if paragraph contains bullet points
+        if (paragraph.includes('• ')) {
+          const bullets = paragraph.split('\n');
+          return (
+            <ul key={i} className="list-none space-y-8px">
+              {bullets.map((bullet, j) => (
+                <li key={j} className="flex gap-8px">
+                  <span className="text-rh-blue-300">{bullet.startsWith('• ') ? '•' : ''}</span>
+                  <span>{bullet.replace('• ', '')}</span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        // Regular paragraph
+        return <p key={i}>{paragraph}</p>;
+      })}
+    </div>
+  );
+}
+
 export default function FAQ({ title, faqs, className = "", variant = "light" }) {
   const styles = {
     light: {
@@ -47,7 +75,9 @@ export default function FAQ({ title, faqs, className = "", variant = "light" }) 
                   </DisclosureButton>
                 </dt>
                 <DisclosurePanel as="dd" className="mt-2 pr-12">
-                  <p className={`text-base leading-7 ${currentStyle.answer}`}>{faq.answer}</p>
+                  <div className={`text-base leading-7 ${currentStyle.answer}`}>
+                    <FormattedAnswer text={faq.answer} />
+                  </div>
                 </DisclosurePanel>
               </Disclosure>
             ))}
