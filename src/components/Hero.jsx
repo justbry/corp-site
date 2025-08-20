@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Button from '@/components/ButtonTwo'
 import { Container } from '@/components/Container'
 import * as React from "react";
+import { DEFAULT_MEETING_LINK } from '@/constants/meetingLinks';
 
 
 export default function Hero() {
@@ -15,7 +16,7 @@ export default function Hero() {
         Offer your customers AI agents that integrate with your existing systems and seamlessly hand off calls to your human agents when needed.
       </p>
       <div className="mt-10 flex justify-center gap-x-6">
-        <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">Meet with the founder</Button>
+        <Button href={DEFAULT_MEETING_LINK}>Meet with the founder</Button>
         <Button
           href="/ai/call-centers"
           variant="outline"

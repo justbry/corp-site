@@ -22,7 +22,7 @@ function LetsTalk(props) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/gltsa-2023">here</a>.
+                Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.
             </div>
         )
     } else {
@@ -173,7 +173,7 @@ export default function Home() {
                     <Typography variant="h2" textAlign="center">Relay Hawk is offering a 10% discount if you sign up for the TAS Security Starter Package before Oct 31.</Typography>
                 </div>
                 <div className="flex flex-wrap justify-center gap-24px">
-                    <Link href="https://meetings.hubspot.com/justin-massey/gltsa-2023">
+                    <Link href="https://savvycal.com/justinmassey/chat-with-justin">
                         <button className="h-full rounded-md border border-rh-blue-500 text-rh-blue-800 px-32px py-16px text-xl hover:bg-rh-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500">
                             Want more information?<br />Book a meeting now.
                         </button>
@@ -207,7 +207,7 @@ export default function Home() {
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
                       <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
-                  <Button href="https://meetings.hubspot.com/justin-massey/gltsa-2023" variant="contained" color="white" size="large">Schedule a call</Button>
+                  <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>
               </Box>
           </Box>
           <SectionSocialProof />
@@ -236,7 +236,7 @@ export default function Home() {
                           />
 
                       </Box>
-                      <Button href="https://meetings.hubspot.com/justin-massey/gltsa-2023" variant="contained" color="white" size="large">Schedule a call</Button>
+                      <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>
                   </Box>
               </Box>
           </Box>

@@ -49,7 +49,7 @@ export default function Home() {
                   <li>Dynamic IP Addresses</li>
               </ul>
               <p className="text-xl font-normal text-white">With Relay Hawk's Attack Surface Management product, you can ensure that your business only exposes the services that should be open to the Internet.</p>
-              <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+              <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>
           </LandingPageSection>
           <LandingPageSection>
               <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Businesses that trust us</Typography>

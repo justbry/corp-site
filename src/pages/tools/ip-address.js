@@ -187,7 +187,7 @@ function ReadBlog() {
                     </p>
                     <div className="mt-10 flex items-center justify-center gap-x-6">
                         <a
-                            href="https://meetings.hubspot.com/justin-massey/authentication-log-review"
+                            href="https://savvycal.com/justinmassey/chat-with-justin"
                             className="rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-rh-blue-700 shadow-sm hover:bg-rh-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                             Book a meeting

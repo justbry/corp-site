@@ -334,7 +334,7 @@ function RansomwareWorkshopTwo() {
                 {/*    How will your company respond to a ransomware attack? On April 3 at 2 PM ET, you can walk through a realistic ransomware scenario designed to mimic the setup of an Amtelco IT environment. Afterward, you will know how your business can better detect and respond to a ransomware attack.*/}
                 {/*</p>*/}
                 {/*/!*<a*!/*/}
-                {/*/!*    href="https://meetings.hubspot.com/justin-massey"*!/*/}
+                {/*/!*    href="https://savvycal.com/justinmassey/chat-with-justin"*!/*/}
                 {/*/!*    className="inline-block rounded-md border border-transparent bg-white px-7 py-3 text-base font-medium text-rh-blue-900 transition hover:bg-rh-blue-100"*!/*/}
                 {/*/!*>*!/*/}
                 {/*/!*    Schedule a call*!/*/}
@@ -566,7 +566,7 @@ function LetsTalk(props) {
     if (submitted) {
         return (
             <div className="text-rh-neutral-900 text-center">
-                Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
+                Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.
             </div>
         )
     } else {
@@ -702,7 +702,7 @@ const eventRegistrationValidationSchema = z.object({
 
 export default function Event({eventName, year}) {
     // const postSubmission = (<Fragment>
-    //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
+    //     Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.*/}
     // </Fragment>);
     const router = useRouter();
 
@@ -833,7 +833,7 @@ export default function Event({eventName, year}) {
             {/*            <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />*/}
             {/*            <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />*/}
             {/*        </Box>*/}
-            {/*        <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>*/}
+            {/*        <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>*/}
             {/*    </Box>*/}
             {/*</Box>*/}
             <SectionSocialProof />
@@ -864,7 +864,7 @@ export default function Event({eventName, year}) {
                             />
 
                         </Box>
-                        {/*<Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>*/}
+                        {/*<Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>*/}
                         {/*<EmailFormSubmission theme="dark" align="left">*/}
                         {/*    Register*/}
                         {/*</EmailFormSubmission>*/}

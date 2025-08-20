@@ -157,7 +157,7 @@ function Event({webinarName, hsFormId, vimeoUrl, isFutureEvent, eventDate, child
                                         <h2 className="mb-4 text-2xl font-bold text-white">Thank you for registering!</h2>
                                         <p className="mb-4 text-white">You will receive an email with a calendar invite. If you would like to have a 1-on-1 conversation about adopting AI or improving your cybersecurity with Relay Hawk's founder, click the button below.</p>
                                         <a 
-                                            href="https://meetings.hubspot.com/justin-massey" // Link to book a meeting
+                                            href="https://savvycal.com/justinmassey/chat-with-justin" // Link to book a meeting
                                             className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
                                         >
                                             Book a meeting with the founder
@@ -268,7 +268,7 @@ function Event({webinarName, hsFormId, vimeoUrl, isFutureEvent, eventDate, child
                         <div className="-mx-3 flex flex-wrap">
                             <div className="x-3">
                                 <button className="block w-full rounded-md border border-primary bg-rh-blue-500 p-3 text-center text-base font-medium text-white transition hover:bg-blue-dark">
-                                    <a href='https://meetings.hubspot.com/justin-massey'>Book a meeting with the founder of Relay Hawk</a>
+                                    <a href='https://savvycal.com/justinmassey/chat-with-justin'>Book a meeting with the founder of Relay Hawk</a>
                                 </button>
                             </div>
                         </div>

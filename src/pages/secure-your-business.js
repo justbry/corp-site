@@ -128,7 +128,7 @@ function ContactForm({hsFormId, cta}){
 
     return (
         <div> {submitted ? (
-            <div className="text-white">Relay Hawk has received your information and will contact you soon. If you would like to book a meeting with us, you can do so <a className="underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.</div>
+            <div className="text-white">Relay Hawk has received your information and will contact you soon. If you would like to book a meeting with us, you can do so <a className="underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.</div>
         ) : (
         <Formik
                                     initialValues={{ firstName: "", lastName: "", email: "" }}

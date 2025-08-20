@@ -93,7 +93,7 @@ const ThankYou = () => {
                 {/*                    In the meantime, you may find these related blog posts helpful to your organization. */}
                 </span>
                                 <span className="text-primary mb-32px block text-md ">
-                                    If you would like to book a meeting with the founder of Relay Hawk to discuss your answering service's cybersecurity, you can do so <a className=" text-rh-blue-500" href="https://meetings.hubspot.com/justin-massey">here</a>.
+                                    If you would like to book a meeting with the founder of Relay Hawk to discuss your answering service's cybersecurity, you can do so <a className=" text-rh-blue-500" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.
                 </span>
                                 <h2 className="text-rh-blue-900 text-3xl leading-[1.208] font-bold sm:text-3xl md:text-3xl">
                                     Related Blogs

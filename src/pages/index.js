@@ -13,12 +13,13 @@ import ValueProps from "@/components/ValueProps";
 import Link from 'next/link';
 import FeatureGrid from '@/components/FeatureGrid';
 import FAQ from "@/components/FAQ";
+import { DEFAULT_MEETING_LINK } from "@/constants/meetingLinks";
 
 function CTAs() {
     return (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Box sx={{ padding: '5px' }}>
-                <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="outlined" size="large">Schedule a call</Button>
+                <Button href={DEFAULT_MEETING_LINK} variant="outlined" size="large">Schedule a call</Button>
             </Box>
             <Box sx={{ padding: '5px' }}>
                 <Button href="/secure-your-business" variant="contained" size="large">Request more information</Button>

@@ -37,7 +37,7 @@ export default function Home() {
               <p className="text-2xl text-rh-white">Website availability monitoring</p>
               <p className="text-xl font-normal text-white">Relay Hawk monitors your websites and notifies you when they go offline before your customers send you a message. Relay Hawk monitors your websites, including your company website used for marketing and your customer portal.</p>
               <p className="text-xl font-normal text-white">Relay Hawk supports turn-key integrations, so you can start monitoring your site in less than five minutes.</p>
-              <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+              <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>
           </LandingPageSection>
           <LandingPageSection >
               <p className="text-2xl text-rh-neutral-900">SSL expiration monitoring</p>

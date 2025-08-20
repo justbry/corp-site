@@ -156,7 +156,7 @@ export default function ContentGateForm({
                                 If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
                             </p>
                             <a 
-                                href="https://meetings.hubspot.com/justin-massey"
+                                href="https://savvycal.com/justinmassey/chat-with-justin"
                                 className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
                             >
                                 Book a meeting with the founder

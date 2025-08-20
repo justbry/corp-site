@@ -8,6 +8,7 @@ import * as React from "react";
 import CheckIcon from '@mui/icons-material/Check';
 import Link from "@mui/material/Link";
 import EmailFormSubmission from "@/components/email-form-submission";
+import { DEFAULT_MEETING_LINK } from "@/constants/meetingLinks";
 
 
 function ValueProp(props){
@@ -61,7 +62,7 @@ export default function Home() {
         </Box>
           {/*  value props */}
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'url(/images/operator-1.webp)', boxShadow: 'inset 0 0 0 1000px rgba(12,83,148,.95)', backgroundSize: 'cover' }}>
-              <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
+                                <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingTop: '48px', paddingBottom: '48px',
                       maxWidth: '800px', gap: '48px', color: '#ffffff', paddingRight: '24px',  paddingLeft: '24px' }}>
                   <Typography sx={{ fontSize: 20, fontWeight: 400, color: '#F2F5F7' }}>In the answering service industry, we know every call counts. Relay Hawk helps you identify ways to improve the security of your business without sacrificing uptime.</Typography>
                   <Box sx={{  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '24px', color: '#ffffff' }}>
@@ -71,7 +72,7 @@ export default function Home() {
                       <ValueProp name="Compliance" description="Meet security requirements like PCI and HIPAA with our continuous monitoring, vulnerability scanning, and penetration testing." />
                       <ValueProp name="Self Hosted TAS Systems" description="Identify security issues with your telecom software." />
                   </Box>
-                  <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+                  <Button href={DEFAULT_MEETING_LINK} variant="contained" color="white" size="large">Schedule a call</Button>
               </Box>
           </Box>
           {/*  partner section */}
@@ -112,7 +113,7 @@ export default function Home() {
                           />
 
                       </Box>
-                      <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+                      <Button href={DEFAULT_MEETING_LINK} variant="contained" color="white" size="large">Schedule a call</Button>
                   </Box>
               </Box>
           </Box>

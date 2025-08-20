@@ -18,7 +18,7 @@ module.exports = {
     return [
       {
         source: '/meet',
-        destination: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro',
+        destination: 'https://savvycal.com/justinmassey/chat-with-justin',
         permanent: false,
       },
       {
