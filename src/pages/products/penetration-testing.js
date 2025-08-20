@@ -50,7 +50,7 @@ export default function Home() {
                   <li>Ensure all systems exposed to the Internet are properly configured</li>
               </ul>
               {/*<p className="text-xl font-normal text-white">Relay Hawk's penetration tests uncover vulnerabilities you are unaware of so you can fix them before the hackers exploit them.</p>*/}
-              <Button href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" variant="contained" color="white" size="large">Schedule a call</Button>
+              <Button href="https://savvycal.com/justinmassey/chat-with-justin" variant="contained" color="white" size="large">Schedule a call</Button>
           </LandingPageSection>
           <LandingPageSection>
               <Typography sx={{ fontSize: 30, fontWeight: 400, color: '#161A1D', textAlign: 'center' }}>Businesses that trust Relay Hawk</Typography>

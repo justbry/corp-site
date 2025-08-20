@@ -9,7 +9,7 @@ export default function EmailFormSubmission({ children = "Learn More", submitted
 
     const defaultSubmittedText = (
         <Fragment>
-            Thank you for reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className="${theme === 'dark' ? 'text-white' : 'text-rh-blue-500'} underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.
+            Thank you for reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className="${theme === 'dark' ? 'text-white' : 'text-rh-blue-500'} underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.
         </Fragment>
     );
     const defaultAlign = "center"
@@ -27,7 +27,7 @@ export default function EmailFormSubmission({ children = "Learn More", submitted
     if (submitted) {
         return (
             <div className={`${theme === 'dark' ? 'text-white' : 'text-rh-neutral-900'} ${finalAlign === 'center' ? 'text-center' :''} `}>
-                {/*Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro">here</a>.*/}
+                {/*Thank you your reaching out to us! We will be in touch soon. If you would like to schedule a meeting, you can do so <a className=" text-rh-blue-500 underline" href="https://savvycal.com/justinmassey/chat-with-justin">here</a>.*/}
                 {finalSubmittedText}
             </div>
         )

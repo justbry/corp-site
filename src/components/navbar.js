@@ -1,6 +1,7 @@
 import {Button} from "@mui/material";
 import LogoBlue from "../components/logo-horizontal-blue.svg"
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { DEFAULT_MEETING_LINK } from '@/constants/meetingLinks';
 import { Fragment, useState } from 'react'
 import { Popover, Transition } from '@headlessui/react'
 import {
@@ -18,7 +19,7 @@ const products = [
     // { name: 'Website Monitoring', description: 'Monitor when websites go offline, SSL certificates will expire, and determine if your SSL configurations are insecure.', href: '/products/website-monitoring', icon: GlobeAltIcon },
 ]
 const callsToAction = [
-    { name: 'Schedule a call', href: 'https://meetings.hubspot.com/justin-massey/relay-hawk-intro', icon: PhoneIcon },
+    { name: 'Schedule a call', href: DEFAULT_MEETING_LINK, icon: PhoneIcon },
     { name: 'Request information', href: '/secure-your-business', icon: InformationCircleIcon },
 ]
 

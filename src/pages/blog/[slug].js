@@ -22,7 +22,7 @@ const POSTS_PATH = path.join(process.cwd(), '/src/pages/blog/_posts')
 const DEFAULT_LEAD_MAGNET = {
     text: "Want to secure your company? Book a meeting with us.",
     buttonText: "Book Now",
-    link: "https://meetings.hubspot.com/justin-massey/relay-hawk-intro"
+    link: "https://savvycal.com/justinmassey/chat-with-justin"
 };
 
 function LeadMagnet({ config = DEFAULT_LEAD_MAGNET }) {

@@ -137,7 +137,7 @@ function RequestMoreInfo(props){
     return (
         <div className=" text-center">
             {clicked ? (
-                <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/aws-security-review" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
+                <div className="text-center" >We will contact you with more information. You can also <a href="https://savvycal.com/justinmassey/chat-with-justin" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
             ) : (
                 <div
                     className="text-center underline"
@@ -179,7 +179,7 @@ function RequestAssistance(props){
     return (
         <div className=" flex">
             {clicked ? (
-                <div className="text-center text-rh-neutral-800 grow" >We will reach out to you with more information on this recommendation. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a 30-minute meeting</a> to discuss this recommendation with Relay Hawk at no cost to you.</div>
+                <div className="text-center text-rh-neutral-800 grow" >We will reach out to you with more information on this recommendation. You can also <a href="https://savvycal.com/justinmassey/chat-with-justin" className=" underline" target="_blank" rel="noopener noreferrer">schedule a 30-minute meeting</a> to discuss this recommendation with Relay Hawk at no cost to you.</div>
                 ) : (
                 <button type="button"
                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
@@ -283,29 +283,12 @@ function Results(props) {
         }
     }
 
-    const HubSpotMeetingsEmbed = () => {
-      useEffect(() => {
-        // Create a script element
-        const script = document.createElement('script');
-        script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-        script.type = "text/javascript";
-        script.async = true;
-
-        // Append the script to the document body
-        document.body.appendChild(script);
-
-        // Cleanup the script on component unmount
-        return () => {
-          document.body.removeChild(script);
-        };
-      }, []);
-
+    const SavvyCalMeetingsEmbed = () => {
       // todo: populate firstname and email with the HTTP params
-      // const hubspotUrl = `https://meetings.hubspot.com/justin-massey/aws-security-review?embed=true&firstname=${encodeURIComponent(firstName)}&email=${encodeURIComponent(email)}`;
-
+      // const savvycalUrl = `https://savvycal.com/justinmassey/chat-with-justin?embed=true&firstname=${encodeURIComponent(firstName)}&email=${encodeURIComponent(email)}`;
 
       return (
-        <div className="meetings-iframe-container" data-src="https://meetings.hubspot.com/justin-massey/aws-security-review?embed=true"></div>
+        <div className="meetings-iframe-container" data-src="https://savvycal.com/justinmassey/chat-with-justin?embed=true"></div>
       );
     };
 
@@ -323,7 +306,7 @@ function Results(props) {
                     <div className=" text-center prose-xl">
                         <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
                         <p>We will email you a copy of your report. Schedule a free 30-minute meeting to review what we discovered.</p>
-                        <HubSpotMeetingsEmbed />
+                        <SavvyCalMeetingsEmbed />
                     </div>
                 </div>
             </Container>

@@ -11,6 +11,7 @@ import {
   LinkIcon,
   ClockIcon,
 } from '@heroicons/react/24/outline';
+import { DEFAULT_MEETING_LINK } from '@/constants/meetingLinks';
 
 const faqs = [
   {
@@ -195,7 +196,7 @@ function PricingSlider() {
   }, [credits]);
 
   const handleDemoClick = () => {
-    window.location.href = "https://meetings.hubspot.com/justin-massey/demo-15-minute";
+    window.location.href = DEFAULT_MEETING_LINK;
   };
 
   const calculateCreditsFromPosition = (clientX) => {
@@ -338,7 +339,7 @@ function PricingSlider() {
           <p className={`mt-8px text-sm text-rh-neutral-700 ${credits >= 100000 ? 'invisible' : 'visible'}`}>
             Not ready to buy?{' '}
             <a 
-              href="https://meetings.hubspot.com/justin-massey/demo-15-minute"
+              href={DEFAULT_MEETING_LINK}
               className="text-rh-blue-900 hover:text-rh-blue-700 underline"
             >
               Book a demo

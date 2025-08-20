@@ -520,7 +520,7 @@ function RequestMoreInfo(props){
     return (
         <div className=" text-center">
             {clicked ? (
-                <div className="text-center" >We will contact you with more information. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
+                <div className="text-center" >We will contact you with more information. You can also <a href="https://savvycal.com/justinmassey/chat-with-justin" className=" underline" target="_blank" rel="noopener noreferrer">schedule a call</a> with Relay Hawk.</div>
             ) : (
                 <div
                     className="text-center underline"
@@ -563,7 +563,7 @@ function RequestAssistance(props){
     return (
         <div className=" flex">
             {clicked ? (
-                <div className="text-center text-rh-neutral-800 grow" >We will reach out to you with more information on this recommendation. You can also <a href="https://meetings.hubspot.com/justin-massey/relay-hawk-intro" className=" underline" target="_blank" rel="noopener noreferrer">schedule a 30-minute meeting</a> to discuss this recommendation with Relay Hawk at no cost to you.</div>
+                <div className="text-center text-rh-neutral-800 grow" >We will reach out to you with more information on this recommendation. You can also <a href="https://savvycal.com/justinmassey/chat-with-justin" className=" underline" target="_blank" rel="noopener noreferrer">schedule a 30-minute meeting</a> to discuss this recommendation with Relay Hawk at no cost to you.</div>
                 ) : (
                 <button type="button"
                         className="rounded-md bg-white p-16px text-sm font-semibold text-rh-blue-500 ring-1 ring-inset ring-rh-neutral-500 hover:bg-rh-neutral-200 self-stretch grow"
@@ -780,7 +780,7 @@ function Results(props) {
                     </div>
                     <div className=" flex grow">
                         <div className=" flex grow">
-                            <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
+                            <a className=" grow" href="https://savvycal.com/justinmassey/chat-with-justin" target="_blank" rel="noopener noreferrer">
                                 <div className=" flex grow">
                                 <button type="button"
                                         className=" grow rounded-md bg-rh-green-400 px-3 py-2 text-sm text-rh-neutral-900 shadow-sm hover:bg-rh-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-green-500 grow"
@@ -811,7 +811,7 @@ function Results(props) {
                         <Image src="/images/customers/ascc.webp" width="270" height="67" />
                     </div>
                 </div>
-                <a className=" grow" href="https://meetings.hubspot.com/justin-massey/demo-15-minute" target="_blank" rel="noopener noreferrer">
+                <a className=" grow" href="https://savvycal.com/justinmassey/chat-with-justin" target="_blank" rel="noopener noreferrer">
 
                 <button
                     className="rounded-md bg-rh-blue-500 w-[100%] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-rh-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rh-blue-500"

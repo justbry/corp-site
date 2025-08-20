@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage  } from 'formik';
 import {sendGTMEvent} from '@next/third-parties/google'
 import { z } from 'zod';
+import { getFormspreeEndpoint } from '@/constants/formspreeConfig';
 
 const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
     return (
@@ -60,9 +61,26 @@ export default function ContentGateForm({
             // Set form as submitted in state
             setFormSubmitted(true);
             
-            // This ensures the HubSpot form submission can be processed
-            // HubSpot typically looks for a form with a specific ID and submits the data
-            // We need to wait for HubSpot's submission to complete before redirecting
+            // Get Formspree endpoint
+            const formspreeEndpoint = getFormspreeEndpoint();
+
+            // Submit form to Formspree
+            const response = await fetch(formspreeEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ...values,
+                    formId: hsFormId,
+                    timestamp: new Date().toISOString(),
+                    source: window.location.href
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Formspree submission failed: ${response.status}`);
+            }
             
             // Prepare redirect function that will be called after form submission
             const redirectAfterSubmission = () => {
@@ -98,11 +116,10 @@ export default function ContentGateForm({
                 }
             };
             
-            // We need to give HubSpot time to process the form submission
-            // Wait a short delay to ensure the form data is sent to HubSpot
+            // Give Formspree a moment to process, then redirect
             setTimeout(() => {
                 redirectAfterSubmission();
-            }, 1500);
+            }, 1000);
             
         } catch (error) {
             console.error('Error submitting form:', error);
@@ -156,7 +173,7 @@ export default function ContentGateForm({
                                 If you like to schedule a 1-on-1 conversation with Relay Hawk's founder, click the button below.
                             </p>
                             <a 
-                                href="https://meetings.hubspot.com/justin-massey"
+                                href="https://savvycal.com/justinmassey/chat-with-justin"
                                 className="inline-block rounded-md bg-white px-4 py-2 text-rh-blue-900 hover:bg-rh-blue-100"
                             >
                                 Book a meeting with the founder
@@ -182,7 +199,7 @@ export default function ContentGateForm({
                         onSubmit={onSubmit}
                     >
                         {({ isSubmitting }) => (
-                            <Form className={hsFormId}>
+                            <Form>
                                 <div className="-mx-2 flex flex-wrap">
                                     <div className="w-full px-2">
                                         <div className="mb-4">
