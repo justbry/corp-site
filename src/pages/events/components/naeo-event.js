@@ -3,14 +3,12 @@ import Box from "@mui/material/Box";
 import {Button, Typography} from "@mui/material";
 import Link from "next/link";
 import * as React from "react";
-import {useForm} from "react-hook-form";
 import CheckIcon from "@mui/icons-material/Check";
 import Image from "next/image";
-import EmailFormSubmission from "@/components/email-form-submission";
 import { Formik, Field, Form, ErrorMessage } from "formik";
-import { z } from 'zod';
-import {sendGTMEvent} from '@next/third-parties/google'
+import {sendGTMEvent} from '@next/third-parties/google';
 import {useRouter} from "next/router";
+import { getFormspreeEndpoint } from '@/constants/formspreeConfig';
 
 const postSubmission = (<Fragment>Thank you your signing up for the webinar. You will receive a confirmation email with the webinar information. Would you like to sign up for all future cybersecurity webinars for answering services hosted by Relay Hawk?</Fragment>)
 //
@@ -226,7 +224,8 @@ const postSubmission = (<Fragment>Thank you your signing up for the webinar. You
 
 // export default Hero13;
 //
-const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
+
+const InputBox = ({ labelTitle, type, name, placeholder }) => {
     return (
         <>
             <label
@@ -242,10 +241,10 @@ const InputBox = ({ labelTitle, type, name, placeholder, errorMessage }) => {
                 className="w-full rounded-md border border-stroke bg-transparent px-5 py-2.5 text-base font-medium text-white outline-none focus:border-rh-blue-100 "
             />
             <ErrorMessage name={name} component="div" className="error-message text-rh-red-200" />
-
         </>
     );
 };
+
 //
 // const Navbar = () => {
 //     const [open, setOpen] = useState(false);
@@ -709,15 +708,39 @@ export default function Event({eventName, year}) {
     const onSubmit = async (values, { setSubmitting }) => {
         try {
             // Send GTM Event
-            sendGTMEvent({ event: 'generate_lead' })
+            sendGTMEvent({ event: 'generate_lead' });
 
-            // Redirect to the thank you page
-            await router.push('/events/naeo-2024-thank-you');
+            // Get Formspree endpoint
+            const formspreeEndpoint = getFormspreeEndpoint();
 
-            // Reset form if needed
-            // resetForm();
+            if (!formspreeEndpoint) {
+                console.error('No Formspree endpoint found for form: WebinarRansomwareNAEO');
+                return;
+            }
 
-            // Handle any other logic after successful submission
+            // Submit form to Formspree
+            const response = await fetch(formspreeEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ...values,
+                    formId: 'WebinarRansomwareNAEO',
+                    timestamp: new Date().toISOString(),
+                    source: window.location.href
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Formspree submission failed: ${response.status}`);
+            }
+
+            // Give Formspree a moment to process, then redirect
+            setTimeout(async () => {
+                await router.push('/events/naeo-2024-thank-you');
+            }, 1000);
+
         } catch (error) {
             console.error('Error submitting form:', error);
         } finally {
@@ -758,11 +781,15 @@ export default function Event({eventName, year}) {
                                 <Formik
                                     initialValues={{ firstName: "", lastName: "", email: "" }}
                                     validate={(values) => {
-                                        try {
-                                            eventRegistrationValidationSchema.parse(values);
-                                        } catch (error) {
-                                            return error.formErrors.fieldErrors;
+                                        const errors = {};
+                                        if (!values.firstName) errors.firstName = 'First Name is required';
+                                        if (!values.lastName) errors.lastName = 'Last Name is required';
+                                        if (!values.email) {
+                                            errors.email = 'Email is required';
+                                        } else if (!/\S+@\S+\.\S+/.test(values.email)) {
+                                            errors.email = 'Invalid email address';
                                         }
+                                        return errors;
                                     }}
                                     onSubmit={onSubmit}
                                 >
@@ -802,9 +829,10 @@ export default function Event({eventName, year}) {
                                         <div className="w-full px-2 flex flex-col gap-16px">
                                             <button
                                                 type="submit"
-                                                className="flex w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100"
+                                                disabled={isSubmitting}
+                                                className="flex w-full items-center justify-center rounded-md bg-white px-3 py-3 text-sm font-medium text-rh-blue-900 hover:bg-rh-blue-100 disabled:opacity-50"
                                             >
-                                                Register
+                                                {isSubmitting ? 'Registering...' : 'Register'}
                                             </button>
                                             <div className="text-sm text-white text-center">
                                             By registering, you agree to Relay Hawk's <a className="underline" href="/legal/privacy-policy">Privacy Policy</a>.
