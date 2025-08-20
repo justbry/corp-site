@@ -283,26 +283,9 @@ function Results(props) {
         }
     }
 
-    const HubSpotMeetingsEmbed = () => {
-      useEffect(() => {
-        // Create a script element
-        const script = document.createElement('script');
-        script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-        script.type = "text/javascript";
-        script.async = true;
-
-        // Append the script to the document body
-        document.body.appendChild(script);
-
-        // Cleanup the script on component unmount
-        return () => {
-          document.body.removeChild(script);
-        };
-      }, []);
-
+    const SavvyCalMeetingsEmbed = () => {
       // todo: populate firstname and email with the HTTP params
-      // const hubspotUrl = `https://savvycal.com/justinmassey/chat-with-justin?embed=true&firstname=${encodeURIComponent(firstName)}&email=${encodeURIComponent(email)}`;
-
+      // const savvycalUrl = `https://savvycal.com/justinmassey/chat-with-justin?embed=true&firstname=${encodeURIComponent(firstName)}&email=${encodeURIComponent(email)}`;
 
       return (
         <div className="meetings-iframe-container" data-src="https://savvycal.com/justinmassey/chat-with-justin?embed=true"></div>
@@ -323,7 +306,7 @@ function Results(props) {
                     <div className=" text-center prose-xl">
                         <p>Relay Hawk is analyzing your AWS Account for security issues.</p>
                         <p>We will email you a copy of your report. Schedule a free 30-minute meeting to review what we discovered.</p>
-                        <HubSpotMeetingsEmbed />
+                        <SavvyCalMeetingsEmbed />
                     </div>
                 </div>
             </Container>

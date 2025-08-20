@@ -22,7 +22,7 @@ function LetsTalk({alignment = 'center'}) {
     const onSubmit = async (data) => {
         try {
             setSubmitted(true);
-            // we can't change the window location because we need there is a race condition with the HubSpot js to submit the form information to HubSpot
+            // Open registration in new tab to avoid interrupting the current page
             window.open(registration_url, '_blank');
         } catch (error) {
             console.error(error);

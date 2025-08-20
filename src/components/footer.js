@@ -2,29 +2,10 @@ import Box from '@mui/material/Box';
 import {Button, Typography} from "@mui/material";
 import {Link as MuiLink} from "@mui/material";
 import LogoWhite from "../components/logo-horizontal-white.svg"
-import { useEffect } from 'react';
 import { GoogleTagManager } from '@next/third-parties/google'
 import Link from 'next/link'
 
-
-const useScript = url => {
-    useEffect(() => {
-        const script = document.createElement('script');
-
-        script.src = url;
-        script.async = true;
-
-        document.body.appendChild(script);
-
-        return () => {
-            document.body.removeChild(script);
-        }
-    }, [url]);
-};
-
 export default function Footer({ isSimple = false }) {
-    // Add HubSpot script for both variants
-    useScript('https://js.hs-scripts.com/22556410.js');
 
     if (isSimple) {
         return (
@@ -46,7 +27,6 @@ export default function Footer({ isSimple = false }) {
         )
     }
 
-    // Hubspot tracking cookie
     const navigation = {
         products: [
             { name: 'Attack Surface Management', href: '/products/attack-surface-management' },

@@ -87,24 +87,7 @@ datadogRum.startSessionReplayRecording();
 export default function App({ Component, pageProps }) {
   const router = useRouter(); // Initialize the router
 
-  // Add hubspot token to DD
-  useEffect(() => {
-    const cookies = document.cookie;
-    const cookieParts = cookies.split(';');
-    let hubspotutk = null;
-    for (const cookiePart of cookieParts) {
-      const [key, value] = cookiePart.trim().split('=');
-      if (key === 'hubspotutk') {
-        hubspotutk = value;
-        break;
-      }
-    }
-    if (hubspotutk) {
-      datadogRum.setUser({
-        hubspotutk: hubspotutk,
-      })
-    }
-  }, []);
+
 
 
 
