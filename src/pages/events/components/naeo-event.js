@@ -692,12 +692,7 @@ function SectionProtect(){
     )
 }
 
-const eventRegistrationValidationSchema = z.object({
-    firstName: z.string().nonempty('First Name is required'),
-    lastName: z.string().nonempty('Last Name is required'),
-    email: z.string().email('Invalid email').nonempty('Email is required'),
-    // Add validation rules for other fields as needed
-});
+
 
 export default function Event({eventName, year}) {
     // const postSubmission = (<Fragment>
