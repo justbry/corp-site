@@ -83,10 +83,10 @@ function LargeNavBar(){
                 </Popover> */}
                 {/*<a href="/" className="hover:underline mr-4 text-rh-blue-500">Home</a>*/}
                 <a href="/blog" className="hover:underline mr-4 text-rh-blue-500">Blog</a>
-                <a href="https://app.relayhawk.com/login" className="hover:underline text-rh-blue-500">Sign In</a>
+                <a href="https://ai.relayhawk.com/login" className="hover:underline text-rh-blue-500">Sign In</a>
             </Popover.Group>
             {/* <div className="pl-8">
-                <Button variant="contained" href={"https://app.relayhawk.com/signup"}>
+                <Button variant="contained" href={"https://ai.relayhawk.com/signup"}>
                     Sign Up
                 </Button>
             </div> */}
