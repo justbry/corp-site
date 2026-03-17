@@ -230,11 +230,11 @@ export default function Home() {
       </Head>
       <div>
           <NavBar />
-      <div className="bg-white py-64px">
+      <div className="bg-white dark:bg-dark-2 py-64px">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl text-center">
-                  <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">The Relay</h2>
-                  <p className="mt-2 text-lg leading-8 text-gray-600">
+                  <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">The Relay</h2>
+                  <p className="mt-2 text-lg leading-8 text-gray-600 dark:text-rh-neutral-400">
                       Learn how to secure your business.
                   </p>
               </div>
