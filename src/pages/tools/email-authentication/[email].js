@@ -1,3 +1,7 @@
+// draft: true — dynamic route ([email]) has no getStaticPaths; will 404 on Cloudflare Pages static export.
+// Requires server-side rendering (Next.js server or Vercel) to resolve router.query at runtime.
+export const draft = true;
+
 import Head from 'next/head'
 import NavBar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -13,6 +17,12 @@ import Headers from "@/pages/tools/components/Headers";
 export default function Home() {
     const router = useRouter();
     const { email: emailPrefix } = router.query;
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && !emailPrefix) {
+            console.warn('[draft] /tools/email-authentication/[email]: emailPrefix undefined — dynamic route not resolved. This page requires a Next.js server or Vercel; it will 404 on Cloudflare Pages static export.');
+        }
+    }, [emailPrefix]);
     const [response, setResponse] = useState({
         "status": "complete",
         "SPF": {
