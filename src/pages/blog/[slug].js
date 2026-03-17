@@ -104,7 +104,7 @@ export default function PostPage({ content, matterData }) {
         const { enqueueSnackbar } = useSnackbar();
         
         return(
-            <div className="render-markdown-div prose prose-xl lg:prose-base pt-8px">
+            <div className="render-markdown-div prose prose-xl lg:prose-base dark:prose-invert pt-8px">
                 <ReactMarkdown
                     children={props.content}
                     components={{

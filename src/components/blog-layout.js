@@ -144,7 +144,7 @@ export default function BlogLayout({matterData, children}) {
                         flexDirection: 'column',
                     }}>
                         <Typography variant="h1">{matterData.title}</Typography>
-                        <Box sx={{ paddingTop: '32px', color: '#2B333B' }}>
+                        <Box className={styles.authorMeta} sx={{ paddingTop: '32px', color: '#2B333B' }}>
                             <Typography>by <b>{matterData.author}</b></Typography>
                             <Typography>{matterData.publishDate}</Typography>
                         </Box>
@@ -220,7 +220,7 @@ export default function BlogLayout({matterData, children}) {
                             marginRight: 'auto',
                             alignItems: 'center'
                         }}>
-                            <Box sx={{
+                            <Box className={styles.stayInformedBg} sx={{
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "center",
@@ -263,7 +263,7 @@ export default function BlogLayout({matterData, children}) {
                                 </Box>
                             </Box>
                         </Box>
-                        <Box sx={{
+                        <Box className={styles.stayInformedFooter} sx={{
                             position: "relative",
                             top: "50%",
                             bottom: "0%",
@@ -273,7 +273,7 @@ export default function BlogLayout({matterData, children}) {
                         }}></Box>
 
                     </Box>
-                    <Box sx={{ backgroundColor: '#F2F5F7',  height: "150px", width:"100%"}}></Box>
+                    <Box className={styles.stayInformedFooter} sx={{ backgroundColor: '#F2F5F7',  height: "150px", width:"100%"}}></Box>
                 </Box>
                 <Footer />
             </div>

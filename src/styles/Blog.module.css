@@ -1,3 +1,21 @@
+/* Dark mode overrides for MUI-based blog layout */
+:global(.dark) .authorMeta {
+    color: #A3B4C3 !important;
+}
+
+:global(.dark) .stayInformedBg {
+    background: #2B333B !important;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+:global(.dark) .stayInformedBg .MuiTypography-root {
+    color: #CFD9E3 !important;
+}
+
+:global(.dark) .stayInformedFooter {
+    background-color: #161A1D !important;
+}
+
 a:link.post{
     text-decoration: none!important;
 }
@@ -48,6 +66,15 @@ a.anchor {
     line-height: 32px;
 }
 
+:global(.dark) .post {
+    color: #CFD9E3;
+}
+
+:global(.dark) .post a:link,
+:global(.dark) .post a:visited {
+    color: #71B5F4;
+}
+
 .post :target::before {
     content: "";
     display: block;
@@ -88,6 +115,23 @@ a.anchor {
 
 .toc a:hover {
     background-color: #AAD3F8;
+}
+
+:global(.dark) .toc {
+    color: #A3B4C3;
+}
+
+:global(.dark) .toc a:link,
+:global(.dark) .toc a:visited {
+    color: #A3B4C3;
+}
+
+:global(.dark) .toc a:hover {
+    background-color: #576775;
+}
+
+:global(.dark) .blogNav:hover {
+    background-color: #576775;
 }
 
 /*.toc:hover {*/
