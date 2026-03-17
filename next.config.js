@@ -6,6 +6,8 @@ const nextConfig = {
 // module.exports = nextConfig
 
 module.exports = {
+  output: 'export',
+  images: { unoptimized: true },
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
@@ -14,6 +16,7 @@ module.exports = {
 
     return config;
   },
+  // Redirects are handled by public/_redirects for Cloudflare Pages static export
   async redirects() {
     return [
       {

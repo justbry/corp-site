@@ -160,7 +160,7 @@ export default function PostPage({ content, matterData }) {
             <BlogLayout matterData={matterData}>
                 <div className="blog-columns grid grid-cols-1 md:grid-cols-3 gap-32px pt-24px">
                     {/* for some reason we have to set a max width because long code blocks will cause the div to expand*/}
-                    <div className="blog-content-column col-span-2 flex flex-col ">
+                    <div className="blog-content-column col-span-2 flex flex-col " data-pagefind-body>
                         <div className="social-links flex gap-[12px]">
                             <Link href={`https://twitter.com/share?url=${url}`}><Twitter /></Link>
                             <Link href={`https://www.linkedin.com/shareArticle?url=${url}`}><LinkedIn /></Link>

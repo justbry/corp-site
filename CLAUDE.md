@@ -1,5 +1,41 @@
 # Corp Site
 
+RelayHawk corporate marketing site.
+
+## Stack
+
+Next.js 14 / Node 24
+
+## Entry Points
+
+| Command | Phase | Script |
+|---|---|---|
+| `just plan "task"` | 1 - Plan | `.agents/scripts/plan.sh` |
+| `just research "task"` | 2 - Research | `.agents/scripts/research.sh` |
+| `just build "task"` | 3 - Build | `.agents/scripts/build.sh` |
+| `just eval` | 4 - Eval | `.agents/scripts/eval.sh` |
+| `just report` | 5 - Report | `.agents/scripts/report.sh` |
+
+## Outputs
+
+| Phase | Path |
+|---|---|
+| Plan | `.agents/plans/YYYY-MM-DD-{title}-plan.md` |
+| Research | `.agents/plans/YYYY-MM-DD-{title}-research.md` |
+| Build - active | `.agents/builds/current/` |
+| Build - last passing | `.agents/builds/previous/` |
+| Eval report | `.agents/outputs/YYYY-MM-DD-{title}/eval-report.md` |
+| Artifacts | `.agents/outputs/YYYY-MM-DD-{title}/artifacts/` |
+| Report log | `.agents/outputs/YYYY-MM-DD-{title}/report-log.md` |
+
+## Skills
+
+- `.agents/skills/build/SKILL.md` - how to build this project (required)
+- `.agents/skills/test/SKILL.md` - how to run tests (required)
+- `.agents/skills/release/SKILL.md` - tag, changelog, publish (optional)
+
+---
+
 RelayHawk corporate marketing site. Next.js 14, Tailwind CSS, MUI.
 
 ## Build

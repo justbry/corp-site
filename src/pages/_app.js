@@ -8,6 +8,8 @@ import {GoogleTagManager} from "@next/third-parties/google";
 import { sendGTMEvent } from '@next/third-parties/google'
 import * as React from "react";
 import { SnackbarProvider } from 'notistack';
+import dynamic from 'next/dynamic';
+const SearchModal = dynamic(() => import('@/components/SearchModal'), { ssr: false });
 
 const theme = createTheme({
   palette: {
@@ -93,6 +95,9 @@ export default function App({ Component, pageProps }) {
 
   return (
       <>
+        <Script id="theme-init" strategy="beforeInteractive">{`
+          (function(){var p=new URLSearchParams(window.location.search).get('theme');if(p==='dark'||p==='light'){localStorage.setItem('theme',p);history.replaceState(null,'',window.location.pathname+window.location.hash);}var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');})();
+        `}</Script>
         <GoogleTagManager gtmId="GTM-K7TJWNM" />
         {/*<Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=AW-10967841404"/>*/}
         {/*<Script*/}
@@ -110,14 +115,15 @@ export default function App({ Component, pageProps }) {
         {/*/>*/}
 
         <ThemeProvider theme={theme}>
-          <SnackbarProvider 
-            maxSnack={3} 
+          <SnackbarProvider
+            maxSnack={3}
             autoHideDuration={3000}
             anchorOrigin={{
               vertical: 'bottom',
               horizontal: 'right',
             }}
           >
+            <SearchModal />
             <Component {...pageProps} />
           </SnackbarProvider>
         </ThemeProvider>

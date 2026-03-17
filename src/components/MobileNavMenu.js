@@ -1,5 +1,5 @@
 // components/MobileNavMenu.js
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, Disclosure } from '@headlessui/react';
 import {
     XMarkIcon,
@@ -7,25 +7,43 @@ import {
 import clsx from 'clsx';
 import LogoBlue from "../components/logo-horizontal-blue.svg"
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
+import dynamic from 'next/dynamic';
+const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 
-const MobileNavMenu = ({ isOpen, onClose, products, callsToAction }) => (
+const MobileNavMenu = ({ isOpen, onClose, products, callsToAction }) => {
+  const docsBase = process.env.NEXT_PUBLIC_DOCS_URL ?? 'https://docs.relayhawk.com';
+  const [docsHref, setDocsHref] = useState(docsBase);
+  useEffect(() => {
+    const update = () => {
+      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      setDocsHref(docsBase + '?theme=' + theme);
+    };
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+  return (
   <Dialog as="div" className="lg:hidden" open={isOpen} onClose={onClose}>
     <div className="fixed inset-0 z-10" />
-    <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-32px py-32px sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+    <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white dark:bg-dark-2 px-32px py-32px sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
       <div className="flex items-center justify-between">
         <a href="/" className="-m-1.5 p-1.5">
           <span className="sr-only">Relay Hawk</span>
           <LogoBlue className="h-8 w-auto" />
         </a>
-        <button
-          type="button"
-          className="-m-2.5 rounded-md p-2.5 text-gray-700"
-          onClick={onClose}
-        >
-          <span className="sr-only">Close menu</span>
-          <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-        </button>
+        <div className="flex items-center">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="-m-2.5 rounded-md p-2.5 text-gray-700 dark:text-rh-neutral-300"
+            onClick={onClose}
+          >
+            <span className="sr-only">Close menu</span>
+            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div className="mt-6 flow-root">
@@ -63,6 +81,12 @@ const MobileNavMenu = ({ isOpen, onClose, products, callsToAction }) => (
             >
               Blog
             </a>
+            <a
+              href={docsHref}
+              className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+            >
+              Docs
+            </a>
           </div>
           <div className="py-6">
             <a
@@ -82,6 +106,7 @@ const MobileNavMenu = ({ isOpen, onClose, products, callsToAction }) => (
       </div>
     </Dialog.Panel>
   </Dialog>
-);
+  );
+};
 
 export default MobileNavMenu;

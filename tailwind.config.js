@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./src/**/*.{js,jsx}",
   ],
+  darkMode: 'class',
   theme: {
     fontFamily: {
         // For convenience, Preflight sets the font family on the html element to match your configured sans font, so
@@ -12,6 +13,10 @@ module.exports = {
     },
     extend: {
       colors: {
+        'dark':   '#161A1D',
+        'dark-2': '#2B333B',
+        'dark-3': '#576775',
+        'dark-6': '#A3B4C3',
         'rh-blue-900': '#04122F',
         'rh-blue-800': '#062247',
         'rh-blue-700': '#08355E',

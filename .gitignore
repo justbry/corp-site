@@ -36,3 +36,10 @@ yarn-error.log*
 
 # IDE
 /.idea/
+
+# Agent working files
+.agents/builds/current/
+.agents/builds/previous/
+.agents/builds/logs/
+.agents/outputs/
+.agents/sprite-pool.json

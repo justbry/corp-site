@@ -31,6 +31,18 @@ function classNames(...classes) {
 }
 
 function LargeNavBar(){
+    const docsBase = process.env.NEXT_PUBLIC_DOCS_URL ?? 'https://docs.relayhawk.com';
+    const [docsHref, setDocsHref] = useState(docsBase);
+    useEffect(() => {
+        const update = () => {
+            const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            setDocsHref(docsBase + '?theme=' + theme);
+        };
+        update();
+        const observer = new MutationObserver(update);
+        observer.observe(document.documentElement, { attributeFilter: ['class'] });
+        return () => observer.disconnect();
+    }, []);
     return (
         <div className="hidden lg:flex lg:items-center lg:justify-end lg:w-full">
             <Popover.Group className="flex items-center text-base ">
@@ -95,7 +107,7 @@ function LargeNavBar(){
                     </svg>
                 </button>
                 <a href="/blog" className="hover:underline mr-4 text-rh-blue-500 dark:text-rh-blue-300">Blog</a>
-                <a href="https://docs.relayhawk.com" className="hover:underline mr-4 text-rh-blue-500 dark:text-rh-blue-300">Docs</a>
+                <a href={docsHref} className="hover:underline mr-4 text-rh-blue-500 dark:text-rh-blue-300">Docs</a>
                 <a href="https://ai.relayhawk.com/login" className="hover:underline text-rh-blue-500 dark:text-rh-blue-300">Sign In</a>
             </Popover.Group>
             {/* <div className="pl-8">
