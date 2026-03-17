@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light mode - matching docsbuilder :root */
+html, body {
+  background-color: #FCFCFD; /* rh-neutral-100 */
+  color: #2B333B;             /* rh-neutral-800 */
+}
+
+/* Light mode headings - matching docsbuilder prose */
+h1 { color: #062247; } /* rh-blue-800 */
+h2 { color: #08355E; } /* rh-blue-700 */
+h3 { color: #576775; } /* rh-neutral-700 */
+
+/* Dark mode base - matching docsbuilder .dark */
+.dark body {
+  background-color: #161A1D; /* rh-neutral-900 */
+  color: #F2F5F7;             /* rh-neutral-200 */
+}
+
+/* Dark mode headings - matching docsbuilder .dark prose */
+.dark h1 { color: #71B5F4; }  /* rh-blue-300 */
+.dark h2 { color: #429DF0; }  /* rh-blue-400 */
+.dark h3 { color: #A3B4C3; }  /* rh-neutral-400 */
+.dark p, .dark li { color: #879AAB; }  /* rh-neutral-500 */
+
 /*
    next adds a <div id="__next"> below the html and body tag that will not allow you to have h-full in lower divs.
      we solve that by adding this css
