@@ -1,8 +1,9 @@
 import {Button} from "@mui/material";
 import LogoBlue from "../components/logo-horizontal-blue.svg"
+import LogoWhite from "../components/logo-horizontal-white.svg"
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { DEFAULT_MEETING_LINK } from '@/constants/meetingLinks';
-import { Fragment, useState } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 import { Popover, Transition } from '@headlessui/react'
 import {
     MagnifyingGlassIcon,
@@ -11,6 +12,8 @@ import {
 import { ChevronDownIcon, PhoneIcon, InformationCircleIcon } from '@heroicons/react/20/solid'
 import MobileMenuButton from "@/components/MobileMenuButton";
 import MobileNavMenu from "@/components/MobileNavMenu";
+import dynamic from 'next/dynamic';
+const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const products = [
     { name: 'Attack Surface Management', description: 'Identify systems exposed to the Internet before the hackers do.', href: '/products/attack-surface-management', icon: MagnifyingGlassIcon },
@@ -82,8 +85,18 @@ function LargeNavBar(){
                     </Transition>
                 </Popover> */}
                 {/*<a href="/" className="hover:underline mr-4 text-rh-blue-500">Home</a>*/}
-                <a href="/blog" className="hover:underline mr-4 text-rh-blue-500">Blog</a>
-                <a href="https://ai.relayhawk.com/login" className="hover:underline text-rh-blue-500">Sign In</a>
+                <button
+                    onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }))}
+                    className="mr-4 text-rh-blue-500 hover:text-rh-blue-700 transition-colors"
+                    aria-label="Open search"
+                >
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+                    </svg>
+                </button>
+                <a href="/blog" className="hover:underline mr-4 text-rh-blue-500 dark:text-rh-blue-300">Blog</a>
+                <a href="https://docs.relayhawk.com" className="hover:underline mr-4 text-rh-blue-500 dark:text-rh-blue-300">Docs</a>
+                <a href="https://ai.relayhawk.com/login" className="hover:underline text-rh-blue-500 dark:text-rh-blue-300">Sign In</a>
             </Popover.Group>
             {/* <div className="pl-8">
                 <Button variant="contained" href={"https://ai.relayhawk.com/signup"}>
@@ -96,11 +109,19 @@ function LargeNavBar(){
 
 
 function LogoLink() {
+    const [isDark, setIsDark] = useState(false);
+    useEffect(() => {
+        const update = () => setIsDark(document.documentElement.classList.contains('dark'));
+        update();
+        const observer = new MutationObserver(update);
+        observer.observe(document.documentElement, { attributeFilter: ['class'] });
+        return () => observer.disconnect();
+    }, []);
     return (
         <div className="flex lg:flex-1">
             <a href="/" className="-m-1.5 p-1.5">
                 <span className="sr-only">Relay Hawk</span>
-                <LogoBlue className="h-8 w-auto"/>
+                {isDark ? <LogoWhite className="h-8 w-auto"/> : <LogoBlue className="h-8 w-auto"/>}
             </a>
         </div>
     )
@@ -109,9 +130,10 @@ function LogoLink() {
 export default function NavBar({isLandingPage = false}) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     return (
-        <div className="w-full sticky top-0 bg-white z-50 px-16px py-8px">
+        <div className="w-full sticky top-0 bg-white dark:bg-dark-2 z-50 px-16px py-8px">
             <div className="large:pt-2 mx-auto max-w-7xl h-64px flex items-center justify-between">
                 <LogoLink />
+                <ThemeToggle />
 
                 {/* if this nav is for a landing page, we won't display the nav section*/}
                 {!isLandingPage && (
