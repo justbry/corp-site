@@ -166,7 +166,7 @@ export default function BlogLayout({matterData, children}) {
                                 aria-labelledby="modal-modal-title"
                                 aria-describedby="modal-modal-description"
                             >
-                                <Box sx={style}>
+                                <Box className={styles.exitModal} sx={style}>
                                     <CancelOutlined sx={{
                                         width: 32,
                                         height: 32,

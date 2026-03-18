@@ -160,6 +160,14 @@ async function checkTextNotDark(page, selector, label) {
     await checkTextNotDark(page, '.toc a, [class*="toc"] a', shortName + ' TOC link');
   }
 
+  // ── API endpoints ────────────────────────────────────────────────
+  console.log('API endpoints');
+
+  const attio = await page.request.get(BASE + '/api/attio-health').catch(() => null);
+  attio?.ok()
+    ? pass('Attio health 200')
+    : fail('Attio health', attio?.status()?.toString() ?? 'no response');
+
   // ── Search endpoints ─────────────────────────────────────────────
   console.log('Search endpoints');
 

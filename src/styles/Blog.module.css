@@ -1,4 +1,12 @@
 /* Dark mode overrides for MUI-based blog layout */
+:global(.dark) .exitModal {
+    background-image: linear-gradient(180deg, #2B333B 0%, #161A1D 112.23%) !important;
+}
+
+:global(.dark) .exitModal .MuiTypography-root {
+    color: #CFD9E3 !important;
+}
+
 :global(.dark) .authorMeta {
     color: #A3B4C3 !important;
 }
